@@ -8,4 +8,4 @@ services:
       - key: PORT
         value: 10000
       - key: ADMIN
-        value: admin
+        value: W5yoMoN30t9542doHMKx94pc
