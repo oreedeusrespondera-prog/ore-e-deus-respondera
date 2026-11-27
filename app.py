@@ -265,7 +265,12 @@ class Handler(BaseHTTPRequestHandler):
             return self.arquivo("index.html")
         if p == ADMIN_PATH:
             return self.arquivo("admin.html", {"X-Robots-Tag": "noindex, nofollow"})
-        if p in ("/style.css", "/app.js", "/i18n.js", "/logo.png", "/favicon.png", "/og-image.png"):
+        STATIC_PUBLIC = ("/style.css", "/app.js", "/i18n.js",
+                         "/logo.png", "/favicon.png", "/og-image.png",
+                         "/logo-pt.png", "/logo-en.png", "/logo-es.png",
+                         "/favicon-pt.png", "/favicon-en.png", "/favicon-es.png",
+                         "/og-pt.png", "/og-en.png", "/og-es.png")
+        if p in STATIC_PUBLIC:
             return self.arquivo(p[1:])
         if p in ("/sobre", "/contato", "/privacidade", "/termos"):
             return self.arquivo(p[1:] + ".html")

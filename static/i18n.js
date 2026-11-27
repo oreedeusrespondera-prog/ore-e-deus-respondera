@@ -176,6 +176,14 @@ function aplicarIdioma(lang) {
   document.querySelectorAll("[data-i18n-key]").forEach(el => {
     el.textContent = IDIOMAS[IDIOMA][el.getAttribute("data-i18n-key")] || "";
   });
+  // Emblema, favicon e imagem de compartilhamento também mudam de idioma.
+  const icon = document.querySelector('link[rel="icon"]');
+  if (icon) icon.href = "/favicon-" + IDIOMA + ".png";
+  const og = document.querySelector('meta[property="og:image"]');
+  if (og) og.content = location.origin + "/og-" + IDIOMA + ".png";
+  document.querySelectorAll("img[data-logo]").forEach(img => {
+    img.src = "/logo-" + IDIOMA + ".png";
+  });
   document.dispatchEvent(new CustomEvent("idioma", { detail: IDIOMA }));
 }
 
