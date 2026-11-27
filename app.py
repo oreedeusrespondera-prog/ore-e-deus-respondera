@@ -182,6 +182,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.html("style.css")
         if p == "/app.js":
             return self.html("app.js")
+        if p in ("/sobre", "/contato", "/privacidade", "/termos"):
+            return self.html(p[1:] + ".html")
         if p == "/api/config":
             return self.json({"notice": NOTICE, "versos": VERSOS})
         if p == "/api/testimonies":

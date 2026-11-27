@@ -21,6 +21,9 @@ button,.botao{display:inline-block;background:var(--green);color:#fff;border:non
 .versos{border-top:1px solid var(--line);padding-top:14px;font-size:.9rem;color:var(--muted);font-style:italic}
 .versos b{color:var(--green);font-style:normal}
 .pequeno{font-size:.82rem;color:var(--muted);text-align:center}
+.anuncio{min-height:90px;margin:24px auto;max-width:728px;border:1px dashed var(--line);border-radius:6px;background:#fffdf9}
+.links{text-align:center;margin-top:30px}
+.links a{color:var(--green)}
 .erro{color:#9b2c2c}
 .hidden{display:none!important}
 #lista{max-width:640px;margin:0 auto}
