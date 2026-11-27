@@ -33,7 +33,7 @@ $("form").addEventListener("submit", async (e) => {
     ULTIMO = d;
     $("meu-link").href = "/?token=" + encodeURIComponent(d.token);
     $("autor").textContent = d.pedido ? d.pedido.autor : "";
-    $("pedido").textContent = d.pedido ? d.pedido.texto : t("nenhum_recebido");
+    $("pedido").textContent = d.pedido ? d.pedido.texto : t("em_breve");
     $("versos").innerHTML = d.pedido ? versosHtml(d.pedido.versos) : "";
     show("confirmacao");
   } catch(ex) { erro.textContent = ex.message; erro.classList.remove("hidden"); }
@@ -47,6 +47,7 @@ $("testemunho").addEventListener("submit", async (e) => {
     await api("/api/testemunho", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({token:TOKEN, data:f.get("data"), texto:f.get("texto")})});
     erro.style.color = "#7a5a1e"; erro.textContent = t("testemunho_enviado"); erro.classList.remove("hidden");
     e.target.reset();
+    await carregarTestemunhos();
   } catch(ex) { erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
 
