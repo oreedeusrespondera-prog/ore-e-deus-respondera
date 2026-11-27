@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administração — Ore e Deus Responderá</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.corpo{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
+.painel{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:20px;margin-bottom:18px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{color:#7a5a1e}
+.senha{max-width:420px;margin:40px auto}
+.atalho{background:#8d661c;color:#fff;border:none;border-radius:4px;padding:6px 10px;cursor:pointer;font-size:.78rem}
+.atalho.vermelho{background:#9b2c2c}
+.ok{color:#2f6b46}.aviso-cor{color:#9b6b1f}.ruim{color:#9b2c2c}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="/logo.png" alt="" class="logo" style="width:74px;height:74px">
+  <div class="nome" style="font-family:'Source Sans 3',sans-serif">
+    <span class="linha1" style="font-size:1.2rem;font-family:inherit;color:#f3d98d">Administração</span>
+  </div>
+</header>
+<div class="corpo">
+  <form class="painel senha" id="login">
+    <h2 style="margin-top:0">Acesso restrito</h2>
+    <label>Senha<input type="password" name="token" required autofocus></label>
+    <button type="submit">Entrar</button>
+    <p class="erro hidden" id="erro"></p>
+  </form>
+  <div id="conteudo" class="hidden">
+    <p class="pequeno" id="status"></p>
+    <div class="painel"><h3>Pedidos</h3><div id="pedidos"></div></div>
+    <div class="painel"><h3>Testemunhos</h3><div id="testemunhos"></div></div>
+    <div class="painel"><h3>Pessoas</h3><div id="pessoas"></div></div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let SENHA = "";
+
+async function acao(tipo,id,operacao){
+  if(!confirm(operacao+" este item?")) return;
+  const r=await fetch('/api/admin/acao',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({token:SENHA,tipo:tipo,id:id,operacao:operacao})});
+  const d=await r.json();
+  if(!r.ok){alert(d.erro||'Erro');return}
+  carregar();
+}
+
+function linhaStatus(s){
+  if(s==='aprovado') return '<span class="ok">aprovado</span>';
+  if(s==='convertido') return '<span class="aviso-cor">oração pela conversão</span>';
+  if(s==='revisar') return '<span class="aviso-cor">em revisão</span>';
+  return '<span class="ruim">'+esc(s)+'</span>';
+}
+
+async function carregar(){
+  const r=await fetch('/api/admin?token='+encodeURIComponent(SENHA));
+  if(!r.ok){$('status').textContent='Senha inválida.';return}
+  const d=await r.json();
+  $('status').textContent=(d.pessoas||[]).length+' pessoas · '+(d.pedidos||[]).length+' pedidos · '+(d.testemunhos||[]).length+' testemunhos';
+  $('pedidos').innerHTML='<table><tr><th>Nome</th><th>Texto</th><th>Status</th><th></th></tr>'+
+    (d.pedidos||[]).map(p=>`<tr><td>${esc(p.nome)}</td><td>${esc(p.texto)}</td><td>${linhaStatus(p.status)}</td><td><button class="atalho" onclick="acao('pedidos','${p.id}','aprovar')">Aprovar</button> <button class="atalho" onclick="acao('pedidos','${p.id}','rejeitar')">Rejeitar</button> <button class="atalho vermelho" onclick="acao('pedidos','${p.id}','excluir')">Excluir</button></td></tr>`).join('')+'</table>';
+  $('testemunhos').innerHTML='<table><tr><th>Nome</th><th>Data</th><th>Texto</th><th>Status</th><th></th></tr>'+
+    (d.testemunhos||[]).map(t=>{const peso=(d.pessoas||[]).find(x=>x.id===t.pessoa);return `<tr><td>${esc(peso?peso.nome:'')}</td><td>${esc(t.data)}</td><td>${esc(t.texto)}</td><td>${linhaStatus(t.status)}</td><td><button class="atalho" onclick="acao('testemunhos','${t.id}','aprovar')">Aprovar</button> <button class="atalho vermelho" onclick="acao('testemunhos','${t.id}','excluir')">Excluir</button></td></tr>`}).join('')+'</table>';
+  $('pessoas').innerHTML='<table><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th></th></tr>'+
+    (d.pessoas||[]).map(p=>`<tr><td>${esc(p.nome)}</td><td>${esc(p.email)}</td><td>${esc(p.zap)}</td><td><button class="atalho vermelho" onclick="acao('pessoas','${p.id}','excluir')">Excluir</button></td></tr>`).join('')+'</table>';
+}
+
+$('login').addEventListener('submit',async e=>{
+  e.preventDefault();const erro=$('erro');erro.classList.add('hidden');
+  SENHA=new FormData(e.target).get('token');
+  const ok=await carregar();
+  if($('status').textContent!=='Senha inválida.'){$('login').classList.add('hidden');$('conteudo').classList.remove('hidden')}
+  else{erro.textContent='Senha inválida.';erro.classList.remove('hidden')}
+});
+</script>
+</body>
+</html>

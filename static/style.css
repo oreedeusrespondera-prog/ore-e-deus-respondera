@@ -1,33 +1,66 @@
-:root{--bg:#faf8f3;--card:#fffdf9;--ink:#242b26;--muted:#6b7168;--green:#2f5d4a;--gold:#a67c2e;--line:#e3dccd}
+:root{
+  --bg:#fbf9f4;--card:#fffdf8;--ink:#2a2b26;--muted:#6f7268;
+  --ouro:#c89a3c;--ouro-claro:#f3d98d;--escuro:#11120f;--linha:#e6ddc9;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;line-height:1.6}
-header{background:var(--card);border-bottom:1px solid var(--line);text-align:center;padding:24px 16px 18px}
-header h1{margin:0;color:var(--green);font-size:1.9rem;font-weight:normal}
-header em{color:var(--gold);font-style:italic}
-header p{margin:8px 0 0;font-size:.72rem;letter-spacing:.24em;color:var(--muted)}
-.aviso{max-width:860px;margin:16px auto 0;padding:12px 16px;background:#f2ecdd;border-left:3px solid var(--gold);border-radius:5px;font-size:.88rem}
-.aviso-pequeno{font-size:.85rem;background:#f2ecdd;padding:8px 12px;border-radius:5px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3",Georgia,sans-serif;line-height:1.6}
+
+/* Cabeçalho no estilo do emblema: fundo escuro, dourado e caligrafia. */
+.topo{
+  position:relative;text-align:center;padding:26px 16px 22px;
+  background:radial-gradient(circle at 50% 35%,#2b2416 0%,#14140f 55%,#0b0b09 100%);
+  border-bottom:3px solid var(--ouro);overflow:hidden;
+}
+.topo:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 110%,rgba(200,154,60,.18),transparent 60%)}
+.logo{position:relative;width:132px;height:132px;object-fit:contain;display:block;margin:0 auto 6px;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.nome{position:relative;line-height:.92;font-family:"Great Vibes",cursive}
+.nome span{display:block}
+.nome .linha1,.nome .linha3{font-size:2.1rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.nome .linha2{font-size:3.6rem;color:var(--ouro-claro);
+  background:linear-gradient(180deg,#fff3c4 0%,#e3b34e 45%,#a9761f 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.subtitulo{position:relative;margin:8px 0 0;color:var(--ouro-claro);font-size:.66rem;letter-spacing:.34em}
+.idiomas{position:absolute;top:12px;right:14px;display:flex;gap:4px;z-index:2}
+.idiomas button{background:rgba(255,255,255,.08);border:1px solid rgba(243,217,141,.35);color:#f3d98d;
+  border-radius:4px;padding:4px 8px;font:600 .7rem "Source Sans 3",sans-serif;cursor:pointer}
+.idiomas button.ativo{background:var(--ouro);color:#1a1508;border-color:var(--ouro)}
+
+.aviso{max-width:860px;margin:16px auto 0;padding:12px 16px;background:#f5eedc;
+  border-left:3px solid var(--ouro);border-radius:5px;font-size:.9rem}
+.aviso-pequeno{font-size:.85rem;background:#f5eedc;padding:8px 12px;border-radius:5px}
 main{max-width:860px;margin:0 auto;padding:28px 20px 60px}
-h2{font-size:1.7rem;color:var(--green);font-weight:normal;text-align:center}
-h3{color:var(--green)}
-form{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;max-width:640px;margin:0 auto}
+h2{font-size:1.55rem;color:#7a5a1e;font-weight:600;text-align:center}
+h3{color:#7a5a1e}
+form{background:var(--card);border:1px solid var(--linha);border-radius:8px;padding:24px;max-width:640px;margin:0 auto}
 label{display:block;margin-bottom:14px;color:var(--muted)}
-input,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:5px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+input,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--linha);
+  border-radius:5px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
 label.check{display:flex;gap:8px;align-items:flex-start}
 label.check input{width:auto;margin-top:4px}
-button,.botao{display:inline-block;background:var(--green);color:#fff;border:none;border-radius:5px;padding:12px 22px;font:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
-.cartao{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:24px;max-width:640px;margin:20px auto}
-.cartao .autor{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.versos{border-top:1px solid var(--line);padding-top:14px;font-size:.9rem;color:var(--muted);font-style:italic}
-.versos b{color:var(--green);font-style:normal}
+button,.botao{display:inline-block;background:linear-gradient(180deg,#b98a2e,#8d661c);color:#fff;
+  border:none;border-radius:5px;padding:12px 22px;font:inherit;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none}
+button:hover,.botao:hover{filter:brightness(1.08)}
+.cartao{background:var(--card);border:1px solid var(--linha);border-left:3px solid var(--ouro);
+  border-radius:8px;padding:24px;max-width:640px;margin:20px auto}
+.cartao .autor{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#8a6520}
+.versos{border-top:1px solid var(--linha);padding-top:14px;font-size:.9rem;color:var(--muted);font-style:italic}
+.versos b{color:#7a5a1e;font-style:normal}
 .pequeno{font-size:.82rem;color:var(--muted);text-align:center}
-.anuncio{min-height:90px;margin:24px auto;max-width:728px;border:1px dashed var(--line);border-radius:6px;background:#fffdf9}
-.links{text-align:center;margin-top:30px}
-.links a{color:var(--green)}
 .erro{color:#9b2c2c}
 .hidden{display:none!important}
 #lista{max-width:640px;margin:0 auto}
-.item{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px}
-footer{text-align:center;border-top:1px solid var(--line);background:var(--card);padding:22px}
-footer a{color:var(--green)}
-@media(max-width:700px){h2{font-size:1.35rem}header h1{font-size:1.45rem}}
+.item{background:var(--card);border:1px solid var(--linha);border-radius:6px;padding:14px;margin-bottom:12px}
+.anuncio{min-height:90px;margin:24px auto;max-width:728px;border:1px dashed var(--line,#e6ddc9);border-radius:6px;background:#fffdf9}
+.links{text-align:center;margin-top:30px}
+.links a{color:#7a5a1e}
+footer{text-align:center;border-top:1px solid var(--linha);background:#fffdf8;padding:22px}
+footer a{color:#7a5a1e}
+@media(max-width:700px){
+  h2{font-size:1.3rem}
+  .logo{width:104px;height:104px}
+  .nome .linha1,.nome .linha3{font-size:1.6rem}
+  .nome .linha2{font-size:2.8rem}
+}

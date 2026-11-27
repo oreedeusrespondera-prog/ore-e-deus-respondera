@@ -3,28 +3,37 @@ sdk: docker
 app_port: 7860
 ---
 
-# Ore e Deus Responderá — site para publicar
+# Ore e Deus Responderá — site publicado
 
-Site em Python puro (sem dependências), pronto para Hugging Face Spaces (Docker) ou Render.
+Site em Python puro (sem dependências), no ar em:
+**https://ore-e-deus-respondera-d0er.onrender.com**
+
+## Administração (endereço secreto)
+`/painel-b6b52a5e580fff75092d` — não está linkado em nenhum lugar do site.
+Senha: variável `ADMIN` no Render.
+
+## Idiomas
+Português (padrão), inglês e espanhol. Escolha no canto superior direito.
+O navegador detecta o idioma na primeira visita e a escolha fica salva.
+
+## Filtro de conteúdo
+Pedidos fora do padrão cristão são transformados em uma oração pela conversão
+da pessoa (um encontro real com Cristo), em vez de serem recusados.
+Testemunhos não cristãos são barrados.
+O filtro é local (gratuito, sem chave). Se a variável `GEMINI_KEY` for definida,
+o Google Gemini passa a fazer a classificação.
+
+## Dados
+Salvos no repositório privado `ore-e-deus-respondera-dados` via `DATA_TOKEN`.
+Sobrevivem a reinícios e deploys.
+
+## Outros arquivos
+- `Dockerfile` — imagem de deploy.
+- `render.yaml` —Blueprint do Render (plano free).
+- `.github/workflows/keep-alive.yml` — ping a cada 5 min + commit mensal.
 
 ## Testar localmente
 ```
-cd site-online
 python app.py
 ```
 Abra http://localhost:7860
-
-## Publicar no Hugging Face Space (gratuito)
-1. Crie conta em https://huggingface.co
-2. Crie um token de acesso com permissão **Write** (Settings → Access Tokens).
-3. Me passe o token — eu crio o Space e envio os arquivos:
-   -tipo: Docker SDK
-   - nome: `ore-e-deus-respondera`
-   - endereço: `https://huggingface.co/spaces/SEU-USUARIO/ore-e-deus-respondera`
-
-## Variáveis
-- `PORT`: porta (padrão 7860; Render define 10000 automaticamente).
-- `ADMIN`: senha da área administrativa (padrão `admin`) — trocar antes de publicar.
-
-## Dados
-Ficam em `data/store.json`. Em planos gratuitos o disco pode ser reiniciado; para persistência garantida, conecte um banco externo gratuito depois.

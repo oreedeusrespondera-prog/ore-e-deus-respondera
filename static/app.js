@@ -1,6 +1,7 @@
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = (s) => String(s || "").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let TOKEN = "";
+let ULTIMO = null;
 
 async function api(path, options) {
   const r = await fetch(path, options);
@@ -12,6 +13,13 @@ function show(id) {
   ["inicio","confirmacao","meus"].forEach(v => $(v).classList.toggle("hidden", v !== id));
   window.scrollTo({top:0, behavior:"smooth"});
 }
+function versosHtml(versos) {
+  return (versos || []).map(v => `<div><b>${esc(v.ref)}</b> — ${esc(v.texto)}</div>`).join("");
+}
+function pintarAviso() {
+  $("aviso").textContent = t("notice");
+  $("aviso2").textContent = t("notice");
+}
 
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -19,13 +27,14 @@ $("form").addEventListener("submit", async (e) => {
   const f = new FormData(e.target);
   try {
     const d = await api("/api/pedido", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({
-      nome:f.get("nome"), email:f.get("email"), whatsapp:f.get("whatsapp"), texto:f.get("texto"), consent:f.get("consent")==="on"
+      nome:f.get("nome"), email:f.get("email"), whatsapp:f.get("whatsapp"), texto:f.get("texto"), consent:f.get("consent")==="on", lang:window.IDIOMA
     })});
     TOKEN = d.token;
+    ULTIMO = d;
     $("meu-link").href = "/?token=" + encodeURIComponent(d.token);
     $("autor").textContent = d.pedido ? d.pedido.autor : "";
-    $("pedido").textContent = d.pedido ? d.pedido.texto : "Em breve alguém orará por você.";
-    $("versos").innerHTML = d.pedido ? d.pedido.versos.map(v=>`<div><b>${esc(v.ref)}</b> — ${esc(v.texto)}</div>`).join("") : "";
+    $("pedido").textContent = d.pedido ? d.pedido.texto : t("nenhum_recebido");
+    $("versos").innerHTML = d.pedido ? versosHtml(d.pedido.versos) : "";
     show("confirmacao");
   } catch(ex) { erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
@@ -36,26 +45,45 @@ $("testemunho").addEventListener("submit", async (e) => {
   const f = new FormData(e.target);
   try {
     await api("/api/testemunho", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({token:TOKEN, data:f.get("data"), texto:f.get("texto")})});
-    erro.style.color = "var(--green)"; erro.textContent = "Testemunho recebido."; erro.classList.remove("hidden");
+    erro.style.color = "#7a5a1e"; erro.textContent = t("testemunho_enviado"); erro.classList.remove("hidden");
     e.target.reset();
   } catch(ex) { erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
 
+async function carregarTestemunhos() {
+  const t = await api("/api/testimonies");
+  $("testemunhos").innerHTML = t.itens.length
+    ? t.itens.map(x=>`<div class="item"><div class="autor">${esc(x.nome)} · ${esc(x.data)}</div>${esc(x.texto)}</div>`).join("")
+    : `<p class='pequeno'>${esc(window.t ? window.t("nenhum_testemunho") : "Nenhum testemunho publicado ainda.")}</p>`;
+}
+
+async function carregarMe() {
+  if (!TOKEN) return;
+  const me = await api("/api/me?token=" + encodeURIComponent(TOKEN) + "&lang=" + encodeURIComponent(window.IDIOMA));
+  $("lista").innerHTML = me.recebidos.length
+    ? me.recebidos.map(r=>`<div class="item"><div class="autor">${esc(r.autor)} · ${esc((r.data||"").slice(0,10))}</div><p>${esc(r.texto)}</p><div class="versos">${versosHtml(r.versos)}</div></div>`).join("")
+    : `<p class='pequeno'>${esc(window.t("nenhum_recebido"))}</p>`;
+}
+
+document.addEventListener("idioma", () => {
+  pintarAviso();
+  if (ULTIMO && ULTIMO.pedido) {
+    $("pedido").textContent = ULTIMO.pedido.texto;
+    $("versos").innerHTML = versosHtml(window.IDIOMAS[window.IDIOMA].versos);
+  }
+  carregarTestemunhos().catch(()=>{});
+  carregarMe().catch(()=>{});
+});
+
 (async () => {
   try {
-    const cfg = await api("/api/config");
-    $("aviso").textContent = cfg.notice; $("aviso2").textContent = cfg.notice;
-    const t = await api("/api/testimonies");
-    $("testemunhos").innerHTML = t.itens.length
-      ? t.itens.map(x=>`<div class="item"><div class="autor">${esc(x.nome)} · ${esc(x.data)}</div>${esc(x.texto)}</div>`).join("")
-      : "<p class='pequeno'>Nenhum testemunho publicado ainda.</p>";
+    pintarAviso();
+    await carregarTestemunhos();
     const token = new URLSearchParams(location.search).get("token");
     if (token) {
       TOKEN = token;
-      const me = await api("/api/me?token=" + encodeURIComponent(token));
-      $("lista").innerHTML = me.recebidos.length
-        ? me.recebidos.map(r=>`<div class="item"><div class="autor">${esc(r.autor)} · ${esc(r.data.slice(0,10))}</div><p>${esc(r.texto)}</p><div class="versos">${r.versos.map(v=>`<b>${esc(v.ref)}</b> — ${esc(v.texto)}`).join("<br>")}</div></div>`).join("")
-        : "<p class='pequeno'>Você ainda não recebeu pedidos.</p>";
+      await carregarMe();
+      $("meus").querySelector("h2").textContent = t("titulo_meus");
       show("meus");
     }
   } catch(ex) { console.error(ex); }

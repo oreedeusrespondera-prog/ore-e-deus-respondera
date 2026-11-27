@@ -4,70 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ore e Deus Responderá — corrente de oração</title>
+<meta name="description" content="Corrente de oração gratuita: escreva seu pedido, receba o pedido de outra pessoa e ore por ela.">
+<link rel="icon" href="/favicon.png" type="image/png">
+<meta property="og:title" content="Ore e Deus Responderá">
+<meta property="og:description" content="Alguém está esperando sua oração — e alguém está orando por você.">
+<meta property="og:image" content="/og-image.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header>
-  <h1>Ore <em>e</em> Deus Responderá</h1>
-  <p>CORRENTE DE ORAÇÃO</p>
+<header class="topo">
+  <img src="/logo.png" alt="" class="logo">
+  <div class="nome">
+    <span class="linha1" data-i18n="nome1">Ore e</span>
+    <span class="linha2" data-i18n="nome2">Deus</span>
+    <span class="linha3" data-i18n="nome3">responderá</span>
+  </div>
+  <p class="subtitulo" data-i18n="subtitulo">CORRENTE DE ORAÇÃO</p>
+  <nav class="idiomas" aria-label="Idioma">
+    <button type="button" data-lang="pt" class="ativo">PT</button>
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="es">ES</button>
+  </nav>
 </header>
+
 <div class="aviso" id="aviso"></div>
 
 <main>
 <section id="inicio">
-  <h2>Alguém está esperando sua oração — e alguém está orando por você.</h2>
+  <h2 data-i18n="hero">Alguém está esperando sua oração — e alguém está orando por você.</h2>
   <form id="form">
-    <label>Primeiro nome <input name="nome" required></label>
-    <label>E-mail <input name="email" type="email" required></label>
-    <label>WhatsApp <input name="whatsapp" required></label>
-    <label>Seu pedido <textarea name="texto" rows="5" required></textarea></label>
-    <label class="check"><input type="checkbox" name="consent" required> Autorizo compartilhar meu pedido com outra pessoa, com meu primeiro nome.</label>
-    <button>Enviar e receber um pedido</button>
+    <label><span data-i18n="primeiro_nome">Primeiro nome</span><input name="nome" required></label>
+    <label><span data-i18n="email">E-mail</span><input name="email" type="email" required></label>
+    <label><span data-i18n="whatsapp">WhatsApp</span><input name="whatsapp" required></label>
+    <label><span data-i18n="seu_pedido">Seu pedido</span><textarea name="texto" rows="5" required></textarea></label>
+    <label class="check"><input type="checkbox" name="consent" required><span data-i18n="consent">Autorizo compartilhar meu pedido com outra pessoa, com meu primeiro nome.</span></label>
+    <button type="submit" data-i18n="enviar">Enviar e receber um pedido</button>
     <p class="erro hidden" id="erro"></p>
   </form>
 </section>
 
 <section id="confirmacao" class="hidden">
-  <h2>Seu pedido foi recebido.</h2>
+  <h2 data-i18n="recebido">Seu pedido foi recebido.</h2>
   <p class="aviso-pequeno" id="aviso2"></p>
   <div class="cartao" id="cartao">
     <div class="autor" id="autor"></div>
     <p id="pedido"></p>
     <div class="versos" id="versos"></div>
   </div>
-  <p><a class="botao" id="meu-link">Ver meus pedidos</a></p>
-  <p class="pequeno">Ore por quem pediu, com caridade e em silêncio.</p>
+  <p><a class="botao" id="meu-link" data-i18n="meus_pedidos">Ver meus pedidos</a></p>
+  <p class="pequeno" data-i18n="ore_nota">Ore por quem pediu, com caridade e em silêncio.</p>
 </section>
 
 <section id="meus" class="hidden">
-  <h2>Meus pedidos</h2>
+  <h2 data-i18n="meus_pedidos">Meus pedidos</h2>
   <div id="lista"></div>
-  <h3>Informar resposta</h3>
+  <h3 data-i18n="informar">Informar resposta</h3>
   <form id="testemunho">
-    <label>Data da resposta <input type="date" name="data" required></label>
-    <label>Testemunho <textarea name="texto" rows="4" required></textarea></label>
-    <button>Enviar testemunho</button>
+    <label><span data-i18n="data_resposta">Data da resposta</span><input type="date" name="data" required></label>
+    <label><span data-i18n="testemunho">Testemunho</span><textarea name="texto" rows="4" required></textarea></label>
+    <button type="submit" data-i18n="enviar_testemunho">Enviar testemunho</button>
     <p class="erro hidden" id="erro2"></p>
   </form>
 </section>
 
 <section>
-  <h2>Testemunhos</h2>
+  <h2 data-i18n="testemunhos">Testemunhos</h2>
   <div id="testemunhos"></div>
 </section>
 
-<!-- Espaço reservado para anúncios (AdSense). Nunca inserir dentro de pedidos ou testemunhos. -->
 <div id="espaco-anuncio" class="anuncio"></div>
 </main>
 
 <footer>
-  <p>Ore e Deus Responderá · Corrente de oração</p>
+  <p>Ore e Deus Responderá · <span data-i18n="corrente">Corrente de oração</span></p>
   <p class="pequeno">
-    <a href="/sobre">Sobre</a> · <a href="/privacidade">Privacidade</a> ·
-    <a href="/termos">Termos de uso</a> · <a href="/contato">Contato</a>
+    <a href="/sobre" data-i18n="sobre">Sobre</a> ·
+    <a href="/privacidade" data-i18n="privacidade">Privacidade</a> ·
+    <a href="/termos" data-i18n="termos">Termos de uso</a> ·
+    <a href="/contato" data-i18n="contato">Contato</a>
   </p>
-  <p class="pequeno"><a href="/admin">Administração</a></p>
 </footer>
+<script src="/i18n.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

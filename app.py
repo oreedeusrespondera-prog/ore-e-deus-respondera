@@ -2,7 +2,6 @@
 """Ore e Deus Responderá — site publicável (Python puro, sem dependências)."""
 import json
 import os
-import re
 import base64
 import secrets
 import datetime
@@ -15,12 +14,54 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data", "store.json")
 STATIC = os.path.join(BASE, "static")
 
-# Persistência: repositório privado no GitHub (gratuito, sobrevive a reinícios).
+# Endereço secreto da administração (não é linkado em nenhum lugar do site).
+ADMIN_PATH = "/painel-b6b52a5e580fff75092d"
+
+# Persistência em repositório privado no GitHub (sobrevive a reinícios).
 GH_TOKEN = os.environ.get("DATA_TOKEN", "")
 GH_REPO = os.environ.get("DATA_REPO", "oreedeusrespondera-prog/ore-e-deus-respondera-dados")
 GH_PATH = "store.json"
 LOCK = threading.RLock()
 SHA = [None]
+
+# Chave opcional do Gemini. Se definida, a IA decide; senão, usa o filtro local.
+GEMINI_KEY = os.environ.get("GEMINI_KEY", "")
+
+NOTICE = ("Aviso: Esta é uma corrente de oração — um ora pelo outro. "
+          "Você receberá um outro pedido para também participar.")
+
+VERSOS = [
+    {"ref": "Tiago 5:16", "texto": "Orai uns pelos outros, para que sejais curados. A oração eficaz do justo pode muito em seus efeitos."},
+    {"ref": "2 Coríntios 1:11", "texto": "com a ajuda das vossas orações por nós, para que, por muitos, sejam dadas graças a Deus por nós."},
+    {"ref": "Mateus 18:19", "texto": "Se dois de vós concordarem na terra acerca de qualquer coisa que pedirem, isso lhes será feito por meu Pai que está nos céus."},
+]
+
+# Quando o pedido foge ao padrão cristão, a pessoa passa a ser o motivo da oração.
+CONVERSAO = {
+    "pt": "Ore por {nome}, para que o Senhor tenha misericórdia e o conduza a um encontro real com Jesus Cristo. Amém.",
+    "en": "Pray for {name}, that the Lord may have mercy and lead them to a real encounter with Jesus Christ. Amen.",
+    "es": "Ora por {nombre}, para que el Señor tenga misericordia y lo lleve a un encuentro real con Jesucristo. Amén.",
+}
+
+CRISTAOS = [
+    "deus", "jesus", "cristo", "or", "oracao", "oração", "amen", "amém", "biblia", "bíblia",
+    "evangelho", "igreja", "espirito", "espírito", "graca", "graça", "senhor", "fe", "salmo",
+    "batismo", "batizado", "convers", "cristao", "cristão", "louvado", "gloria", "glória",
+    "obrigado", "parabens", "parabéns", "milagre", "curado", "curada", "resposta",
+]
+# Sinais contrários aos padrões cristãos.
+CONTRARIOS_FORTES = [
+    "alá", "islam", "islamismo", "maomé", "maome", "buda", "budista", "hindu", "xamanismo",
+    "espiritismo", "kardec", "umbanda", "candomblé", "candomble", "macumba", "reiki",
+    "horóscopo", "horoscopo", "astrologia", "tarot", "cartomante", "bruxaria", "bruxo",
+    "feitico", "feitiço", "feiti", "magia negra", "satanás", "satanas", "lucifer",
+    "deus não existe", "deus nao existe", "jesus é mentira", "jesus e mentira",
+    "bíblia é falsa", "biblia e falsa", "odeio deus", "amaldiçoo", "amaldicoo",
+    "porn", "orgasmo", "incesto", "matar", "assassinar", "suicid", "automutila",
+    "vingan", "tráfico", "trafico", "roubo", "golpe", "droga",
+]
+# Palavras que só são problema se não houver contexto cristão (ex.: "livra-nos do diabo").
+CONTRARIOS_CONTEXTUAIS = ["diabo", "tentação", "tentacao", "sexo"]
 
 
 def gh_headers():
@@ -51,18 +92,6 @@ def gh_put(conteudo, sha):
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.load(r)
 
-NOTICE = ("Aviso: Esta é uma corrente de oração — um ora pelo outro. "
-          "Você receberá um outro pedido para também participar.")
-
-VERSOS = [
-    {"ref": "Tiago 5:16", "texto": "Orai uns pelos outros, para que sejais curados. A oração eficaz do justo pode muito em seus efeitos."},
-    {"ref": "2 Coríntios 1:11", "texto": "com a ajuda das vossas orações por nós, para que, por muitos, sejam dadas graças a Deus por nós."},
-    {"ref": "Mateus 18:19", "texto": "Se dois de vós concordarem na terra acerca de qualquer coisa que pedirem, isso lhes será feito por meu Pai que está nos céus."},
-]
-
-REJEITAR = ["matar", "mal a", "feiti", "blasf", "porn", "suicid", "crime", "vingan"]
-REVISAR = ["depress", "luto", "divorc", "depend", "droga", "cancer", "hospital"]
-
 
 def carregar():
     vazio = {"pessoas": [], "pedidos": [], "entregas": [], "testemunhos": []}
@@ -70,9 +99,8 @@ def carregar():
         try:
             texto, sha = gh_get()
             SHA[0] = sha
-            dados = json.loads(texto)
             print("Dados carregados do GitHub.", flush=True)
-            return dados
+            return json.loads(texto)
         except Exception as e:
             print("Falha ao carregar do GitHub:", e, flush=True)
     if os.path.exists(DATA):
@@ -102,13 +130,59 @@ def salvar(d):
 DB = carregar()
 
 
-def filtro(texto):
+def filtro_ia(texto, tipo):
+    """Usa o Gemini se houver chave; senão retorna None para o filtro local."""
+    if not GEMINI_KEY:
+        return None
+    regra = ("Se for pedido de oração cristão, responda APROVADO. Se o texto ou a pessoa "
+             "estiver fora dos padrões cristãos (outra religião, ocultismo, blasfêmia, "
+             "violência ou conteúdo sexual), responda CONVERTIDO para pedidos e REJEITADO "
+             "para testemunhos. Responda apenas uma palavra.") if tipo == "pedido" else (
+             "Se for testemunho de uma resposta de Deus dentro da fé cristã, responda "
+             "APROVADO. Se for não cristão, responda REJEITADO. Responda apenas uma palavra.")
+    try:
+        corpo = json.dumps({"contents": [{"parts": [{"text": regra + "\n\nTexto: " + texto}]}]}).encode()
+        req = urllib.request.Request(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + GEMINI_KEY,
+            data=corpo, headers={"Content-Type": "application/json"}, method="POST")
+        with urllib.request.urlopen(req, timeout=20) as r:
+            d = json.load(r)
+        saida = d["candidates"][0]["content"]["parts"][0]["text"].strip().upper()
+        for opcao in ("APROVADO", "CONVERTIDO", "REJEITADO"):
+            if opcao in saida:
+                return opcao.lower()
+    except Exception as e:
+        print("Filtro IA indisponível:", e, flush=True)
+    return None
+
+
+def classificar(texto, tipo):
+    outro = filtro_ia(texto, tipo)
+    if outro in ("aprovado", "convertido", "rejeitado"):
+        return outro
     t = texto.lower()
-    if any(p in t for p in REJEITAR):
-        return "rejeitado"
-    if any(p in t for p in REVISAR):
-        return "revisar"
-    return "aprovado"
+    n_cr = sum(1 for p in CRISTAOS if p in t)
+    fortes = [p for p in CONTRARIOS_FORTES if p in t]
+    contextuais = [p for p in CONTRARIOS_CONTEXTUAIS if p in t]
+    if tipo == "testemunho":
+        if fortes or contextuais:
+            return "rejeitado"
+        return "aprovado" if n_cr else "revisar"
+    # Pedidos: o que não bate com o padrão vira oração pela conversão da pessoa.
+    if fortes:
+        return "convertido"
+    if contextuais and not n_cr:
+        return "convertido"
+    return "aprovado" if n_cr else "revisar"
+
+
+def texto_pedido(pedido, lang="pt"):
+    if pedido.get("status") == "convertido":
+        texto = CONVERSAO.get(lang, CONVERSAO["pt"])
+        for marcador in ("{nome}", "{name}", "{nombre}"):
+            texto = texto.replace(marcador, pedido.get("nome", ""))
+        return texto
+    return pedido.get("texto", "")
 
 
 def ja_entregue(pedido, pessoa):
@@ -126,7 +200,7 @@ def entregar(pedido, pessoa, canal):
 
 def escolher_pedido(pessoa_id):
     for r in DB["pedidos"]:
-        if r["status"] == "aprovado" and r["autor"] != pessoa_id and not ja_entregue(r["id"], pessoa_id):
+        if r["status"] in ("aprovado", "convertido") and r["autor"] != pessoa_id and not ja_entregue(r["id"], pessoa_id):
             return r
     return None
 
@@ -137,11 +211,17 @@ def semana():
 
 
 def travado(fn):
-    """Serializa requisições para não perder gravações concurrentes."""
     def wrapper(self, *args, **kwargs):
         with LOCK:
             return fn(self, *args, **kwargs)
     return wrapper
+
+
+TIPOS_MIME = {
+    ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8", ".png": "image/png",
+    ".ico": "image/x-icon",
+}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -153,18 +233,23 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(b)))
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(b)
 
-    def html(self, nome):
+    def arquivo(self, nome, extra=None):
         p = os.path.join(STATIC, nome)
         if not os.path.exists(p):
             return self.send_error(404)
         with open(p, "rb") as f:
             b = f.read()
+        ext = os.path.splitext(nome)[1].lower()
         self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8" if nome.endswith(".html") else "text/css; charset=utf-8" if nome.endswith(".css") else "application/javascript; charset=utf-8")
+        self.send_header("Content-Type", TIPOS_MIME.get(ext, "application/octet-stream"))
         self.send_header("Content-Length", str(len(b)))
+        self.send_header("Cache-Control", "public, max-age=3600")
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(b)
 
@@ -177,13 +262,13 @@ class Handler(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         p, q = u.path, parse_qs(u.query)
         if p in ("/", "/index.html"):
-            return self.html("index.html")
-        if p == "/style.css":
-            return self.html("style.css")
-        if p == "/app.js":
-            return self.html("app.js")
+            return self.arquivo("index.html")
+        if p == ADMIN_PATH:
+            return self.arquivo("admin.html", {"X-Robots-Tag": "noindex, nofollow"})
+        if p in ("/style.css", "/app.js", "/i18n.js", "/logo.png", "/favicon.png", "/og-image.png"):
+            return self.arquivo(p[1:])
         if p in ("/sobre", "/contato", "/privacidade", "/termos"):
-            return self.html(p[1:] + ".html")
+            return self.arquivo(p[1:] + ".html")
         if p == "/api/config":
             return self.json({"notice": NOTICE, "versos": VERSOS})
         if p == "/api/testimonies":
@@ -193,6 +278,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.json({"itens": itens})
         if p == "/api/me":
             token = (q.get("token") or [""])[0]
+            lang = (q.get("lang") or ["pt"])[0]
             pessoa = next((x for x in DB["pessoas"] if x["token"] == token), None)
             if not pessoa:
                 return self.json({"erro": "Link inválido."}, 401)
@@ -208,8 +294,9 @@ class Handler(BaseHTTPRequestHandler):
                 if e["pessoa"] != pessoa["id"]:
                     continue
                 r = next((x for x in DB["pedidos"] if x["id"] == e["pedido"]), None)
-                if r and r["status"] == "aprovado":
-                    recebidos.append({"texto": r["texto"], "autor": r["nome"], "data": e["data"], "versos": r["versos"]})
+                if r and r["status"] in ("aprovado", "convertido"):
+                    recebidos.append({"texto": texto_pedido(r, lang), "autor": r["nome"],
+                                      "data": e["data"], "versos": r["versos"]})
             return self.json({"nome": pessoa["nome"], "recebidos": recebidos})
         if p == "/api/admin":
             if (q.get("token") or [""])[0] != os.environ.get("ADMIN", "admin"):
@@ -223,9 +310,10 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/pedido":
             d = self.corpo()
             nome, email, zap, texto = [(d.get(k) or "").strip() for k in ("nome", "email", "whatsapp", "texto")]
+            lang = d.get("lang", "pt")
             if not nome or not email or not zap or len(texto) < 5 or not d.get("consent"):
                 return self.json({"erro": "Preencha todos os campos."}, 400)
-            status = filtro(texto)
+            status = classificar(texto, "pedido")
             pessoa = next((x for x in DB["pessoas"] if x["email"] == email.lower() or x["zap"] == zap), None)
             if not pessoa:
                 pessoa = {"id": secrets.token_hex(6), "nome": nome, "email": email.lower(),
@@ -237,16 +325,16 @@ class Handler(BaseHTTPRequestHandler):
                           "texto": texto, "status": status, "versos": VERSOS,
                           "data": datetime.datetime.now(datetime.timezone.utc).isoformat()}
                 DB["pedidos"].append(pedido)
-                if status == "aprovado":
-                    for outro in DB["pessoas"]:
-                        if outro["id"] != pessoa["id"]:
-                            entregar(pedido["id"], outro["id"], "site")
+                for outro in DB["pessoas"]:
+                    if outro["id"] != pessoa["id"]:
+                        entregar(pedido["id"], outro["id"], "site")
             proximo = escolher_pedido(pessoa["id"])
             if proximo:
                 entregar(proximo["id"], pessoa["id"], "site")
             salvar(DB)
             return self.json({"status": status, "token": pessoa["token"],
-                              "pedido": {"texto": proximo["texto"], "autor": proximo["nome"], "versos": proximo["versos"]} if proximo else None,
+                              "pedido": {"texto": texto_pedido(proximo, lang), "autor": proximo["nome"],
+                                         "versos": proximo["versos"]} if proximo else None,
                               "notice": NOTICE})
         if p == "/api/testemunho":
             d = self.corpo()
@@ -256,9 +344,27 @@ class Handler(BaseHTTPRequestHandler):
             texto = (d.get("texto") or "").strip()
             if len(texto) < 5:
                 return self.json({"erro": "Escreva o testemunho."}, 400)
+            status = classificar(texto, "testemunho")
+            if status == "rejeitado":
+                return self.json({"erro": "Este testemunho não foi aceito pelo filtro de conteúdo cristão."}, 400)
             DB["testemunhos"].append({"id": secrets.token_hex(6), "pessoa": pessoa["id"],
-                                      "data": d.get("data", ""), "texto": texto,
-                                      "status": filtro(texto)})
+                                      "data": d.get("data", ""), "texto": texto, "status": status})
+            salvar(DB)
+            return self.json({"ok": True})
+        if p == "/api/admin/acao":
+            d = self.corpo()
+            if d.get("token") != os.environ.get("ADMIN", "admin"):
+                return self.json({"erro": "Não autorizado."}, 401)
+            tipo, ident, op = d.get("tipo"), d.get("id"), d.get("operacao")
+            if tipo not in DB or op not in ("aprovar", "rejeitar", "excluir"):
+                return self.json({"erro": "Ação inválida."}, 400)
+            item = next((x for x in DB[tipo] if x["id"] == ident), None)
+            if not item:
+                return self.json({"erro": "Item não encontrado."}, 404)
+            if op == "excluir":
+                DB[tipo].remove(item)
+            else:
+                item["status"] = "aprovado" if op == "aprovar" else "rejeitado"
             salvar(DB)
             return self.json({"ok": True})
         return self.json({"erro": "Não encontrado."}, 404)
