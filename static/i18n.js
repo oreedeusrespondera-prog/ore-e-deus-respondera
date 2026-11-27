@@ -2,6 +2,7 @@
 const IDIOMAS = {
   pt: {
     nome1: "Ore e", nome2: "Deus", nome3: "responderá",
+    nome_completo: "Ore e Deus Responderá",
     subtitulo: "CORRENTE DE ORAÇÃO",
     notice: "Aviso: Esta é uma corrente de oração — um ora pelo outro. Você receberá um outro pedido para também participar.",
     hero: "Alguém está esperando sua oração — e alguém está orando por você.",
@@ -50,6 +51,7 @@ const IDIOMAS = {
   },
   en: {
     nome1: "Pray and", nome2: "God", nome3: "will answer",
+    nome_completo: "Pray and God Will Answer",
     subtitulo: "PRAYER CHAIN",
     notice: "Notice: This is a prayer chain — one person prays for another. You will receive someone else's request so you can take part as well.",
     hero: "Someone is waiting for your prayer — and someone is praying for you.",
@@ -98,6 +100,7 @@ const IDIOMAS = {
   },
   es: {
     nome1: "Ora y", nome2: "Dios", nome3: "responderá",
+    nome_completo: "Ora y Dios Responderá",
     subtitulo: "CADENA DE ORACIÓN",
     notice: "Aviso: Esta es una cadena de oración — uno ora por otro. Recibirás la petición de otra persona para que también participes.",
     hero: "Alguien está esperando tu oración — y alguien está orando por ti.",
