@@ -55,7 +55,9 @@ body{
   letter-spacing:.06em;transition:background .2s,color .2s}
 .idiomas button:hover{background:rgba(240,211,141,.14)}
 .idiomas button.ativo{background:var(--dourado-500);color:var(--verde-900)}
-.logo{position:relative;z-index:2;display:block;width:112px;height:112px;margin:0 auto;
+.faixa{position:relative;z-index:2;display:block;width:100%;max-width:760px;height:auto;
+  margin:10px auto 0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.logo{position:relative;z-index:2;display:block;width:70px;height:70px;margin:0 auto;
   object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.45))}
 .subtitulo{position:relative;z-index:2;margin:8px 0 0;text-align:center;
   color:var(--dourado-300);font-size:.62rem;letter-spacing:.34em;font-weight:600}
@@ -138,7 +140,7 @@ footer a:hover{text-decoration:underline}
 
 @media(max-width:700px){
   h2{font-size:1.3rem}
-  .logo{width:88px;height:88px}
+  .faixa{margin-top:8px}
   .barra{height:44px}
   .marca{font-size:.62rem}
   .idiomas button{padding:4px 8px}

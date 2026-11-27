@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /painel-b6b52a5e580fff75092d
+
+Sitemap: https://ore-e-deus-respondera-d0er.onrender.com/sitemap.xml

@@ -3,6 +3,8 @@ const IDIOMAS = {
   pt: {
     nome1: "Ore e", nome2: "Deus", nome3: "responderá",
     nome_completo: "Ore e Deus Responderá",
+    titulo_pagina: "Ore e Deus Responderá — corrente de oração",
+    descricao_pagina: "Corrente de oração gratuita: escreva seu pedido, receba o pedido de outra pessoa e ore por ela.",
     subtitulo: "CORRENTE DE ORAÇÃO",
     notice: "Aviso: Esta é uma corrente de oração — um ora pelo outro. Você receberá um outro pedido para também participar.",
     hero: "Alguém está esperando sua oração — e alguém está orando por você.",
@@ -52,6 +54,8 @@ const IDIOMAS = {
   en: {
     nome1: "Pray and", nome2: "God", nome3: "will answer",
     nome_completo: "Pray and God Will Answer",
+    titulo_pagina: "Pray and God Will Answer — prayer chain",
+    descricao_pagina: "Free prayer chain: write a request, receive someone else's request and pray for them.",
     subtitulo: "PRAYER CHAIN",
     notice: "Notice: This is a prayer chain — one person prays for another. You will receive someone else's request so you can take part as well.",
     hero: "Someone is waiting for your prayer — and someone is praying for you.",
@@ -101,6 +105,8 @@ const IDIOMAS = {
   es: {
     nome1: "Ora y", nome2: "Dios", nome3: "responderá",
     nome_completo: "Ora y Dios Responderá",
+    titulo_pagina: "Ora y Dios Responderá — cadena de oración",
+    descricao_pagina: "Cadena de oración gratuita: escribe una petición, recibe la petición de otra persona y ora por ella.",
     subtitulo: "CADENA DE ORACIÓN",
     notice: "Aviso: Esta es una cadena de oración — uno ora por otro. Recibirás la petición de otra persona para que también participes.",
     hero: "Alguien está esperando tu oración — y alguien está orando por ti.",
@@ -184,6 +190,14 @@ function aplicarIdioma(lang) {
   if (icon) icon.href = "/favicon-" + IDIOMA + ".png";
   const og = document.querySelector('meta[property="og:image"]');
   if (og) og.content = location.origin + "/og-" + IDIOMA + ".png";
+  document.title = t("titulo_pagina");
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.content = t("descricao_pagina");
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = location.origin + "/?lang=" + IDIOMA;
+  document.querySelectorAll("img[data-banner]").forEach(img => {
+    img.src = "/faixa-" + IDIOMA + ".png";
+  });
   document.querySelectorAll("img[data-logo]").forEach(img => {
     img.src = "/logo-" + IDIOMA + ".png";
   });

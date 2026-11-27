@@ -253,6 +253,18 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b)
 
+    def arquivo_base(self, nome, mime):
+        p = os.path.join(BASE, nome)
+        if not os.path.exists(p):
+            return self.send_error(404)
+        with open(p, "rb") as f:
+            b = f.read()
+        self.send_response(200)
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
     def corpo(self):
         n = int(self.headers.get("Content-Length", "0"))
         return json.loads(self.rfile.read(n).decode()) if n else {}
@@ -263,10 +275,15 @@ class Handler(BaseHTTPRequestHandler):
         p, q = u.path, parse_qs(u.query)
         if p in ("/", "/index.html"):
             return self.arquivo("index.html")
+        if p == "/robots.txt":
+            return self.arquivo_base("robots.txt", "text/plain; charset=utf-8")
+        if p == "/sitemap.xml":
+            return self.arquivo_base("sitemap.xml", "application/xml; charset=utf-8")
         if p == ADMIN_PATH:
             return self.arquivo("admin.html", {"X-Robots-Tag": "noindex, nofollow"})
         STATIC_PUBLIC = ("/style.css", "/app.js", "/i18n.js",
                          "/logo.png", "/favicon.png", "/og-image.png",
+                         "/faixa.png", "/faixa-pt.png", "/faixa-en.png", "/faixa-es.png",
                          "/logo-pt.png", "/logo-en.png", "/logo-es.png",
                          "/favicon-pt.png", "/favicon-en.png", "/favicon-es.png",
                          "/og-pt.png", "/og-en.png", "/og-es.png")
