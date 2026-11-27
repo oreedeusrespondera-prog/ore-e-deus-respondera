@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administração — Ore e Deus Responderá</title>
+<link rel="icon" href="/favicon-pt.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=5">
+</head>
+<body>
+<header class="topo">
+  <nav class="barra" aria-label="Navegação principal">
+    <a class="marca" href="/" aria-label="Página inicial">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v4H6v3h4v13h4V9h4V6h-4V2h-4zm2 5.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg>
+      <span>Administração</span>
+    </a>
+    <a class="marca" href="/" aria-label="Voltar ao site">← Site</a>
+  </nav>
+  <img src="/logo-pt.png" alt="Ore e Deus Responderá" class="logo" style="width:70px;height:70px">
+</header>
+<div class="corpo">
+  <form class="painel senha" id="login">
+    <h2 style="margin-top:0">Acesso restrito</h2>
+    <label>Senha<input type="password" name="token" required autofocus></label>
+    <button type="submit">Entrar</button>
+    <p class="erro hidden" id="erro"></p>
+  </form>
+  <div id="conteudo" class="hidden">
+    <p class="pequeno" id="status"></p>
+    <div class="painel"><h3>Pedidos</h3><div id="pedidos"></div></div>
+    <div class="painel"><h3>Testemunhos</h3><div id="testemunhos"></div></div>
+    <div class="painel"><h3>Pessoas</h3><div id="pessoas"></div></div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let SENHA = "";
+
+async function acao(tipo,id,operacao){
+  if(!confirm(operacao+" este item?")) return;
+  const r=await fetch('/api/admin/acao',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({token:SENHA,tipo:tipo,id:id,operacao:operacao})});
+  const d=await r.json();
+  if(!r.ok){alert(d.erro||'Erro');return}
+  carregar();
+}
+
+function linhaStatus(s){
+  if(s==='aprovado') return '<span class="ok">aprovado</span>';
+  if(s==='convertido') return '<span class="aviso-cor">oração pela conversão</span>';
+  if(s==='revisar') return '<span class="aviso-cor">em revisão</span>';
+  return '<span class="ruim">'+esc(s)+'</span>';
+}
+
+async function carregar(){
+  const r=await fetch('/api/admin?token='+encodeURIComponent(SENHA));
+  if(!r.ok){$('status').textContent='Senha inválida.';return}
+  const d=await r.json();
+  $('status').textContent=(d.pessoas||[]).length+' pessoas · '+(d.pedidos||[]).length+' pedidos · '+(d.testemunhos||[]).length+' testemunhos';
+  $('pedidos').innerHTML='<table><tr><th>Nome</th><th>Texto</th><th>Status</th><th></th></tr>'+
+    (d.pedidos||[]).map(p=>`<tr><td>${esc(p.nome)}</td><td>${esc(p.texto)}</td><td>${linhaStatus(p.status)}</td><td><button class="atalho" onclick="acao('pedidos','${p.id}','aprovar')">Aprovar</button> <button class="atalho" onclick="acao('pedidos','${p.id}','rejeitar')">Rejeitar</button> <button class="atalho vermelho" onclick="acao('pedidos','${p.id}','excluir')">Excluir</button></td></tr>`).join('')+'</table>';
+  $('testemunhos').innerHTML='<table><tr><th>Nome</th><th>Data</th><th>Texto</th><th>Status</th><th></th></tr>'+
+    (d.testemunhos||[]).map(t=>{const peso=(d.pessoas||[]).find(x=>x.id===t.pessoa);return `<tr><td>${esc(peso?peso.nome:'')}</td><td>${esc(t.data)}</td><td>${esc(t.texto)}</td><td>${linhaStatus(t.status)}</td><td><button class="atalho" onclick="acao('testemunhos','${t.id}','aprovar')">Aprovar</button> <button class="atalho vermelho" onclick="acao('testemunhos','${t.id}','excluir')">Excluir</button></td></tr>`}).join('')+'</table>';
+  $('pessoas').innerHTML='<table><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th></th></tr>'+
+    (d.pessoas||[]).map(p=>`<tr><td>${esc(p.nome)}</td><td>${esc(p.email)}</td><td>${esc(p.zap)}</td><td><button class="atalho vermelho" onclick="acao('pessoas','${p.id}','excluir')">Excluir</button></td></tr>`).join('')+'</table>';
+}
+
+$('login').addEventListener('submit',async e=>{
+  e.preventDefault();const erro=$('erro');erro.classList.add('hidden');
+  SENHA=new FormData(e.target).get('token');
+  const ok=await carregar();
+  if($('status').textContent!=='Senha inválida.'){$('login').classList.add('hidden');$('conteudo').classList.remove('hidden')}
+  else{erro.textContent='Senha inválida.';erro.classList.remove('hidden')}
+});
+</script>
+</body>
+</html>
