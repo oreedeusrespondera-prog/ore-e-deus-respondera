@@ -3,14 +3,53 @@
 import json
 import os
 import re
+import base64
 import secrets
 import datetime
+import threading
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data", "store.json")
 STATIC = os.path.join(BASE, "static")
+
+# Persistência: repositório privado no GitHub (gratuito, sobrevive a reinícios).
+GH_TOKEN = os.environ.get("DATA_TOKEN", "")
+GH_REPO = os.environ.get("DATA_REPO", "oreedeusrespondera-prog/ore-e-deus-respondera-dados")
+GH_PATH = "store.json"
+LOCK = threading.RLock()
+SHA = [None]
+
+
+def gh_headers():
+    return {
+        "Authorization": "Bearer " + GH_TOKEN,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "Content-Type": "application/json",
+    }
+
+
+def gh_get():
+    url = "https://api.github.com/repos/%s/contents/%s" % (GH_REPO, GH_PATH)
+    req = urllib.request.Request(url, headers=gh_headers())
+    with urllib.request.urlopen(req, timeout=25) as r:
+        d = json.load(r)
+    return base64.b64decode(d["content"]).decode("utf-8"), d["sha"]
+
+
+def gh_put(conteudo, sha):
+    url = "https://api.github.com/repos/%s/contents/%s" % (GH_REPO, GH_PATH)
+    corpo = json.dumps({
+        "message": "Atualizar dados da corrente",
+        "content": base64.b64encode(conteudo.encode("utf-8")).decode(),
+        "sha": sha,
+    }).encode()
+    req = urllib.request.Request(url, data=corpo, headers=gh_headers(), method="PUT")
+    with urllib.request.urlopen(req, timeout=25) as r:
+        return json.load(r)
 
 NOTICE = ("Aviso: Esta é uma corrente de oração — um ora pelo outro. "
           "Você receberá um outro pedido para também participar.")
@@ -26,17 +65,38 @@ REVISAR = ["depress", "luto", "divorc", "depend", "droga", "cancer", "hospital"]
 
 
 def carregar():
+    vazio = {"pessoas": [], "pedidos": [], "entregas": [], "testemunhos": []}
+    if GH_TOKEN:
+        try:
+            texto, sha = gh_get()
+            SHA[0] = sha
+            dados = json.loads(texto)
+            print("Dados carregados do GitHub.", flush=True)
+            return dados
+        except Exception as e:
+            print("Falha ao carregar do GitHub:", e, flush=True)
     if os.path.exists(DATA):
         with open(DATA, "r", encoding="utf-8") as f:
             return json.load(f)
-    return {"pessoas": [], "pedidos": [], "entregas": [], "testemunhos": []}
+    return vazio
 
 
 def salvar(d):
-    os.makedirs(os.path.dirname(DATA), exist_ok=True)
-    with open(DATA + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(d, f, ensure_ascii=False, indent=2)
-    os.replace(DATA + ".tmp", DATA)
+    conteudo = json.dumps(d, ensure_ascii=False, indent=2)
+    with LOCK:
+        os.makedirs(os.path.dirname(DATA), exist_ok=True)
+        with open(DATA + ".tmp", "w", encoding="utf-8") as f:
+            f.write(conteudo)
+        os.replace(DATA + ".tmp", DATA)
+        if GH_TOKEN:
+            try:
+                if not SHA[0]:
+                    _, SHA[0] = gh_get()
+                resposta = gh_put(conteudo, SHA[0])
+                SHA[0] = resposta["content"]["sha"]
+                print("Dados salvos no GitHub.", flush=True)
+            except Exception as e:
+                print("Falha ao salvar no GitHub:", e, flush=True)
 
 
 DB = carregar()
@@ -76,6 +136,14 @@ def semana():
     return "%d-W%02d" % (iso.year, iso.week)
 
 
+def travado(fn):
+    """Serializa requisições para não perder gravações concurrentes."""
+    def wrapper(self, *args, **kwargs):
+        with LOCK:
+            return fn(self, *args, **kwargs)
+    return wrapper
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -104,6 +172,7 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", "0"))
         return json.loads(self.rfile.read(n).decode()) if n else {}
 
+    @travado
     def do_GET(self):
         u = urlparse(self.path)
         p, q = u.path, parse_qs(u.query)
@@ -146,6 +215,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(DB)
         return self.json({"erro": "Não encontrado."}, 404)
 
+    @travado
     def do_POST(self):
         p = urlparse(self.path).path
         if p == "/api/pedido":
