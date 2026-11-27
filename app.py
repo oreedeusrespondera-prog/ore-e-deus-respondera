@@ -247,7 +247,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", TIPOS_MIME.get(ext, "application/octet-stream"))
         self.send_header("Content-Length", str(len(b)))
-        self.send_header("Cache-Control", "public, max-age=3600")
+        # Sem cache longo: alterações de layout/idioma aparecem na hora.
+        self.send_header("Cache-Control", "no-cache, must-revalidate")
         for k, v in (extra or {}).items():
             self.send_header(k, v)
         self.end_headers()
