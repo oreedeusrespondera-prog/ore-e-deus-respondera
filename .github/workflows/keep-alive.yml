@@ -1,11 +1,16 @@
 name: Manter site acordado
 
-# O plano gratuito do Render dorme após 15 min sem acesso.
-# Este ping gratuito a cada 5 min mantém o site sempre pronto.
+# Ping a cada 5 min impede que o plano gratuito do Render durma.
+# Um commit vazio por mês mantém o repositório ativo, para que o
+# GitHub não desative os agendamentos após 60 dias de inatividade.
 on:
   schedule:
     - cron: '*/5 * * * *'
+    - cron: '0 3 1 * *'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   ping:
@@ -13,3 +18,16 @@ jobs:
     steps:
       - name: Acessar o site
         run: curl -fsS https://ore-e-deus-respondera-d0er.onrender.com/api/config > /dev/null && echo "Site respondendo."
+
+  manter-atividade:
+    runs-on: ubuntu-latest
+    if: github.event.schedule == '0 3 1 * *'
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Registrar atividade mensal
+        run: |
+          git config user.name "Deploy"
+          git config user.email "deploy@localhost"
+          git commit --allow-empty -m "Manter agendamentos ativos"
+          git push
