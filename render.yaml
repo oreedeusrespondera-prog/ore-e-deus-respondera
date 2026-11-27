@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: ore-e-deus-respondera
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: ADMIN
+        value: admin

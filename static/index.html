@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ore e Deus Responderá — corrente de oração</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Ore <em>e</em> Deus Responderá</h1>
+  <p>CORRENTE DE ORAÇÃO</p>
+</header>
+<div class="aviso" id="aviso"></div>
+
+<main>
+<section id="inicio">
+  <h2>Alguém está esperando sua oração — e alguém está orando por você.</h2>
+  <form id="form">
+    <label>Primeiro nome <input name="nome" required></label>
+    <label>E-mail <input name="email" type="email" required></label>
+    <label>WhatsApp <input name="whatsapp" required></label>
+    <label>Seu pedido <textarea name="texto" rows="5" required></textarea></label>
+    <label class="check"><input type="checkbox" name="consent" required> Autorizo compartilhar meu pedido com outra pessoa, com meu primeiro nome.</label>
+    <button>Enviar e receber um pedido</button>
+    <p class="erro hidden" id="erro"></p>
+  </form>
+</section>
+
+<section id="confirmacao" class="hidden">
+  <h2>Seu pedido foi recebido.</h2>
+  <p class="aviso-pequeno" id="aviso2"></p>
+  <div class="cartao" id="cartao">
+    <div class="autor" id="autor"></div>
+    <p id="pedido"></p>
+    <div class="versos" id="versos"></div>
+  </div>
+  <p><a class="botao" id="meu-link">Ver meus pedidos</a></p>
+  <p class="pequeno">Se quiser, ore por quem pediu. A decisão é sua.</p>
+</section>
+
+<section id="meus" class="hidden">
+  <h2>Meus pedidos</h2>
+  <div id="lista"></div>
+  <h3>Informar resposta</h3>
+  <form id="testemunho">
+    <label>Data da resposta <input type="date" name="data" required></label>
+    <label>Testemunho <textarea name="texto" rows="4" required></textarea></label>
+    <button>Enviar testemunho</button>
+    <p class="erro hidden" id="erro2"></p>
+  </form>
+</section>
+
+<section>
+  <h2>Testemunhos</h2>
+  <div id="testemunhos"></div>
+</section>
+</main>
+
+<footer>
+  <p>Ore e Deus Responderá · Corrente de oração</p>
+  <p class="pequeno"><a href="/admin">Administração</a></p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
