@@ -103,10 +103,10 @@ p{margin:0 0 14px}
 form{background:var(--creme);border:1px solid var(--linha);border-radius:var(--raio);
   padding:24px;max-width:640px;margin:0 auto;box-shadow:var(--sombra)}
 label{display:block;margin-bottom:14px;color:var(--muted);font-weight:600;font-size:.9rem}
-input,textarea{display:block;width:100%;margin-top:5px;padding:11px 13px;
+input,textarea,select{display:block;width:100%;margin-top:5px;padding:11px 13px;
   border:1px solid var(--linha);border-radius:7px;background:#fff;color:var(--tinta);
   font:inherit;font-size:1rem;transition:border-color .2s,box-shadow .2s}
-input:focus,textarea:focus{outline:none;border-color:var(--dourado-500);
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--dourado-500);
   box-shadow:0 0 0 3px rgba(215,167,70,.18)}
 label.check{display:flex;gap:9px;align-items:flex-start;font-weight:400}
 label.check input{width:auto;margin-top:4px;accent-color:var(--dourado-700)}

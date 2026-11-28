@@ -556,8 +556,20 @@ class Handler(BaseHTTPRequestHandler):
                     # Sem data: a data é apenas da pessoa que pediu, nunca de quem ora.
                     recebidos.append({"texto": texto_pedido(r, lang),
                                       "autor": autor_pedido(r, lang), "versos": r["versos"]})
+            meus_pedidos = []
+            for r in DB["pedidos"]:
+                if r.get("geral") or r["autor"] != pessoa["id"]:
+                    continue
+                if r["status"] not in ("aprovado", "convertido", "revisar"):
+                    continue
+                meus_pedidos.append({
+                    "id": r["id"], "texto": texto_pedido(r, lang),
+                    "data": (r.get("data") or "")[:10], "status": r["status"],
+                    "tem_testemunho": any(t.get("pedido_id") == r["id"] for t in DB["testemunhos"]),
+                })
             return self.json({"nome": pessoa["nome"], "recebidos": recebidos,
-                              "pode_testemunhar": any(x["autor"] == pessoa["id"] for x in DB["pedidos"])})
+                              "meus_pedidos": meus_pedidos,
+                              "pode_testemunhar": len(meus_pedidos) > 0})
         if p == "/api/lembretes":
             if not CRON_SECRET or (q.get("token") or [""])[0] != CRON_SECRET:
                 return self.json({"erro": "Não autorizado."}, 401)
@@ -656,7 +668,9 @@ class Handler(BaseHTTPRequestHandler):
             pessoa = next((x for x in DB["pessoas"] if x["token"] == d.get("token")), None)
             if not pessoa:
                 return self.json({"erro": "Link inválido."}, 401)
-            if not any(x["autor"] == pessoa["id"] for x in DB["pedidos"]):
+            pedido_id = d.get("pedido_id")
+            pedido = next((x for x in DB["pedidos"] if x["id"] == pedido_id), None)
+            if not pedido or pedido.get("geral") or pedido["autor"] != pessoa["id"]:
                 return self.json({"erro": "Você só pode contar a resposta do seu próprio pedido."}, 400)
             texto = (d.get("texto") or "").strip()
             data = (d.get("data") or "").strip()
@@ -670,7 +684,8 @@ class Handler(BaseHTTPRequestHandler):
             if status == "rejeitado":
                 return self.json({"erro": "Este testemunho não foi aceito pelo filtro de conteúdo cristão."}, 400)
             DB["testemunhos"].append({"id": secrets.token_hex(6), "pessoa": pessoa["id"],
-                                      "data": data, "texto": texto, "status": status})
+                                      "pedido_id": pedido_id, "data": data,
+                                      "texto": texto, "status": status})
             salvar(DB)
             return self.json({"ok": True})
         if p == "/api/admin/acao":

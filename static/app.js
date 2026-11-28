@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s || "").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let TOKEN = "", ULTIMO = null, PODE_TESTEMUNHAR = false;
+let TOKEN = "", ULTIMO = null, PODE_TESTEMUNHAR = false, MEUS_PEDIDOS = [];
 
 async function api(path, options) {
   const r = await fetch(path, options);
@@ -75,6 +75,13 @@ $("reenviar").addEventListener("submit", async (e) => {
   } catch(ex) { erro.style.color = "var(--erro)"; erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
 
+$("pedido-escolhido").addEventListener("change", (e) => {
+  const p = (MEUS_PEDIDOS || []).find(x => x.id === e.target.value);
+  const caixa = $("texto-pedido-escolhido");
+  if (p) { caixa.textContent = p.texto; caixa.classList.remove("hidden"); }
+  else caixa.classList.add("hidden");
+});
+
 const campoData = document.querySelector('#testemunho input[name="data"]');
 if (campoData) campoData.addEventListener("input", (e) => {
   const sep = window.IDIOMA === "pt" ? "-" : "/";
@@ -89,12 +96,16 @@ $("testemunho").addEventListener("submit", async (e) => {
   const erro = $("erro2"); erro.classList.add("hidden");
   const f = new FormData(e.target);
   const ok = window.IDIOMA === "pt" ? /^\d{2}-\d{2}-\d{4}$/ : /^\d{2}\/\d{2}\/\d{4}$/;
+  if (!f.get("pedido_id")) {
+    erro.style.color = "var(--erro)"; erro.textContent = t("escolha_pedido"); erro.classList.remove("hidden"); return;
+  }
   if (!ok.test(f.get("data") || "")) {
-    erro.textContent = t("data_invalida"); erro.classList.remove("hidden"); return;
+    erro.style.color = "var(--erro)"; erro.textContent = t("data_invalida"); erro.classList.remove("hidden"); return;
   }
   try {
     await api("/api/testemunho", {method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({token:TOKEN, data:f.get("data"), texto:f.get("texto"), lang:window.IDIOMA})});
+      body:JSON.stringify({token:TOKEN, pedido_id:f.get("pedido_id"), data:f.get("data"),
+                           texto:f.get("texto"), lang:window.IDIOMA})});
     erro.style.color = "#7a5a1e"; erro.textContent = t("testemunho_enviado"); erro.classList.remove("hidden");
     e.target.reset();
     await carregarTestemunhos();
@@ -161,6 +172,12 @@ async function carregarMe() {
   }
   const me = await api("/api/me?token=" + encodeURIComponent(TOKEN) + "&lang=" + encodeURIComponent(window.IDIOMA));
   PODE_TESTEMUNHAR = !!me.pode_testemunhar;
+  const seletor = $("pedido-escolhido");
+  const pedidos = me.meus_pedidos || [];
+  MEUS_PEDIDOS = pedidos;
+  seletor.innerHTML = `<option value="">${esc(t("escolha_pedido"))}</option>` +
+    pedidos.map(p => `<option value="${esc(p.id)}">${esc(p.texto.slice(0, 80))}${p.texto.length > 80 ? "…" : ""}${p.tem_testemunho ? " ✓" : ""}</option>`).join("");
+  $("texto-pedido-escolhido").classList.add("hidden");
   $("lista").innerHTML = me.recebidos.length
     ? me.recebidos.map(r=>`<div class="item"><div class="autor">${esc(r.autor)}</div><p>${esc(r.texto)}</p><div class="versos">${versosHtml(r.versos)}</div></div>`).join("")
     : `<p class='pequeno'>${esc(t("nenhum_recebido"))}</p>`;
