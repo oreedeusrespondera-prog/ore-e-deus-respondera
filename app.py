@@ -154,6 +154,8 @@ CONTRARIOS_FORTES = [
     "bíblia é falsa", "biblia e falsa", "odeio deus", "amaldiçoo", "amaldicoo",
     "porn", "orgasmo", "incesto", "matar", "assassinar", "suicid", "automutila",
     "vingan", "tráfico", "trafico", "roubo", "golpe", "droga",
+    "universo", "lei da atração", "lei da atracao", "energia", "chakra",
+    "carma", "karma", "reencarnação", "reencarnacao", "meditação", "meditacao",
 ]
 CONTRARIOS_CONTEXTUAIS = ["diabo", "tentação", "tentacao", "sexo"]
 
@@ -265,14 +267,14 @@ def classificar(texto, tipo):
     fortes = [p for p in CONTRARIOS_FORTES if p in t]
     contextuais = [p for p in CONTRARIOS_CONTEXTUAIS if p in t]
     if tipo == "testemunho":
-        if fortes or contextuais:
+        # Fora dos padrões bíblicos: não publicado.
+        if fortes or contextuais or not n_cr:
             return "rejeitado"
-        return "aprovado" if n_cr else "revisar"
-    if fortes:
+        return "aprovado"
+    # Pedidos: o que não bate com o padrão vira oração pela conversão da pessoa.
+    if fortes or contextuais or not n_cr:
         return "convertido"
-    if contextuais and not n_cr:
-        return "convertido"
-    return "aprovado" if n_cr else "revisar"
+    return "aprovado"
 
 
 def traduzir(texto, origem, destino):
