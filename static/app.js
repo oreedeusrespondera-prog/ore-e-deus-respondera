@@ -24,6 +24,26 @@ function mostrarAba(nome) {
 }
 window.mostrarAba = mostrarAba;
 
+$("receber-oracao").addEventListener("click", async () => {
+  try {
+    const d = await api("/api/orar", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({lang:window.IDIOMA})});
+    $("oracao-voluntaria-autor").textContent = d.autor;
+    $("oracao-voluntaria-texto").textContent = d.texto;
+    $("oracao-voluntaria-versos").innerHTML = versosHtml(d.versos);
+    $("oracao-voluntaria").classList.remove("hidden");
+  } catch(ex) { console.error(ex); }
+});
+
+$("copiar-link").addEventListener("click", async () => {
+  const link = $("link-privado");
+  try { await navigator.clipboard.writeText(link.value); }
+  catch(ex) { link.select(); document.execCommand("copy"); }
+  const msg = $("copiado");
+  msg.textContent = t("copiado");
+  msg.classList.remove("hidden");
+});
+
 function guardarToken(tok) { TOKEN = tok; localStorage.setItem("token", tok); }
 
 document.querySelectorAll("[data-aba]").forEach(b =>
@@ -42,6 +62,9 @@ $("form").addEventListener("submit", async (e) => {
     })});
     guardarToken(d.token);
     ULTIMO = d;
+    $("link-privado").value = location.origin + "/?token=" + encodeURIComponent(d.token);
+    $("copiado").classList.add("hidden");
+    $("copiar-link").textContent = t("copiar");
     $("autor").textContent = d.pedido ? d.pedido.autor : "";
     $("pedido").textContent = d.pedido ? d.pedido.texto : t("em_breve");
     $("versos").innerHTML = d.pedido ? versosHtml(d.pedido.versos) : "";

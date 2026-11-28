@@ -114,6 +114,10 @@ button:hover,.botao:hover{filter:brightness(1.07);transform:translateY(-1px)}
   padding:16px;margin-bottom:12px;box-shadow:var(--sombra)}
 .pequeno{font-size:.82rem;color:var(--muted);text-align:center}
 .central{text-align:center;margin:6px 0 24px}
+.chave{background:var(--papel-quente);border:1px solid var(--linha);border-radius:var(--raio);padding:14px;margin:20px auto;max-width:640px}
+.link-linha{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.link-linha input{flex:1;margin:0;font-size:.82rem;background:#fff}
+.atalho-copiar{background:var(--verde-700);color:#fff;border:0;border-radius:7px;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
 #meu-link::after{content:" →"}
 .erro{color:var(--erro);font-size:.9rem}
 .hidden{display:none!important}

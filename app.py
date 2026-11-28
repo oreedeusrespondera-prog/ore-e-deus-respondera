@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import random
 import base64
 import secrets
 import datetime
@@ -257,6 +258,24 @@ def classificar(texto, tipo):
     return "aprovado" if n_cr else "revisar"
 
 
+def traduzir(texto, origem, destino):
+    """Traduz o pedido para o idioma de quem vai orar. Se falhar, devolve o original."""
+    if origem == destino:
+        return texto
+    try:
+        import urllib.parse
+        q = urllib.parse.urlencode({"client": "gtx", "sl": origem, "tl": destino,
+                                    "dt": "t", "q": texto})
+        req = urllib.request.Request("https://translate.googleapis.com/translate_a/single?" + q,
+                                     headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=12) as r:
+            d = json.load(r)
+        return "".join(bloco[0] for bloco in d[0]) or texto
+    except Exception as e:
+        print("Tradução indisponível:", e, flush=True)
+        return texto
+
+
 def texto_pedido(pedido, lang="pt"):
     if pedido.get("geral"):
         return pedido.get("texto_i18n", {}).get(lang, pedido.get("texto", ""))
@@ -265,7 +284,8 @@ def texto_pedido(pedido, lang="pt"):
         for marcador in ("{nome}", "{name}", "{nombre}"):
             texto = texto.replace(marcador, pedido.get("nome", ""))
         return texto
-    return pedido.get("texto", "")
+    i18n = pedido.get("texto_i18n") or {}
+    return i18n.get(lang, pedido.get("texto", ""))
 
 
 def autor_pedido(pedido, lang="pt"):
@@ -292,8 +312,10 @@ def escolher_pedido(pessoa_id):
                   and r["autor"] != pessoa_id
                   and not ja_entregue(r["id"], pessoa_id)]
     reais = [r for r in candidatos if not r.get("geral")]
-    escolhido = (reais or candidatos)
-    return escolhido[0] if escolhido else None
+    # Corrente: cada pessoa recebe o pedido mais recente (da pessoa anterior).
+    if reais:
+        return reais[-1]
+    return candidatos[0] if candidatos else None
 
 
 def semana():
@@ -423,6 +445,15 @@ class Handler(BaseHTTPRequestHandler):
     @travado
     def do_POST(self):
         p = urlparse(self.path).path
+        if p == "/api/orar":
+            # Quem só quer orar: recebe uma oração geral, sem cadastro nem dados.
+            d = self.corpo()
+            lang = d.get("lang", "pt")
+            opcao = random.choice(ORACOES_GERAIS)
+            textos = {"pt": opcao[0], "en": opcao[1], "es": opcao[2]}
+            return self.json({"texto": textos.get(lang, opcao[0]),
+                              "autor": AUTOR_GERAL.get(lang, AUTOR_GERAL["pt"]),
+                              "versos": VERSOS})
         if p == "/api/pedido":
             d = self.corpo()
             nome, email, zap, texto = [(d.get(k) or "").strip() for k in ("nome", "email", "whatsapp", "texto")]
@@ -433,12 +464,16 @@ class Handler(BaseHTTPRequestHandler):
             pessoa = next((x for x in DB["pessoas"] if x["email"] == email.lower() or x["zap"] == zap), None)
             if not pessoa:
                 pessoa = {"id": secrets.token_hex(6), "nome": nome, "email": email.lower(),
-                          "zap": zap, "token": secrets.token_hex(16), "semana": None}
+                          "zap": zap, "token": secrets.token_urlsafe(32), "semana": None}
                 DB["pessoas"].append(pessoa)
             if status != "rejeitado":
+                i18n = {lang: texto}
+                for outro_lang in ("pt", "en", "es"):
+                    if outro_lang != lang:
+                        i18n[outro_lang] = traduzir(texto, lang, outro_lang)
                 DB["pedidos"].append({"id": secrets.token_hex(6), "autor": pessoa["id"],
-                                      "nome": nome, "texto": texto, "status": status,
-                                      "versos": VERSOS,
+                                      "nome": nome, "texto": texto, "texto_i18n": i18n,
+                                      "status": status, "versos": VERSOS,
                                       "data": datetime.datetime.now(datetime.timezone.utc).isoformat()})
             proximo = escolher_pedido(pessoa["id"])
             if proximo:

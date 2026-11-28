@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ore e Deus Responderá — corrente de oração</title>
 <meta name="description" content="Corrente de oração gratuita: escreva seu pedido, receba o pedido de outra pessoa e ore por ela.">
+<meta name="referrer" content="no-referrer">
 <link rel="icon" href="/favicon-pt.png" type="image/png">
 <meta property="og:title" content="Ore e Deus Responderá">
 <meta property="og:description" content="Alguém está esperando sua oração — e alguém está orando por você.">
@@ -77,6 +78,11 @@
         <p id="pedido"></p>
         <div class="versos" id="versos"></div>
       </div>
+      <div class="chave">
+        <p class="pequeno" data-i18n="guardar_link">Guarde este link privado. É a sua chave para contar o seu testemunho — não precisa de senha.</p>
+        <div class="link-linha"><input type="text" id="link-privado" readonly><button type="button" class="atalho-copiar" id="copiar-link" data-i18n="copiar">Copiar</button></div>
+        <p class="pequeno hidden" id="copiado"></p>
+      </div>
       <p class="central"><button type="button" class="botao" data-ir="orar" data-i18n="ver_para_orar">Ver pedido para orar</button></p>
       <p class="pequeno" data-i18n="ore_nota">Ore por quem pediu, com caridade e em silêncio.</p>
     </div>
@@ -86,7 +92,13 @@
   <section id="aba-orar" class="hidden">
     <div id="sem-token-orar" class="hidden">
       <h2 data-i18n="aba_orar">Orar por alguém</h2>
-      <p class="pequeno" data-i18n="sem_token_orar">Faça seu pedido primeiro. Assim você também recebe um pedido para orar.</p>
+      <p class="pequeno" data-i18n="sem_token_orar">Você pode orar por outra pessoa sem pedir nada. Receba uma oração geral e ore por ela.</p>
+      <p class="central"><button type="button" class="botao" id="receber-oracao" data-i18n="receber_oracao">Receber pedido para orar</button></p>
+      <div class="cartao hidden" id="oracao-voluntaria">
+        <div class="autor" id="oracao-voluntaria-autor"></div>
+        <p id="oracao-voluntaria-texto"></p>
+        <div class="versos" id="oracao-voluntaria-versos"></div>
+      </div>
       <p class="central"><button type="button" class="botao" data-ir="pedir" data-i18n="ir_pedir">Pedir oração</button></p>
     </div>
     <div id="orar-conteudo" class="hidden">
