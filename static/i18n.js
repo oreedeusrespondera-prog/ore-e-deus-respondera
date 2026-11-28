@@ -8,6 +8,12 @@ const IDIOMAS = {
     subtitulo: "CORRENTE DE ORAÇÃO",
     notice: "Aviso: Esta é uma corrente de oração — um ora pelo outro. Você receberá um outro pedido para também participar.",
     hero: "Alguém está esperando sua oração — e alguém está orando por você.",
+    aba_pedir: "Pedir oração", aba_orar: "Orar por alguém", aba_testemunho: "Contar testemunho",
+    ver_para_orar: "Ver pedido para orar", ir_pedir: "Pedir oração",
+    pedidos_recebidos: "Pedidos recebidos para oração",
+    sem_token_orar: "Faça seu pedido primeiro. Assim você também recebe um pedido para orar.",
+    sem_token_testemunho: "Você pode contar somente a resposta do seu próprio pedido.",
+    formato_data: "dd-mm-aaaa",
     primeiro_nome: "Primeiro nome", email: "E-mail", whatsapp: "WhatsApp",
     seu_pedido: "Seu pedido",
     consent: "Autorizo compartilhar meu pedido com outra pessoa, com meu primeiro nome.",
@@ -63,6 +69,12 @@ const IDIOMAS = {
     subtitulo: "PRAYER CHAIN",
     notice: "Notice: This is a prayer chain — one person prays for another. You will receive someone else's request so you can take part as well.",
     hero: "Someone is waiting for your prayer — and someone is praying for you.",
+    aba_pedir: "Request prayer", aba_orar: "Pray for someone", aba_testemunho: "Share a testimony",
+    ver_para_orar: "See request to pray for", ir_pedir: "Request prayer",
+    pedidos_recebidos: "Requests received for prayer",
+    sem_token_orar: "Make your request first. Then you will also receive a request to pray for.",
+    sem_token_testemunho: "You can only share the answer to your own request.",
+    formato_data: "mm/dd/yyyy",
     primeiro_nome: "First name", email: "E-mail", whatsapp: "WhatsApp",
     seu_pedido: "Your request",
     consent: "I allow my request to be shared with another person, with my first name only.",
@@ -73,10 +85,10 @@ const IDIOMAS = {
     ore_nota: "Pray for the one who asked, with charity and in silence.",
     nenhum_recebido: "You have not received any requests yet.",
     em_breve: "Someone will pray for you soon.",
-    informar: "Report an answer", data_resposta: "Date of the answer (dd-mm-yyyy)",
+    informar: "Report an answer", data_resposta: "Date of the answer (mm/dd/yyyy)",
     meus_nota: "You pray for the request you received and report here the answer to your own request.",
     contar_resposta: "Report my answer",
-    data_invalida: "Use the date format dd-mm-yyyy.",
+    data_invalida: "Use the date format mm/dd/yyyy.",
     testemunho: "Testimony", enviar_testemunho: "Send testimony",
     testemunho_enviado: "Testimony received.",
     testemunhos: "Testimonies", nenhum_testemunho: "No testimonies published yet.",
@@ -118,6 +130,12 @@ const IDIOMAS = {
     subtitulo: "CADENA DE ORACIÓN",
     notice: "Aviso: Esta es una cadena de oración — uno ora por otro. Recibirás la petición de otra persona para que también participes.",
     hero: "Alguien está esperando tu oración — y alguien está orando por ti.",
+    aba_pedir: "Pedir oración", aba_orar: "Orar por alguien", aba_testemunho: "Contar testimonio",
+    ver_para_orar: "Ver petición para orar", ir_pedir: "Pedir oración",
+    pedidos_recebidos: "Peticiones recibidas para oración",
+    sem_token_orar: "Haz tu petición primero. Así también recibirás una petición para orar.",
+    sem_token_testemunho: "Solo puedes contar la respuesta a tu propia petición.",
+    formato_data: "dd/mm/aaaa",
     primeiro_nome: "Nombre", email: "Correo electrónico", whatsapp: "WhatsApp",
     seu_pedido: "Tu petición",
     consent: "Autorizo compartir mi petición con otra persona, con mi nombre de pila.",
@@ -131,7 +149,7 @@ const IDIOMAS = {
     informar: "Informar respuesta", data_resposta: "Fecha de la respuesta (dd-mm-aaaa)",
     meus_nota: "Oras por la petición que recibiste y cuentas aquí la respuesta a tu propia petición.",
     contar_resposta: "Contar mi respuesta",
-    data_invalida: "Usa la fecha en formato dd-mm-aaaa.",
+    data_invalida: "Usa la fecha en formato dd/mm/aaaa.",
     testemunho: "Testimonio", enviar_testemunho: "Enviar testimonio",
     testemunho_enviado: "Testimonio recibido.",
     testemunhos: "Testimonios", nenhum_testemunho: "Todavía no hay testimonios publicados.",
@@ -207,6 +225,8 @@ function aplicarIdioma(lang) {
   if (desc) desc.content = t("descricao_pagina");
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical) canonical.href = location.origin + "/?lang=" + IDIOMA;
+  const campoData = document.querySelector('#testemunho input[name="data"]');
+  if (campoData) { campoData.placeholder = t("formato_data"); campoData.value = ""; }
   document.querySelectorAll("img[data-banner]").forEach(img => {
     img.src = "/faixa-" + IDIOMA + ".png";
   });

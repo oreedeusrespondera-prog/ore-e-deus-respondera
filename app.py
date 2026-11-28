@@ -38,6 +38,12 @@ CONVERSAO = {
     "es": "Ora por {nombre}, para que el Señor tenga misericordia y lo lleve a un encuentro real con Jesucristo. Amén.",
 }
 AUTOR_GERAL = {"pt": "Pedido geral", "en": "General request", "es": "Petición general"}
+# Formato de data de cada idioma (regex, exemplo, mensagem de erro).
+FORMATOS_DATA = {
+    "pt": (r"\d{2}-\d{2}-\d{4}", "dd-mm-aaaa", "Use a data no formato dd-mm-aaaa."),
+    "en": (r"\d{2}/\d{2}/\d{4}", "mm/dd/yyyy", "Use the date format mm/dd/yyyy."),
+    "es": (r"\d{2}/\d{2}/\d{4}", "dd/mm/aaaa", "Usa la fecha en formato dd/mm/aaaa."),
+}
 
 # 24 orações gerais: entregues a quem não encontra ainda o pedido de outra pessoa.
 ORACOES_GERAIS = [
@@ -406,7 +412,8 @@ class Handler(BaseHTTPRequestHandler):
                     # Sem data: a data é apenas da pessoa que pediu, nunca de quem ora.
                     recebidos.append({"texto": texto_pedido(r, lang),
                                       "autor": autor_pedido(r, lang), "versos": r["versos"]})
-            return self.json({"nome": pessoa["nome"], "recebidos": recebidos})
+            return self.json({"nome": pessoa["nome"], "recebidos": recebidos,
+                              "pode_testemunhar": any(x["autor"] == pessoa["id"] for x in DB["pedidos"])})
         if p == "/api/admin":
             if (q.get("token") or [""])[0] != os.environ.get("ADMIN", "330216"):
                 return self.json({"erro": "Não autorizado."}, 401)
@@ -454,8 +461,10 @@ class Handler(BaseHTTPRequestHandler):
             data = (d.get("data") or "").strip()
             if len(texto) < 5:
                 return self.json({"erro": "Escreva o testemunho."}, 400)
-            if not re.fullmatch(r"\d{2}-\d{2}-\d{4}", data):
-                return self.json({"erro": "Use a data no formato dd-mm-aaaa."}, 400)
+            lang = d.get("lang", "pt")
+            padrao, exemplo, mensagem = FORMATOS_DATA.get(lang, FORMATOS_DATA["pt"])
+            if not re.fullmatch(padrao, data):
+                return self.json({"erro": mensagem}, 400)
             status = classificar(texto, "testemunho")
             if status == "rejeitado":
                 return self.json({"erro": "Este testemunho não foi aceito pelo filtro de conteúdo cristão."}, 400)

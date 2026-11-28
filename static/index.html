@@ -50,50 +50,74 @@
 </div>
 
 <main>
-<section id="inicio">
-  <h2 data-i18n="hero">Alguém está esperando sua oração — e alguém está orando por você.</h2>
-  <form id="form">
-    <label><span data-i18n="primeiro_nome">Primeiro nome</span><input name="nome" required></label>
-    <label><span data-i18n="email">E-mail</span><input name="email" type="email" required></label>
-    <label><span data-i18n="whatsapp">WhatsApp</span><input name="whatsapp" required></label>
-    <label><span data-i18n="seu_pedido">Seu pedido</span><textarea name="texto" rows="5" required></textarea></label>
-    <label class="check"><input type="checkbox" name="consent" required><span data-i18n="consent">Autorizo compartilhar meu pedido com outra pessoa, com meu primeiro nome.</span></label>
-    <button type="submit" data-i18n="enviar">Enviar e receber um pedido</button>
-    <p class="erro hidden" id="erro"></p>
-  </form>
-</section>
+  <nav class="abas" aria-label="Seções do site">
+    <button type="button" data-aba="pedir" class="ativo"><span data-i18n="aba_pedir">Pedir oração</span></button>
+    <button type="button" data-aba="orar"><span data-i18n="aba_orar">Orar por alguém</span></button>
+    <button type="button" data-aba="testemunho"><span data-i18n="aba_testemunho">Contar testemunho</span></button>
+  </nav>
 
-<section id="confirmacao" class="hidden">
-  <h2 data-i18n="recebido">Seu pedido foi recebido.</h2>
-  <div class="cartao" id="cartao">
-    <div class="autor" id="autor"></div>
-    <p id="pedido"></p>
-    <div class="versos" id="versos"></div>
-  </div>
-  <p><a class="botao" id="meu-link" data-i18n="meus_pedidos">Ver meus pedidos</a></p>
-  <p class="pequeno" data-i18n="ore_nota">Ore por quem pediu, com caridade e em silêncio.</p>
-</section>
+  <!-- ABA 1: PEDIR ORAÇÃO -->
+  <section id="aba-pedir">
+    <div id="inicio">
+      <h2 data-i18n="hero">Alguém está esperando sua oração — e alguém está orando por você.</h2>
+      <form id="form">
+        <label><span data-i18n="primeiro_nome">Primeiro nome</span><input name="nome" required></label>
+        <label><span data-i18n="email">E-mail</span><input name="email" type="email" required></label>
+        <label><span data-i18n="whatsapp">WhatsApp</span><input name="whatsapp" required></label>
+        <label><span data-i18n="seu_pedido">Seu pedido</span><textarea name="texto" rows="5" required></textarea></label>
+        <label class="check"><input type="checkbox" name="consent" required><span data-i18n="consent">Autorizo compartilhar meu pedido com outra pessoa, com meu primeiro nome.</span></label>
+        <button type="submit" data-i18n="enviar">Enviar e receber um pedido</button>
+        <p class="erro hidden" id="erro"></p>
+      </form>
+    </div>
+    <div id="confirmacao" class="hidden">
+      <h2 data-i18n="recebido">Seu pedido foi recebido.</h2>
+      <div class="cartao" id="cartao">
+        <div class="autor" id="autor"></div>
+        <p id="pedido"></p>
+        <div class="versos" id="versos"></div>
+      </div>
+      <p class="central"><button type="button" class="botao" data-ir="orar" data-i18n="ver_para_orar">Ver pedido para orar</button></p>
+      <p class="pequeno" data-i18n="ore_nota">Ore por quem pediu, com caridade e em silêncio.</p>
+    </div>
+  </section>
 
-<section id="meus" class="hidden">
-  <h2 data-i18n="titulo_meus">Meus pedidos</h2>
-  <p class="pequeno" data-i18n="meus_nota">Você ora pelo pedido recebido e conta aqui a resposta do seu próprio pedido.</p>
-  <p class="central"><a class="botao" href="#testemunho" data-i18n="contar_resposta">Contar minha resposta</a></p>
-  <div id="lista"></div>
-  <h3 data-i18n="informar">Informar resposta</h3>
-  <form id="testemunho">
-    <label><span data-i18n="data_resposta">Data da resposta (dd-mm-aaaa)</span><input type="text" name="data" placeholder="dd-mm-aaaa" inputmode="numeric" maxlength="10" required></label>
-    <label><span data-i18n="testemunho">Testemunho</span><textarea name="texto" rows="4" required></textarea></label>
-    <button type="submit" data-i18n="enviar_testemunho">Enviar testemunho</button>
-    <p class="erro hidden" id="erro2"></p>
-  </form>
-</section>
+  <!-- ABA 2: ORAR POR ALGUÉM -->
+  <section id="aba-orar" class="hidden">
+    <div id="sem-token-orar" class="hidden">
+      <h2 data-i18n="aba_orar">Orar por alguém</h2>
+      <p class="pequeno" data-i18n="sem_token_orar">Faça seu pedido primeiro. Assim você também recebe um pedido para orar.</p>
+      <p class="central"><button type="button" class="botao" data-ir="pedir" data-i18n="ir_pedir">Pedir oração</button></p>
+    </div>
+    <div id="orar-conteudo" class="hidden">
+      <h2 data-i18n="pedidos_recebidos">Pedidos recebidos para oração</h2>
+      <div id="lista"></div>
+    </div>
+  </section>
 
-<section>
-  <h2 data-i18n="testemunhos">Testemunhos</h2>
-  <div id="testemunhos"></div>
-</section>
+  <!-- ABA 3: CONTAR TESTEMUNHO -->
+  <section id="aba-testemunho" class="hidden">
+    <div id="sem-token-testemunho" class="hidden">
+      <h2 data-i18n="aba_testemunho">Contar testemunho</h2>
+      <p class="pequeno" data-i18n="sem_token_testemunho">Você pode contar somente a resposta do seu próprio pedido.</p>
+      <p class="central"><button type="button" class="botao" data-ir="pedir" data-i18n="ir_pedir">Pedir oração</button></p>
+    </div>
+    <form id="testemunho" class="hidden">
+      <h2 style="margin-top:0" data-i18n="aba_testemunho">Contar testemunho</h2>
+      <p class="pequeno" data-i18n="meus_nota">Você ora pelo pedido recebido e conta aqui a resposta do seu próprio pedido.</p>
+      <label><span data-i18n="data_resposta">Data da resposta (dd-mm-aaaa)</span><input type="text" name="data" placeholder="dd-mm-aaaa" inputmode="numeric" maxlength="10" required></label>
+      <label><span data-i18n="testemunho">Testemunho</span><textarea name="texto" rows="4" required></textarea></label>
+      <button type="submit" data-i18n="enviar_testemunho">Enviar testemunho</button>
+      <p class="erro hidden" id="erro2"></p>
+    </form>
+  </section>
 
-<div id="espaco-anuncio" class="anuncio"></div>
+  <section>
+    <h2 data-i18n="testemunhos">Testemunhos</h2>
+    <div id="testemunhos"></div>
+  </section>
+
+  <div id="espaco-anuncio" class="anuncio"></div>
 </main>
 
 <footer>

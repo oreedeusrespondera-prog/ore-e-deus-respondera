@@ -1,7 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s || "").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let TOKEN = "";
-let ULTIMO = null;
+let TOKEN = "", ULTIMO = null, PODE_TESTEMUNHAR = false;
 
 async function api(path, options) {
   const r = await fetch(path, options);
@@ -9,16 +8,28 @@ async function api(path, options) {
   if (!r.ok) throw new Error(d.erro || "Erro");
   return d;
 }
-function show(id) {
-  ["inicio","confirmacao","meus"].forEach(v => $(v).classList.toggle("hidden", v !== id));
-  window.scrollTo({top:0, behavior:"smooth"});
-}
 function versosHtml(versos) {
   return (versos || []).map(v => `<div><b>${esc(v.ref)}</b> — ${esc(v.texto)}</div>`).join("");
 }
-function pintarAviso() {
-  $("aviso").textContent = t("notice");
+function pintarAviso() { $("aviso").textContent = t("notice"); }
+
+function mostrarAba(nome) {
+  document.querySelectorAll("[data-aba]").forEach(b => b.classList.toggle("ativo", b.dataset.aba === nome));
+  ["pedir", "orar", "testemunho"].forEach(n => {
+    const el = $("aba-" + n);
+    if (el) el.classList.toggle("hidden", n !== nome);
+  });
+  const barra = document.querySelector(".abas");
+  if (barra) barra.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+window.mostrarAba = mostrarAba;
+
+function guardarToken(tok) { TOKEN = tok; localStorage.setItem("token", tok); }
+
+document.querySelectorAll("[data-aba]").forEach(b =>
+  b.addEventListener("click", () => mostrarAba(b.dataset.aba)));
+document.querySelectorAll("[data-ir]").forEach(b =>
+  b.addEventListener("click", () => mostrarAba(b.dataset.ir)));
 
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -26,35 +37,40 @@ $("form").addEventListener("submit", async (e) => {
   const f = new FormData(e.target);
   try {
     const d = await api("/api/pedido", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({
-      nome:f.get("nome"), email:f.get("email"), whatsapp:f.get("whatsapp"), texto:f.get("texto"), consent:f.get("consent")==="on", lang:window.IDIOMA
+      nome:f.get("nome"), email:f.get("email"), whatsapp:f.get("whatsapp"), texto:f.get("texto"),
+      consent:f.get("consent")==="on", lang:window.IDIOMA
     })});
-    TOKEN = d.token;
+    guardarToken(d.token);
     ULTIMO = d;
-    $("meu-link").href = "/?token=" + encodeURIComponent(d.token);
     $("autor").textContent = d.pedido ? d.pedido.autor : "";
     $("pedido").textContent = d.pedido ? d.pedido.texto : t("em_breve");
     $("versos").innerHTML = d.pedido ? versosHtml(d.pedido.versos) : "";
-    show("confirmacao");
+    $("inicio").classList.add("hidden");
+    $("confirmacao").classList.remove("hidden");
+    await carregarMe();
   } catch(ex) { erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
 
 const campoData = document.querySelector('#testemunho input[name="data"]');
-if (campoData) campoData.addEventListener("input", () => {
-  let v = campoData.value.replace(/\D/g, "").slice(0, 8);
-  if (v.length > 2) v = v.slice(0, 2) + "-" + v.slice(2);
-  if (v.length > 5) v = v.slice(0, 5) + "-" + v.slice(5);
-  campoData.value = v;
+if (campoData) campoData.addEventListener("input", (e) => {
+  const sep = window.IDIOMA === "pt" ? "-" : "/";
+  let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+  if (v.length > 2) v = v.slice(0, 2) + sep + v.slice(2);
+  if (v.length > 5) v = v.slice(0, 5) + sep + v.slice(5);
+  e.target.value = v;
 });
 
 $("testemunho").addEventListener("submit", async (e) => {
   e.preventDefault();
   const erro = $("erro2"); erro.classList.add("hidden");
   const f = new FormData(e.target);
-  if (!/^\d{2}-\d{2}-\d{4}$/.test(f.get("data") || "")) {
+  const ok = window.IDIOMA === "pt" ? /^\d{2}-\d{2}-\d{4}$/ : /^\d{2}\/\d{2}\/\d{4}$/;
+  if (!ok.test(f.get("data") || "")) {
     erro.textContent = t("data_invalida"); erro.classList.remove("hidden"); return;
   }
   try {
-    await api("/api/testemunho", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({token:TOKEN, data:f.get("data"), texto:f.get("texto")})});
+    await api("/api/testemunho", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({token:TOKEN, data:f.get("data"), texto:f.get("texto"), lang:window.IDIOMA})});
     erro.style.color = "#7a5a1e"; erro.textContent = t("testemunho_enviado"); erro.classList.remove("hidden");
     e.target.reset();
     await carregarTestemunhos();
@@ -62,18 +78,28 @@ $("testemunho").addEventListener("submit", async (e) => {
 });
 
 async function carregarTestemunhos() {
-  const t = await api("/api/testimonies");
-  $("testemunhos").innerHTML = t.itens.length
-    ? t.itens.map(x=>`<div class="item"><div class="autor">${esc(x.nome)} · ${esc(x.data)}</div>${esc(x.texto)}</div>`).join("")
-    : `<p class='pequeno'>${esc(window.t ? window.t("nenhum_testemunho") : "Nenhum testemunho publicado ainda.")}</p>`;
+  const d = await api("/api/testimonies");
+  $("testemunhos").innerHTML = d.itens.length
+    ? d.itens.map(x=>`<div class="item"><div class="autor">${esc(x.nome)} · ${esc(x.data)}</div>${esc(x.texto)}</div>`).join("")
+    : `<p class='pequeno'>${esc(t("nenhum_testemunho"))}</p>`;
 }
 
 async function carregarMe() {
-  if (!TOKEN) return;
+  const semOrar = $("sem-token-orar"), comOrar = $("orar-conteudo");
+  const semTest = $("sem-token-testemunho"), formTest = $("testemunho");
+  if (!TOKEN) {
+    semOrar.classList.remove("hidden"); comOrar.classList.add("hidden");
+    semTest.classList.remove("hidden"); formTest.classList.add("hidden");
+    return;
+  }
   const me = await api("/api/me?token=" + encodeURIComponent(TOKEN) + "&lang=" + encodeURIComponent(window.IDIOMA));
+  PODE_TESTEMUNHAR = !!me.pode_testemunhar;
   $("lista").innerHTML = me.recebidos.length
     ? me.recebidos.map(r=>`<div class="item"><div class="autor">${esc(r.autor)}</div><p>${esc(r.texto)}</p><div class="versos">${versosHtml(r.versos)}</div></div>`).join("")
-    : `<p class='pequeno'>${esc(window.t("nenhum_recebido"))}</p>`;
+    : `<p class='pequeno'>${esc(t("nenhum_recebido"))}</p>`;
+  semOrar.classList.add("hidden"); comOrar.classList.remove("hidden");
+  semTest.classList.toggle("hidden", PODE_TESTEMUNHAR);
+  formTest.classList.toggle("hidden", !PODE_TESTEMUNHAR);
 }
 
 document.addEventListener("idioma", () => {
@@ -88,14 +114,12 @@ document.addEventListener("idioma", () => {
 
 (async () => {
   try {
+    const urlToken = new URLSearchParams(location.search).get("token");
+    if (urlToken) guardarToken(urlToken);
+    else TOKEN = localStorage.getItem("token") || "";
     pintarAviso();
     await carregarTestemunhos();
-    const token = new URLSearchParams(location.search).get("token");
-    if (token) {
-      TOKEN = token;
-      await carregarMe();
-      $("meus").querySelector("h2").textContent = t("titulo_meus");
-      show("meus");
-    }
+    await carregarMe();
+    mostrarAba(urlToken ? "orar" : "pedir");
   } catch(ex) { console.error(ex); }
 })();
