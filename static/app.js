@@ -88,12 +88,55 @@ $("testemunho").addEventListener("submit", async (e) => {
   } catch(ex) { erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
 
+let TESTEMUNHOS = [], INDICE_TESTE = 0, TIMER_TESTE = null;
+
+function pararDestaque() { if (TIMER_TESTE) { clearInterval(TIMER_TESTE); TIMER_TESTE = null; } }
+function iniciarDestaque() {
+  pararDestaque();
+  if (TESTEMUNHOS.length < 2) return;
+  TIMER_TESTE = setInterval(() => mudarDestaque(1), 12000);
+}
+function mudarDestaque(delta) {
+  if (!TESTEMUNHOS.length) return;
+  INDICE_TESTE = (INDICE_TESTE + delta + TESTEMUNHOS.length) % TESTEMUNHOS.length;
+  pintarDestaque();
+}
+function pintarDestaque() {
+  const caixa = $("destaque-testemunho"), cartao = $("destaque-cartao");
+  if (!TESTEMUNHOS.length) { caixa.classList.add("hidden"); return; }
+  caixa.classList.remove("hidden");
+  const x = TESTEMUNHOS[INDICE_TESTE];
+  const longo = x.texto.length > 280;
+  cartao.classList.add("mudando");
+  setTimeout(() => {
+    cartao.innerHTML = `<div class="autor">${esc(x.nome)} · ${esc(x.data)}</div>` +
+      `<p>${esc(longo ? x.texto.slice(0, 280) + "…" : x.texto)}</p>` +
+      (longo ? `<p class="pequeno"><a href="#testemunho-${INDICE_TESTE}">${esc(t("ver_completo"))}</a></p>` : "");
+    cartao.classList.remove("mudando");
+  }, 180);
+  $("test-pontos").innerHTML = TESTEMUNHOS.map((_, i) =>
+    `<span class="${i === INDICE_TESTE ? "ativo" : ""}" data-ponto="${i}"></span>`).join("");
+  $("test-pontos").querySelectorAll("[data-ponto]").forEach(p =>
+    p.addEventListener("click", () => { INDICE_TESTE = Number(p.dataset.ponto); pintarDestaque(); iniciarDestaque(); }));
+}
+
 async function carregarTestemunhos() {
   const d = await api("/api/testimonies");
-  $("testemunhos").innerHTML = d.itens.length
-    ? d.itens.map(x=>`<div class="item"><div class="autor">${esc(x.nome)} · ${esc(x.data)}</div>${esc(x.texto)}</div>`).join("")
+  TESTEMUNHOS = d.itens;
+  if (INDICE_TESTE >= TESTEMUNHOS.length) INDICE_TESTE = 0;
+  $("testemunhos").innerHTML = TESTEMUNHOS.length
+    ? TESTEMUNHOS.map((x, i) => `<div class="item" id="testemunho-${i}"><div class="autor">${esc(x.nome)} · ${esc(x.data)}</div><p>${esc(x.texto)}</p></div>`).join("")
     : `<p class='pequeno'>${esc(t("nenhum_testemunho"))}</p>`;
+  pintarDestaque();
+  iniciarDestaque();
 }
+
+$("test-prev").addEventListener("click", () => { mudarDestaque(-1); iniciarDestaque(); });
+$("test-next").addEventListener("click", () => { mudarDestaque(1); iniciarDestaque(); });
+$("destaque-testemunho").addEventListener("mouseenter", pararDestaque);
+$("destaque-testemunho").addEventListener("mouseleave", iniciarDestaque);
+$("destaque-testemunho").addEventListener("focusin", pararDestaque);
+$("destaque-testemunho").addEventListener("focusout", iniciarDestaque);
 
 async function carregarMe() {
   const semOrar = $("sem-token-orar"), comOrar = $("orar-conteudo");
