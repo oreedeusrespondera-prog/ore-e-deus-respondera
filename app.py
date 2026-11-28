@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import unicodedata
 import random
 import base64
 import secrets
@@ -140,7 +141,8 @@ ORACOES_GERAIS = [
 ]
 
 CRISTAOS = [
-    "deus", "jesus", "cristo", "or", "oracao", "oração", "amen", "amém", "biblia", "bíblia",
+    "deus", "jesus", "cristo", "orar", "oracao", "oração", "oramos", "orando",
+    "ore", "oremos", "orai", "ora", "amen", "amém", "biblia", "bíblia",
     "evangelho", "igreja", "espirito", "espírito", "graca", "graça", "senhor", "fe", "salmo",
     "batismo", "batizado", "convers", "cristao", "cristão", "louvado", "gloria", "glória",
     "obrigado", "parabens", "parabéns", "milagre", "curado", "curada", "resposta",
@@ -158,6 +160,38 @@ CONTRARIOS_FORTES = [
     "carma", "karma", "reencarnação", "reencarnacao", "meditação", "meditacao",
 ]
 CONTRARIOS_CONTEXTUAIS = ["diabo", "tentação", "tentacao", "sexo"]
+
+# Palavrões e ofensas: nunca aprovados (pedido -> convertido; testemunho -> bloqueado).
+OFENSAS = [
+    "merda", "bosta", "caralho", "foda", "foda-se", "foder", "fode", "fodelhe",
+    "cu", "cuzão", "cuzao", "babaca", "idiota", "ídiota", "imbecil", "estupido",
+    "estúpido", "cretino", "trouxa", "otario", "ótario", "canalha", "safado",
+    "vagabundo", "puta", "putaria", "filho da puta", "vai se foder", "pica",
+    "piroca", "caceta", "boceta", "xana", "viado", "bicha", "lixo", "escória",
+    "escoria", "imundo", "nojento", "podre", "infeliz", "burro", "analfabeto",
+]
+CONTRARIOS_FORTES = CONTRARIOS_FORTES + OFENSAS
+
+
+def normalizar(s):
+    """Remove acentos e caixa: 'Ídiota' e 'idiota' viram a mesma coisa."""
+    return "".join(c for c in unicodedata.normalize("NFKD", s.lower())
+                   if not unicodedata.combining(c))
+
+
+def contem_termos(texto_norm, termos):
+    """Busca com limite de palavra nos termos curtos para evitar falsos positivos."""
+    achados = []
+    for termo in termos:
+        alvo = normalizar(termo)
+        if not alvo:
+            continue
+        if len(alvo) <= 4 and " " not in alvo:
+            if re.search(r"\b" + re.escape(alvo) + r"\b", texto_norm):
+                achados.append(termo)
+        elif alvo in texto_norm:
+            achados.append(termo)
+    return achados
 
 
 def gh_headers():
@@ -262,10 +296,10 @@ def classificar(texto, tipo):
     outro = filtro_ia(texto, tipo)
     if outro in ("aprovado", "convertido", "rejeitado"):
         return outro
-    t = texto.lower()
-    n_cr = sum(1 for p in CRISTAOS if p in t)
-    fortes = [p for p in CONTRARIOS_FORTES if p in t]
-    contextuais = [p for p in CONTRARIOS_CONTEXTUAIS if p in t]
+    t = normalizar(texto)
+    n_cr = len(contem_termos(t, CRISTAOS))
+    fortes = contem_termos(t, CONTRARIOS_FORTES)
+    contextuais = contem_termos(t, CONTRARIOS_CONTEXTUAIS)
     if tipo == "testemunho":
         # Fora dos padrões bíblicos: não publicado.
         if fortes or contextuais or not n_cr:
