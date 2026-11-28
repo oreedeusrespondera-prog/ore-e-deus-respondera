@@ -1,0 +1,17 @@
+name: Avisos de oração no WhatsApp
+
+# Envia um aviso por dia para quem ainda não contou o testemunho.
+# O segredo CRON_SECRET precisa ser cadastrado em
+# GitHub > repo > Settings > Secrets and variables > Actions.
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+jobs:
+  lembrar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar avisos
+        run: |
+          curl -fsS "https://ore-e-deus-respondera-d0er.onrender.com/api/lembretes?token=${{ secrets.CRON_SECRET }}"

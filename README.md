@@ -17,6 +17,17 @@ Cada pessoa recebe o pedido da pessoa anterior. Quem é a primeira recebe uma da
 24 orações gerais (`ORACOES_GERAIS` em `app.py`). Nenhum pedido entregue contém data.
 Cada pessoa conta apenas a resposta do seu próprio pedido, com data dd-mm-aaaa.
 
+## WhatsApp (API oficial da Meta)
+Para ativar os avisos, defina no Render:
+- `WA_TOKEN` — token de acesso do app do WhatsApp
+- `WA_PHONE_ID` — ID do número de telefone do WhatsApp Business
+- `WA_TEMPLATE` — (opcional) nome do modelo aprovado para mensagens fora da janela de 24 h
+- `SITE_URL` — (opcional) endereço público do site
+
+O aviso é enviado quando a pessoa pede oração e, diariamente, pelo workflow
+`.github/workflows/lembretes.yml`. Cadastre o segredo `CRON_SECRET` no GitHub
+com o mesmo valor da variável `CRON_SECRET` do Render.
+
 ## Idiomas
 Português (padrão), inglês e espanhol. Escolha no canto superior direito.
 O navegador detecta o idioma na primeira visita e a escolha fica salva.

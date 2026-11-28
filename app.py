@@ -23,6 +23,12 @@ GH_PATH = "store.json"
 LOCK = threading.RLock()
 SHA = [None]
 GEMINI_KEY = os.environ.get("GEMINI_KEY", "")
+# WhatsApp Cloud API (Meta).
+WA_TOKEN = os.environ.get("WA_TOKEN", "")
+WA_PHONE_ID = os.environ.get("WA_PHONE_ID", "")
+WA_VERSION = os.environ.get("WA_VERSION", "v21.0")
+WA_TEMPLATE = os.environ.get("WA_TEMPLATE", "")
+CRON_SECRET = os.environ.get("CRON_SECRET", "")
 
 NOTICE = ("Aviso: Esta é uma corrente de oração — um ora pelo outro. "
           "Você receberá um pedido para orar e poderá contar a resposta do seu próprio pedido.")
@@ -44,6 +50,17 @@ FORMATOS_DATA = {
     "pt": (r"\d{2}-\d{2}-\d{4}", "dd-mm-aaaa", "Use a data no formato dd-mm-aaaa."),
     "en": (r"\d{2}/\d{2}/\d{4}", "mm/dd/yyyy", "Use the date format mm/dd/yyyy."),
     "es": (r"\d{2}/\d{2}/\d{4}", "dd/mm/aaaa", "Usa la fecha en formato dd/mm/aaaa."),
+}
+SITE_URL = os.environ.get("SITE_URL", "https://ore-e-deus-respondera-d0er.onrender.com")
+WA_MENSAGENS = {
+    "pt": "Seu pedido foi recebido. Para orar por alguém ou contar seu testemunho: {link}",
+    "en": "Your request was received. To pray for someone or share your testimony: {link}",
+    "es": "Tu petición fue recibida. Para orar por alguien o contar tu testimonio: {link}",
+}
+WA_LEMBRETE = {
+    "pt": "Lembrete da corrente de oração: alguém está esperando sua oração. {link}",
+    "en": "Prayer chain reminder: someone is waiting for your prayer. {link}",
+    "es": "Recordatorio de la cadena de oración: alguien espera tu oración. {link}",
 }
 
 # 24 orações gerais: entregues a quem não encontra ainda o pedido de outra pessoa.
@@ -276,6 +293,34 @@ def traduzir(texto, origem, destino):
         return texto
 
 
+def enviar_whatsapp(telefone, mensagem, lang="pt"):
+    """Envia aviso pelo WhatsApp Cloud API da Meta. Silencioso se não configurado."""
+    if not (WA_TOKEN and WA_PHONE_ID and telefone):
+        return False
+    numero = re.sub(r"\D", "", telefone)
+    if not numero:
+        return False
+    corpo = {"messaging_product": "whatsapp", "to": numero, "type": "text",
+             "text": {"body": mensagem[:4000]}}
+    if WA_TEMPLATE:
+        corpo = {"messaging_product": "whatsapp", "to": numero, "type": "template",
+                 "template": {"name": WA_TEMPLATE,
+                              "language": {"code": {"pt": "pt_BR", "en": "en_US", "es": "es_ES"}.get(lang, "pt_BR")},
+                              "components": [{"type": "body", "parameters": [{"type": "text", "text": mensagem[:4000]}]}]}}
+    try:
+        req = urllib.request.Request(
+            "https://graph.facebook.com/%s/%s/messages" % (WA_VERSION, WA_PHONE_ID),
+            data=json.dumps(corpo).encode(),
+            headers={"Authorization": "Bearer " + WA_TOKEN, "Content-Type": "application/json"},
+            method="POST")
+        with urllib.request.urlopen(req, timeout=20) as r:
+            json.load(r)
+        return True
+    except Exception as e:
+        print("WhatsApp não enviado:", str(e)[:200], flush=True)
+        return False
+
+
 def texto_pedido(pedido, lang="pt"):
     if pedido.get("geral"):
         return pedido.get("texto_i18n", {}).get(lang, pedido.get("texto", ""))
@@ -436,6 +481,24 @@ class Handler(BaseHTTPRequestHandler):
                                       "autor": autor_pedido(r, lang), "versos": r["versos"]})
             return self.json({"nome": pessoa["nome"], "recebidos": recebidos,
                               "pode_testemunhar": any(x["autor"] == pessoa["id"] for x in DB["pedidos"])})
+        if p == "/api/lembretes":
+            if not CRON_SECRET or (q.get("token") or [""])[0] != CRON_SECRET:
+                return self.json({"erro": "Não autorizado."}, 401)
+            hoje = datetime.date.today().isoformat()
+            enviados = 0
+            for pessoa in DB["pessoas"]:
+                if pessoa.get("ultimo_lembrete") == hoje:
+                    continue
+                if not any(x["autor"] == pessoa["id"] for x in DB["pedidos"]):
+                    continue
+                if any(t["pessoa"] == pessoa["id"] and t["status"] == "aprovado" for t in DB["testemunhos"]):
+                    continue
+                link = SITE_URL + "/?token=" + pessoa["token"]
+                if enviar_whatsapp(pessoa["zap"], WA_LEMBRETE["pt"].format(link=link), "pt"):
+                    pessoa["ultimo_lembrete"] = hoje
+                    enviados += 1
+            salvar(DB)
+            return self.json({"enviados": enviados})
         if p == "/api/admin":
             if (q.get("token") or [""])[0] != os.environ.get("ADMIN", "330216"):
                 return self.json({"erro": "Não autorizado."}, 401)
@@ -481,6 +544,8 @@ class Handler(BaseHTTPRequestHandler):
             # Já recebeu um pedido agora: não entregar outro pela rotina semanal.
             pessoa["semana"] = semana()
             salvar(DB)
+            link = SITE_URL + "/?token=" + pessoa["token"]
+            enviar_whatsapp(pessoa["zap"], WA_MENSAGENS.get(lang, WA_MENSAGENS["pt"]).format(link=link), lang)
             return self.json({"status": status, "token": pessoa["token"],
                               "pedido": {"texto": texto_pedido(proximo, lang),
                                          "autor": autor_pedido(proximo, lang),
