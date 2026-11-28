@@ -10,7 +10,12 @@ Site em Python puro (sem dependências), no ar em:
 
 ## Administração (endereço secreto)
 `/painel-b6b52a5e580fff75092d` — não está linkado em nenhum lugar do site.
-Senha: variável `ADMIN` no Render.
+Senha: `330216` (variável `ADMIN` no Render).
+
+## Corrente
+Cada pessoa recebe o pedido da pessoa anterior. Quem é a primeira recebe uma das
+24 orações gerais (`ORACOES_GERAIS` em `app.py`). Nenhum pedido entregue contém data.
+Cada pessoa conta apenas a resposta do seu próprio pedido, com data dd-mm-aaaa.
 
 ## Idiomas
 Português (padrão), inglês e espanhol. Escolha no canto superior direito.

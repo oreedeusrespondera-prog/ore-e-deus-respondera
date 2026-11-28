@@ -65,7 +65,6 @@
 
 <section id="confirmacao" class="hidden">
   <h2 data-i18n="recebido">Seu pedido foi recebido.</h2>
-  <p class="aviso-pequeno" id="aviso2"></p>
   <div class="cartao" id="cartao">
     <div class="autor" id="autor"></div>
     <p id="pedido"></p>
@@ -77,10 +76,12 @@
 
 <section id="meus" class="hidden">
   <h2 data-i18n="titulo_meus">Meus pedidos</h2>
+  <p class="pequeno" data-i18n="meus_nota">Você ora pelo pedido recebido e conta aqui a resposta do seu próprio pedido.</p>
+  <p class="central"><a class="botao" href="#testemunho" data-i18n="contar_resposta">Contar minha resposta</a></p>
   <div id="lista"></div>
   <h3 data-i18n="informar">Informar resposta</h3>
   <form id="testemunho">
-    <label><span data-i18n="data_resposta">Data da resposta</span><input type="date" name="data" required></label>
+    <label><span data-i18n="data_resposta">Data da resposta (dd-mm-aaaa)</span><input type="text" name="data" placeholder="dd-mm-aaaa" inputmode="numeric" maxlength="10" required></label>
     <label><span data-i18n="testemunho">Testemunho</span><textarea name="texto" rows="4" required></textarea></label>
     <button type="submit" data-i18n="enviar_testemunho">Enviar testemunho</button>
     <p class="erro hidden" id="erro2"></p>

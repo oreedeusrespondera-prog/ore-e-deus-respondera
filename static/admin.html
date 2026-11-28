@@ -7,6 +7,22 @@
 <link rel="icon" href="/favicon-pt.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=5">
+<style>
+.resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--verde-800);color:#fff;border-radius:var(--raio);padding:14px;text-align:center}
+.stat b{display:block;font-size:1.8rem;color:var(--dourado-300)}
+.stat span{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dourado-100)}
+.cabecalho-painel{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.cabecalho-painel h3{margin:0}
+.busca{flex:1;min-width:180px;max-width:320px;margin:0;padding:8px 12px}
+.acoes{display:flex;gap:6px;flex-wrap:wrap}
+.atalho{background:var(--dourado-700);padding:5px 8px;font-size:.72rem;white-space:nowrap}
+.painel td .acoes{flex-wrap:nowrap}
+.atalho.azul{background:var(--verde-700)}
+.atalho.vermelho{background:var(--erro)}
+.tag{display:inline-block;font-size:.68rem;padding:2px 7px;border-radius:99px;background:var(--papel-quente);color:var(--dourado-700);margin-left:6px}
+.oculto{filter:blur(5px);user-select:none}
+</style>
 </head>
 <body>
 <header class="topo">
@@ -17,7 +33,7 @@
     </a>
     <a class="marca" href="/" aria-label="Voltar ao site">← Site</a>
   </nav>
-  <img src="/logo-pt.png" alt="Ore e Deus Responderá" class="logo" style="width:70px;height:70px">
+  <img src="/logo-pt.png" alt="Ore e Deus Responderá" class="logo">
 </header>
 <div class="corpo">
   <form class="painel senha" id="login">
@@ -27,16 +43,34 @@
     <p class="erro hidden" id="erro"></p>
   </form>
   <div id="conteudo" class="hidden">
-    <p class="pequeno" id="status"></p>
-    <div class="painel"><h3>Pedidos</h3><div id="pedidos"></div></div>
-    <div class="painel"><h3>Testemunhos</h3><div id="testemunhos"></div></div>
-    <div class="painel"><h3>Pessoas</h3><div id="pessoas"></div></div>
+    <div class="resumo">
+      <div class="stat"><b id="n-pessoas">0</b><span>Pessoas</span></div>
+      <div class="stat"><b id="n-pedidos">0</b><span>Pedidos</span></div>
+      <div class="stat"><b id="n-gerais">0</b><span>Orações gerais</span></div>
+      <div class="stat"><b id="n-testemunhos">0</b><span>Testemunhos</span></div>
+    </div>
+    <div class="acoes" style="margin-bottom:18px">
+      <button type="button" class="atalho azul" id="mostrar-contatos">Mostrar contatos</button>
+      <button type="button" class="atalho azul" id="exportar">Exportar dados</button>
+    </div>
+    <div class="painel">
+      <div class="cabecalho-painel"><h3>Pedidos</h3><input class="busca" id="busca-pedidos" placeholder="Buscar pedido..."></div>
+      <div id="pedidos"></div>
+    </div>
+    <div class="painel">
+      <div class="cabecalho-painel"><h3>Testemunhos</h3><input class="busca" id="busca-testemunhos" placeholder="Buscar testemunho..."></div>
+      <div id="testemunhos"></div>
+    </div>
+    <div class="painel">
+      <div class="cabecalho-painel"><h3>Pessoas</h3><input class="busca" id="busca-pessoas" placeholder="Buscar nome..."></div>
+      <div id="pessoas"></div>
+    </div>
   </div>
 </div>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let SENHA = "";
+let SENHA = "", DADOS = null, contatosVisiveis = false;
 
 async function acao(tipo,id,operacao){
   if(!confirm(operacao+" este item?")) return;
@@ -46,33 +80,55 @@ async function acao(tipo,id,operacao){
   if(!r.ok){alert(d.erro||'Erro');return}
   carregar();
 }
-
 function linhaStatus(s){
   if(s==='aprovado') return '<span class="ok">aprovado</span>';
   if(s==='convertido') return '<span class="aviso-cor">oração pela conversão</span>';
   if(s==='revisar') return '<span class="aviso-cor">em revisão</span>';
   return '<span class="ruim">'+esc(s)+'</span>';
 }
+function filtrar(lista, termo){
+  if(!termo) return lista;
+  const t=termo.toLowerCase();
+  return lista.filter(x=>JSON.stringify(x).toLowerCase().includes(t));
+}
+function render(){
+  if(!DADOS) return;
+  const d=DADOS;
+  const pessoas=d.pessoas||[], pedidos=d.pedidos||[], testemunhos=d.testemunhos||[];
+  $('n-pessoas').textContent=pessoas.length;
+  $('n-pedidos').textContent=pedidos.filter(p=>!p.geral).length;
+  $('n-gerais').textContent=pedidos.filter(p=>p.geral).length;
+  $('n-testemunhos').textContent=testemunhos.length;
 
+  const lp=filtrar(pedidos,$('busca-pedidos').value);
+  $('pedidos').innerHTML='<table><tr><th>Nome</th><th>Texto</th><th>Status</th><th></th></tr>'+
+    lp.map(p=>`<tr><td>${esc(p.nome)}${p.geral?'<span class="tag">geral</span>':''}</td><td>${esc(p.texto)}</td><td>${linhaStatus(p.status)}</td><td>${p.geral?'<span class="pequeno">—</span>':`<div class="acoes"><button class="atalho" onclick="acao('pedidos','${p.id}','aprovar')">Aprovar</button><button class="atalho" onclick="acao('pedidos','${p.id}','rejeitar')">Rejeitar</button><button class="atalho vermelho" onclick="acao('pedidos','${p.id}','excluir')">Excluir</button></div>`}</td></tr>`).join('')+'</table>';
+
+  const lt=filtrar(testemunhos,$('busca-testemunhos').value);
+  $('testemunhos').innerHTML='<table><tr><th>Nome</th><th>Data</th><th>Texto</th><th>Status</th><th></th></tr>'+
+    lt.map(t=>{const p=pessoas.find(x=>x.id===t.pessoa)||{};return `<tr><td>${esc(p.nome||'')}</td><td>${esc(t.data)}</td><td>${esc(t.texto)}</td><td>${linhaStatus(t.status)}</td><td><div class="acoes"><button class="atalho" onclick="acao('testemunhos','${t.id}','aprovar')">Aprovar</button><button class="atalho vermelho" onclick="acao('testemunhos','${t.id}','excluir')">Excluir</button></div></td></tr>`}).join('')+'</table>';
+
+  const lpes=filtrar(pessoas,$('busca-pessoas').value);
+  $('pessoas').innerHTML='<table><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th></th></tr>'+
+    lpes.map(p=>`<tr><td>${esc(p.nome)}</td><td class="contato${contatosVisiveis?'':' oculto'}">${esc(p.email)}</td><td class="contato${contatosVisiveis?'':' oculto'}">${esc(p.zap)}</td><td><button class="atalho vermelho" onclick="acao('pessoas','${p.id}','excluir')">Excluir</button></td></tr>`).join('')+'</table>';
+}
 async function carregar(){
   const r=await fetch('/api/admin?token='+encodeURIComponent(SENHA));
-  if(!r.ok){$('status').textContent='Senha inválida.';return}
-  const d=await r.json();
-  $('status').textContent=(d.pessoas||[]).length+' pessoas · '+(d.pedidos||[]).length+' pedidos · '+(d.testemunhos||[]).length+' testemunhos';
-  $('pedidos').innerHTML='<table><tr><th>Nome</th><th>Texto</th><th>Status</th><th></th></tr>'+
-    (d.pedidos||[]).map(p=>`<tr><td>${esc(p.nome)}</td><td>${esc(p.texto)}</td><td>${linhaStatus(p.status)}</td><td><button class="atalho" onclick="acao('pedidos','${p.id}','aprovar')">Aprovar</button> <button class="atalho" onclick="acao('pedidos','${p.id}','rejeitar')">Rejeitar</button> <button class="atalho vermelho" onclick="acao('pedidos','${p.id}','excluir')">Excluir</button></td></tr>`).join('')+'</table>';
-  $('testemunhos').innerHTML='<table><tr><th>Nome</th><th>Data</th><th>Texto</th><th>Status</th><th></th></tr>'+
-    (d.testemunhos||[]).map(t=>{const peso=(d.pessoas||[]).find(x=>x.id===t.pessoa);return `<tr><td>${esc(peso?peso.nome:'')}</td><td>${esc(t.data)}</td><td>${esc(t.texto)}</td><td>${linhaStatus(t.status)}</td><td><button class="atalho" onclick="acao('testemunhos','${t.id}','aprovar')">Aprovar</button> <button class="atalho vermelho" onclick="acao('testemunhos','${t.id}','excluir')">Excluir</button></td></tr>`}).join('')+'</table>';
-  $('pessoas').innerHTML='<table><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th></th></tr>'+
-    (d.pessoas||[]).map(p=>`<tr><td>${esc(p.nome)}</td><td>${esc(p.email)}</td><td>${esc(p.zap)}</td><td><button class="atalho vermelho" onclick="acao('pessoas','${p.id}','excluir')">Excluir</button></td></tr>`).join('')+'</table>';
+  if(!r.ok){$('erro').textContent='Senha inválida.';$('erro').classList.remove('hidden');return false}
+  DADOS=await r.json();
+  render();
+  return true;
 }
-
+['busca-pedidos','busca-testemunhos','busca-pessoas'].forEach(id=>$(id).addEventListener('input',render));
+$('mostrar-contatos').addEventListener('click',()=>{contatosVisiveis=!contatosVisiveis;$('mostrar-contatos').textContent=contatosVisiveis?'Ocultar contatos':'Mostrar contatos';render()});
+$('exportar').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(DADOS,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dados-corrente.json';a.click();
+});
 $('login').addEventListener('submit',async e=>{
   e.preventDefault();const erro=$('erro');erro.classList.add('hidden');
   SENHA=new FormData(e.target).get('token');
-  const ok=await carregar();
-  if($('status').textContent!=='Senha inválida.'){$('login').classList.add('hidden');$('conteudo').classList.remove('hidden')}
-  else{erro.textContent='Senha inválida.';erro.classList.remove('hidden')}
+  if(await carregar()){$('login').classList.add('hidden');$('conteudo').classList.remove('hidden')}
 });
 </script>
 </body>

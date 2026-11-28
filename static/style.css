@@ -105,6 +105,8 @@ button:hover,.botao:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .item{background:var(--creme);border:1px solid var(--linha);border-radius:var(--raio);
   padding:16px;margin-bottom:12px;box-shadow:var(--sombra)}
 .pequeno{font-size:.82rem;color:var(--muted);text-align:center}
+.central{text-align:center;margin:6px 0 24px}
+#meu-link::after{content:" →"}
 .erro{color:var(--erro);font-size:.9rem}
 .hidden{display:none!important}
 

@@ -2,6 +2,7 @@
 """Ore e Deus Responderá — site publicável (Python puro, sem dependências)."""
 import json
 import os
+import re
 import base64
 import secrets
 import datetime
@@ -13,22 +14,17 @@ from urllib.parse import urlparse, parse_qs
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data", "store.json")
 STATIC = os.path.join(BASE, "static")
-
-# Endereço secreto da administração (não é linkado em nenhum lugar do site).
 ADMIN_PATH = "/painel-b6b52a5e580fff75092d"
 
-# Persistência em repositório privado no GitHub (sobrevive a reinícios).
 GH_TOKEN = os.environ.get("DATA_TOKEN", "")
 GH_REPO = os.environ.get("DATA_REPO", "oreedeusrespondera-prog/ore-e-deus-respondera-dados")
 GH_PATH = "store.json"
 LOCK = threading.RLock()
 SHA = [None]
-
-# Chave opcional do Gemini. Se definida, a IA decide; senão, usa o filtro local.
 GEMINI_KEY = os.environ.get("GEMINI_KEY", "")
 
 NOTICE = ("Aviso: Esta é uma corrente de oração — um ora pelo outro. "
-          "Você receberá um outro pedido para também participar.")
+          "Você receberá um pedido para orar e poderá contar a resposta do seu próprio pedido.")
 
 VERSOS = [
     {"ref": "Tiago 5:16", "texto": "Orai uns pelos outros, para que sejais curados. A oração eficaz do justo pode muito em seus efeitos."},
@@ -36,12 +32,88 @@ VERSOS = [
     {"ref": "Mateus 18:19", "texto": "Se dois de vós concordarem na terra acerca de qualquer coisa que pedirem, isso lhes será feito por meu Pai que está nos céus."},
 ]
 
-# Quando o pedido foge ao padrão cristão, a pessoa passa a ser o motivo da oração.
 CONVERSAO = {
     "pt": "Ore por {nome}, para que o Senhor tenha misericórdia e o conduza a um encontro real com Jesus Cristo. Amém.",
     "en": "Pray for {name}, that the Lord may have mercy and lead them to a real encounter with Jesus Christ. Amen.",
     "es": "Ora por {nombre}, para que el Señor tenga misericordia y lo lleve a un encuentro real con Jesucristo. Amén.",
 }
+AUTOR_GERAL = {"pt": "Pedido geral", "en": "General request", "es": "Petición general"}
+
+# 24 orações gerais: entregues a quem não encontra ainda o pedido de outra pessoa.
+ORACOES_GERAIS = [
+    ("Ore pela paz no coração de cada pessoa, para que encontre descanso em Cristo.",
+     "Pray for peace in every heart, that each one may find rest in Christ.",
+     "Ora por la paz en cada corazón, para que encuentre descanso en Cristo."),
+    ("Ore pela saúde dos doentes, para que o Senhor lhes conceda cura e conforto.",
+     "Pray for the sick, that the Lord grant them healing and comfort.",
+     "Ora por los enfermos, para que el Señor les conceda sanidad y consuelo."),
+    ("Ore pelas famílias, para que vivam em amor, perdão e união.",
+     "Pray for families, that they live in love, forgiveness and unity.",
+     "Ora por las familias, para que vivan en amor, perdón y unidad."),
+    ("Ore pelas crianças, para que cresçam no conhecimento e no temor do Senhor.",
+     "Pray for children, that they grow in the knowledge and fear of the Lord.",
+     "Ora por los niños, para que crezcan en el conocimiento y temor del Señor."),
+    ("Ore por todas as pessoas que ainda não conhecem a Jesus Cristo.",
+     "Pray for all who do not yet know Jesus Christ.",
+     "Ora por todos los que todavía no conocen a Jesucristo."),
+    ("Ore pela igreja, para que seja fiel, santa e cheia de misericórdia.",
+     "Pray for the church, that it be faithful, holy and full of mercy.",
+     "Ora por la iglesia, para que sea fiel, santa y llena de misericordia."),
+    ("Ore pelos pastores e líderes espirituais, para que tenham sabedoria e integridade.",
+     "Pray for pastors and spiritual leaders, that they have wisdom and integrity.",
+     "Ora por los pastores y líderes espirituales, para que tengan sabiduría e integridad."),
+    ("Ore pelas pessoas desempregadas, para que encontrem trabalho digno e esperança.",
+     "Pray for the unemployed, that they find dignified work and hope.",
+     "Ora por los desempleados, para que encuentren trabajo digno y esperanza."),
+    ("Ore pelas pessoas que sofrem de ansiedade e tristeza, para que sintam a presença de Deus.",
+     "Pray for those suffering from anxiety and sadness, that they feel God's presence.",
+     "Ora por quienes sufren ansiedad y tristeza, para que sientan la presencia de Dios."),
+    ("Ore pelos casamentos, para que sejam fortalecidos no amor e na fidelidade.",
+     "Pray for marriages, that they be strengthened in love and faithfulness.",
+     "Ora por los matrimonios, para que sean fortalecidos en el amor y la fidelidad."),
+    ("Ore pelos jovens, para que escolham o bem e permaneçam firmes na fé.",
+     "Pray for young people, that they choose what is good and stand firm in faith.",
+     "Ora por los jóvenes, para que elijan lo bueno y permanezcan firmes en la fe."),
+    ("Ore pelos idosos, para que tenham saúde, paz e companhia.",
+     "Pray for the elderly, that they have health, peace and companionship.",
+     "Ora por los ancianos, para que tengan salud, paz y compañía."),
+    ("Ore pelas pessoas presas, para que encontrem arrependimento e renovação.",
+     "Pray for those in prison, that they find repentance and renewal.",
+     "Ora por los presos, para que encuentren arrepentimiento y renovación."),
+    ("Ore por todas as pessoas que viajam, para que cheguem em segurança.",
+     "Pray for all who travel, that they arrive safely.",
+     "Ora por todos los que viajan, para que lleguen seguros."),
+    ("Ore pelos estudantes, para que tenham sabedoria, foco e serenidade.",
+     "Pray for students, that they have wisdom, focus and serenity.",
+     "Ora por los estudiantes, para que tengan sabiduría, enfoque y serenidad."),
+    ("Ore pelos médicos e profissionais de saúde, para que sejam instrumentos de cura.",
+     "Pray for doctors and health professionals, that they be instruments of healing.",
+     "Ora por los médicos y profesionales de salud, para que sean instrumentos de sanación."),
+    ("Ore pelas pessoas que cuidam de outras, para que não desanimem e sejam fortalecidas.",
+     "Pray for caregivers, that they do not lose heart and be strengthened.",
+     "Ora por quienes cuidan de otros, para que no desmayen y sean fortalecidos."),
+    ("Ore pelos governantes, para que busquem a justiça e a paz.",
+     "Pray for rulers, that they seek justice and peace.",
+     "Ora por los gobernantes, para que busquen la justicia y la paz."),
+    ("Ore pelos missionários e pela expansão do evangelho em toda a terra.",
+     "Pray for missionaries and the spread of the gospel throughout the earth.",
+     "Ora por los misioneros y la expansión del evangelio en toda la tierra."),
+    ("Ore pelas pessoas em luto, para que encontrem consolo no Deus de toda consolação.",
+     "Pray for those who mourn, that they find comfort in the God of all comfort.",
+     "Ora por los que están de luto, para que encuentren consuelo en el Dios de todo consuelo."),
+    ("Ore por quem é perseguido por causa da fé, para que permaneça firme e sem medo.",
+     "Pray for those persecuted for their faith, that they remain firm and fearless.",
+     "Ora por quienes son perseguidos por causa de la fe, para que permanezcan firmes."),
+    ("Ore pelos pobres e necessitados, para que tenham alimento, abrigo e esperança.",
+     "Pray for the poor and needy, that they have food, shelter and hope.",
+     "Ora por los pobres y necesitados, para que tengan alimento, refugio y esperanza."),
+    ("Ore pela unidade de todos os cristãos, para que sejam um em Cristo.",
+     "Pray for the unity of all Christians, that they be one in Christ.",
+     "Ora por la unidad de todos los cristianos, para que sean uno en Cristo."),
+    ("Ore por um avivamento espiritual, para que o Espírito Santo renove a terra.",
+     "Pray for spiritual revival, that the Holy Spirit renew the earth.",
+     "Ora por un avivamiento espiritual, para que el Espíritu Santo renueve la tierra."),
+]
 
 CRISTAOS = [
     "deus", "jesus", "cristo", "or", "oracao", "oração", "amen", "amém", "biblia", "bíblia",
@@ -49,7 +121,6 @@ CRISTAOS = [
     "batismo", "batizado", "convers", "cristao", "cristão", "louvado", "gloria", "glória",
     "obrigado", "parabens", "parabéns", "milagre", "curado", "curada", "resposta",
 ]
-# Sinais contrários aos padrões cristãos.
 CONTRARIOS_FORTES = [
     "alá", "islam", "islamismo", "maomé", "maome", "buda", "budista", "hindu", "xamanismo",
     "espiritismo", "kardec", "umbanda", "candomblé", "candomble", "macumba", "reiki",
@@ -60,36 +131,27 @@ CONTRARIOS_FORTES = [
     "porn", "orgasmo", "incesto", "matar", "assassinar", "suicid", "automutila",
     "vingan", "tráfico", "trafico", "roubo", "golpe", "droga",
 ]
-# Palavras que só são problema se não houver contexto cristão (ex.: "livra-nos do diabo").
 CONTRARIOS_CONTEXTUAIS = ["diabo", "tentação", "tentacao", "sexo"]
 
 
 def gh_headers():
-    return {
-        "Authorization": "Bearer " + GH_TOKEN,
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "Content-Type": "application/json",
-    }
+    return {"Authorization": "Bearer " + GH_TOKEN, "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json"}
 
 
 def gh_get():
     url = "https://api.github.com/repos/%s/contents/%s" % (GH_REPO, GH_PATH)
-    req = urllib.request.Request(url, headers=gh_headers())
-    with urllib.request.urlopen(req, timeout=25) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers=gh_headers()), timeout=25) as r:
         d = json.load(r)
     return base64.b64decode(d["content"]).decode("utf-8"), d["sha"]
 
 
 def gh_put(conteudo, sha):
     url = "https://api.github.com/repos/%s/contents/%s" % (GH_REPO, GH_PATH)
-    corpo = json.dumps({
-        "message": "Atualizar dados da corrente",
-        "content": base64.b64encode(conteudo.encode("utf-8")).decode(),
-        "sha": sha,
-    }).encode()
-    req = urllib.request.Request(url, data=corpo, headers=gh_headers(), method="PUT")
-    with urllib.request.urlopen(req, timeout=25) as r:
+    corpo = json.dumps({"message": "Atualizar dados da corrente",
+                        "content": base64.b64encode(conteudo.encode("utf-8")).decode(),
+                        "sha": sha}).encode()
+    with urllib.request.urlopen(urllib.request.Request(url, data=corpo, headers=gh_headers(), method="PUT"), timeout=25) as r:
         return json.load(r)
 
 
@@ -99,7 +161,6 @@ def carregar():
         try:
             texto, sha = gh_get()
             SHA[0] = sha
-            print("Dados carregados do GitHub.", flush=True)
             return json.loads(texto)
         except Exception as e:
             print("Falha ao carregar do GitHub:", e, flush=True)
@@ -122,7 +183,6 @@ def salvar(d):
                     _, SHA[0] = gh_get()
                 resposta = gh_put(conteudo, SHA[0])
                 SHA[0] = resposta["content"]["sha"]
-                print("Dados salvos no GitHub.", flush=True)
             except Exception as e:
                 print("Falha ao salvar no GitHub:", e, flush=True)
 
@@ -130,16 +190,32 @@ def salvar(d):
 DB = carregar()
 
 
+def semear_oracoes():
+    """Garante que as 24 orações gerais estejam sempre disponíveis."""
+    existentes = {p.get("id") for p in DB["pedidos"]}
+    for i, (pt, en, es) in enumerate(ORACOES_GERAIS, 1):
+        ident = "geral-%02d" % i
+        if ident in existentes:
+            continue
+        DB["pedidos"].append({
+            "id": ident, "autor": ident, "nome": "Pedido geral", "texto": pt,
+            "texto_i18n": {"pt": pt, "en": en, "es": es},
+            "status": "aprovado", "geral": True, "versos": VERSOS,
+        })
+    salvar(DB)
+
+
+semear_oracoes()
+
+
 def filtro_ia(texto, tipo):
-    """Usa o Gemini se houver chave; senão retorna None para o filtro local."""
     if not GEMINI_KEY:
         return None
     regra = ("Se for pedido de oração cristão, responda APROVADO. Se o texto ou a pessoa "
-             "estiver fora dos padrões cristãos (outra religião, ocultismo, blasfêmia, "
-             "violência ou conteúdo sexual), responda CONVERTIDO para pedidos e REJEITADO "
+             "estiver fora dos padrões cristãos, responda CONVERTIDO para pedidos e REJEITADO "
              "para testemunhos. Responda apenas uma palavra.") if tipo == "pedido" else (
-             "Se for testemunho de uma resposta de Deus dentro da fé cristã, responda "
-             "APROVADO. Se for não cristão, responda REJEITADO. Responda apenas uma palavra.")
+             "Se for testemunho cristão, responda APROVADO; se não for, REJEITADO. "
+             "Responda apenas uma palavra.")
     try:
         corpo = json.dumps({"contents": [{"parts": [{"text": regra + "\n\nTexto: " + texto}]}]}).encode()
         req = urllib.request.Request(
@@ -168,7 +244,6 @@ def classificar(texto, tipo):
         if fortes or contextuais:
             return "rejeitado"
         return "aprovado" if n_cr else "revisar"
-    # Pedidos: o que não bate com o padrão vira oração pela conversão da pessoa.
     if fortes:
         return "convertido"
     if contextuais and not n_cr:
@@ -177,12 +252,20 @@ def classificar(texto, tipo):
 
 
 def texto_pedido(pedido, lang="pt"):
+    if pedido.get("geral"):
+        return pedido.get("texto_i18n", {}).get(lang, pedido.get("texto", ""))
     if pedido.get("status") == "convertido":
         texto = CONVERSAO.get(lang, CONVERSAO["pt"])
         for marcador in ("{nome}", "{name}", "{nombre}"):
             texto = texto.replace(marcador, pedido.get("nome", ""))
         return texto
     return pedido.get("texto", "")
+
+
+def autor_pedido(pedido, lang="pt"):
+    if pedido.get("geral"):
+        return AUTOR_GERAL.get(lang, AUTOR_GERAL["pt"])
+    return pedido.get("nome", "")
 
 
 def ja_entregue(pedido, pessoa):
@@ -192,17 +275,19 @@ def ja_entregue(pedido, pessoa):
 def entregar(pedido, pessoa, canal):
     if ja_entregue(pedido, pessoa):
         return
-    DB["entregas"].append({
-        "pedido": pedido, "pessoa": pessoa, "canal": canal,
-        "data": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-    })
+    DB["entregas"].append({"id": secrets.token_hex(6), "pedido": pedido, "pessoa": pessoa,
+                           "canal": canal, "data": datetime.datetime.now(datetime.timezone.utc).isoformat()})
 
 
 def escolher_pedido(pessoa_id):
-    for r in DB["pedidos"]:
-        if r["status"] in ("aprovado", "convertido") and r["autor"] != pessoa_id and not ja_entregue(r["id"], pessoa_id):
-            return r
-    return None
+    """Corrente um-a-um: primeiro pedidos de pessoas; só depois os gerais."""
+    candidatos = [r for r in DB["pedidos"]
+                  if r["status"] in ("aprovado", "convertido")
+                  and r["autor"] != pessoa_id
+                  and not ja_entregue(r["id"], pessoa_id)]
+    reais = [r for r in candidatos if not r.get("geral")]
+    escolhido = (reais or candidatos)
+    return escolhido[0] if escolhido else None
 
 
 def semana():
@@ -217,11 +302,9 @@ def travado(fn):
     return wrapper
 
 
-TIPOS_MIME = {
-    ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
-    ".js": "application/javascript; charset=utf-8", ".png": "image/png",
-    ".ico": "image/x-icon",
-}
+TIPOS_MIME = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
+              ".js": "application/javascript; charset=utf-8", ".png": "image/png",
+              ".ico": "image/x-icon"}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -247,7 +330,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", TIPOS_MIME.get(ext, "application/octet-stream"))
         self.send_header("Content-Length", str(len(b)))
-        # Sem cache longo: alterações de layout/idioma aparecem na hora.
         self.send_header("Cache-Control", "no-cache, must-revalidate")
         for k, v in (extra or {}).items():
             self.send_header(k, v)
@@ -282,22 +364,25 @@ class Handler(BaseHTTPRequestHandler):
             return self.arquivo_base("sitemap.xml", "application/xml; charset=utf-8")
         if p == ADMIN_PATH:
             return self.arquivo("admin.html", {"X-Robots-Tag": "noindex, nofollow"})
-        STATIC_PUBLIC = ("/style.css", "/app.js", "/i18n.js",
-                         "/logo.png", "/favicon.png", "/og-image.png",
-                         "/faixa.png", "/faixa-pt.png", "/faixa-en.png", "/faixa-es.png",
-                         "/logo-pt.png", "/logo-en.png", "/logo-es.png",
-                         "/favicon-pt.png", "/favicon-en.png", "/favicon-es.png",
-                         "/og-pt.png", "/og-en.png", "/og-es.png")
-        if p in STATIC_PUBLIC:
+        PUBLICOS = ("/style.css", "/app.js", "/i18n.js",
+                    "/faixa.png", "/faixa-pt.png", "/faixa-en.png", "/faixa-es.png",
+                    "/logo-pt.png", "/logo-en.png", "/logo-es.png",
+                    "/favicon-pt.png", "/favicon-en.png", "/favicon-es.png",
+                    "/og-pt.png", "/og-en.png", "/og-es.png",
+                    "/og-image.png", "/favicon.png", "/logo.png")
+        if p in PUBLICOS:
             return self.arquivo(p[1:])
         if p in ("/sobre", "/contato", "/privacidade", "/termos"):
             return self.arquivo(p[1:] + ".html")
         if p == "/api/config":
             return self.json({"notice": NOTICE, "versos": VERSOS})
         if p == "/api/testimonies":
-            itens = [{"nome": (next((x for x in DB["pessoas"] if x["id"] == t["pessoa"]), {})).get("nome", ""),
-                      "data": t["data"], "texto": t["texto"]}
-                     for t in DB["testemunhos"] if t["status"] == "aprovado"]
+            itens = []
+            for t in DB["testemunhos"]:
+                if t["status"] != "aprovado":
+                    continue
+                pessoa = next((x for x in DB["pessoas"] if x["id"] == t["pessoa"]), {})
+                itens.append({"nome": pessoa.get("nome", ""), "data": t["data"], "texto": t["texto"]})
             return self.json({"itens": itens})
         if p == "/api/me":
             token = (q.get("token") or [""])[0]
@@ -318,11 +403,12 @@ class Handler(BaseHTTPRequestHandler):
                     continue
                 r = next((x for x in DB["pedidos"] if x["id"] == e["pedido"]), None)
                 if r and r["status"] in ("aprovado", "convertido"):
-                    recebidos.append({"texto": texto_pedido(r, lang), "autor": r["nome"],
-                                      "data": e["data"], "versos": r["versos"]})
+                    # Sem data: a data é apenas da pessoa que pediu, nunca de quem ora.
+                    recebidos.append({"texto": texto_pedido(r, lang),
+                                      "autor": autor_pedido(r, lang), "versos": r["versos"]})
             return self.json({"nome": pessoa["nome"], "recebidos": recebidos})
         if p == "/api/admin":
-            if (q.get("token") or [""])[0] != os.environ.get("ADMIN", "admin"):
+            if (q.get("token") or [""])[0] != os.environ.get("ADMIN", "330216"):
                 return self.json({"erro": "Não autorizado."}, 401)
             return self.json(DB)
         return self.json({"erro": "Não encontrado."}, 404)
@@ -342,41 +428,44 @@ class Handler(BaseHTTPRequestHandler):
                 pessoa = {"id": secrets.token_hex(6), "nome": nome, "email": email.lower(),
                           "zap": zap, "token": secrets.token_hex(16), "semana": None}
                 DB["pessoas"].append(pessoa)
-            pedido = None
             if status != "rejeitado":
-                pedido = {"id": secrets.token_hex(6), "autor": pessoa["id"], "nome": nome,
-                          "texto": texto, "status": status, "versos": VERSOS,
-                          "data": datetime.datetime.now(datetime.timezone.utc).isoformat()}
-                DB["pedidos"].append(pedido)
-                for outro in DB["pessoas"]:
-                    if outro["id"] != pessoa["id"]:
-                        entregar(pedido["id"], outro["id"], "site")
+                DB["pedidos"].append({"id": secrets.token_hex(6), "autor": pessoa["id"],
+                                      "nome": nome, "texto": texto, "status": status,
+                                      "versos": VERSOS,
+                                      "data": datetime.datetime.now(datetime.timezone.utc).isoformat()})
             proximo = escolher_pedido(pessoa["id"])
             if proximo:
                 entregar(proximo["id"], pessoa["id"], "site")
+            # Já recebeu um pedido agora: não entregar outro pela rotina semanal.
+            pessoa["semana"] = semana()
             salvar(DB)
             return self.json({"status": status, "token": pessoa["token"],
-                              "pedido": {"texto": texto_pedido(proximo, lang), "autor": proximo["nome"],
-                                         "versos": proximo["versos"]} if proximo else None,
-                              "notice": NOTICE})
+                              "pedido": {"texto": texto_pedido(proximo, lang),
+                                         "autor": autor_pedido(proximo, lang),
+                                         "versos": proximo["versos"]} if proximo else None})
         if p == "/api/testemunho":
             d = self.corpo()
             pessoa = next((x for x in DB["pessoas"] if x["token"] == d.get("token")), None)
             if not pessoa:
                 return self.json({"erro": "Link inválido."}, 401)
+            if not any(x["autor"] == pessoa["id"] for x in DB["pedidos"]):
+                return self.json({"erro": "Você só pode contar a resposta do seu próprio pedido."}, 400)
             texto = (d.get("texto") or "").strip()
+            data = (d.get("data") or "").strip()
             if len(texto) < 5:
                 return self.json({"erro": "Escreva o testemunho."}, 400)
+            if not re.fullmatch(r"\d{2}-\d{2}-\d{4}", data):
+                return self.json({"erro": "Use a data no formato dd-mm-aaaa."}, 400)
             status = classificar(texto, "testemunho")
             if status == "rejeitado":
                 return self.json({"erro": "Este testemunho não foi aceito pelo filtro de conteúdo cristão."}, 400)
             DB["testemunhos"].append({"id": secrets.token_hex(6), "pessoa": pessoa["id"],
-                                      "data": d.get("data", ""), "texto": texto, "status": status})
+                                      "data": data, "texto": texto, "status": status})
             salvar(DB)
             return self.json({"ok": True})
         if p == "/api/admin/acao":
             d = self.corpo()
-            if d.get("token") != os.environ.get("ADMIN", "admin"):
+            if d.get("token") != os.environ.get("ADMIN", "330216"):
                 return self.json({"erro": "Não autorizado."}, 401)
             tipo, ident, op = d.get("tipo"), d.get("id"), d.get("operacao")
             if tipo not in DB or op not in ("aprovar", "rejeitar", "excluir"):
