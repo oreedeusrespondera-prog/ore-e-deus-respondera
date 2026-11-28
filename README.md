@@ -17,6 +17,13 @@ Cada pessoa recebe o pedido da pessoa anterior. Quem é a primeira recebe uma da
 24 orações gerais (`ORACOES_GERAIS` em `app.py`). Nenhum pedido entregue contém data.
 Cada pessoa conta apenas a resposta do seu próprio pedido, com data dd-mm-aaaa.
 
+## Acesso ao testemunho por e-mail (link mágico)
+Sem senha: a pessoa digita o e-mail cadastrado e recebe o link privado.
+Defina no Render: `EMAIL_HOST`, `EMAIL_PORT` (465 SSL ou 587 TLS), `EMAIL_USER`,
+`EMAIL_PASS` e, opcionalmente, `EMAIL_FROM`.
+Com Gmail: use smtp.gmail.com, porta 465 e uma "senha de app" gerada na conta Google.
+O reenvio é limitado a 1 por hora por e-mail.
+
 ## WhatsApp (API oficial da Meta)
 Para ativar os avisos, defina no Render:
 - `WA_TOKEN` — token de acesso do app do WhatsApp

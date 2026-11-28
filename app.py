@@ -24,6 +24,12 @@ GH_PATH = "store.json"
 LOCK = threading.RLock()
 SHA = [None]
 GEMINI_KEY = os.environ.get("GEMINI_KEY", "")
+# E-mail para o link de acesso ao testemunho (SMTP).
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "465"))
+EMAIL_USER = os.environ.get("EMAIL_USER", "")
+EMAIL_PASS = os.environ.get("EMAIL_PASS", "")
+EMAIL_FROM = os.environ.get("EMAIL_FROM", "") or EMAIL_USER
 # WhatsApp Cloud API (Meta).
 WA_TOKEN = os.environ.get("WA_TOKEN", "")
 WA_PHONE_ID = os.environ.get("WA_PHONE_ID", "")
@@ -63,6 +69,41 @@ WA_LEMBRETE = {
     "en": "Prayer chain reminder: someone is waiting for your prayer. {link}",
     "es": "Recordatorio de la cadena de oración: alguien espera tu oración. {link}",
 }
+EMAIL_TITULO = {
+    "pt": "Seu acesso à corrente de oração",
+    "en": "Your access to the prayer chain",
+    "es": "Tu acceso a la cadena de oración",
+}
+EMAIL_CORPO = {
+    "pt": "Seu pedido foi recebido.\n\nPara orar por alguém ou contar o seu testemunho, acesse seu link privado:\n{link}\n\nNão precisa de senha. Guarde este e-mail ou solicite outro a qualquer momento no site.\n\nOre e Deus Responderá",
+    "en": "Your request was received.\n\nTo pray for someone or share your testimony, use your private link:\n{link}\n\nNo password needed. You can request another link on the site at any time.\n\nPray and God Will Answer",
+    "es": "Tu petición fue recibida.\n\nPara orar por alguien o contar tu testimonio, usa tu enlace privado:\n{link}\n\nSin contraseña. Puedes pedir otro enlace en el sitio cuando quieras.\n\nOra y Dios Responderá",
+}
+
+
+def enviar_email(destinatario, assunto, corpo):
+    """Envia o link privado por e-mail (SMTP). Silencioso se não configurado."""
+    if not (EMAIL_HOST and EMAIL_USER and EMAIL_PASS and destinatario):
+        return False
+    try:
+        import smtplib
+        from email.mime.text import MIMEText
+        msg = MIMEText(corpo, "plain", "utf-8")
+        msg["Subject"] = assunto
+        msg["From"] = EMAIL_FROM
+        msg["To"] = destinatario
+        if EMAIL_PORT == 465:
+            smtp = smtplib.SMTP_SSL(EMAIL_HOST, EMAIL_PORT, timeout=20)
+        else:
+            smtp = smtplib.SMTP(EMAIL_HOST, EMAIL_PORT, timeout=20)
+            smtp.starttls()
+        with smtp:
+            smtp.login(EMAIL_USER, EMAIL_PASS)
+            smtp.send_message(msg)
+        return True
+    except Exception as e:
+        print("E-mail não enviado:", str(e)[:200], flush=True)
+        return False
 
 # 24 orações gerais: entregues a quem não encontra ainda o pedido de outra pessoa.
 ORACOES_GERAIS = [
@@ -544,6 +585,28 @@ class Handler(BaseHTTPRequestHandler):
     @travado
     def do_POST(self):
         p = urlparse(self.path).path
+        if p == "/api/reenviar":
+            d = self.corpo()
+            email = (d.get("email") or "").strip().lower()
+            lang = d.get("lang", "pt")
+            pessoa = next((x for x in DB["pessoas"] if x["email"] == email), None)
+            if not pessoa:
+                # Não revelamos se o e-mail existe, por privacidade.
+                return self.json({"ok": True})
+            agora = datetime.datetime.now(datetime.timezone.utc)
+            ultimo = pessoa.get("ultimo_envio")
+            if ultimo:
+                try:
+                    if (agora - datetime.datetime.fromisoformat(ultimo)).total_seconds() < 3600:
+                        return self.json({"erro": "Você já recebeu um link recentemente. Tente novamente em uma hora."}, 429)
+                except Exception:
+                    pass
+            link = SITE_URL + "/?token=" + pessoa["token"] + "&aba=testemunho"
+            if enviar_email(pessoa["email"], EMAIL_TITULO.get(lang, EMAIL_TITULO["pt"]),
+                            EMAIL_CORPO.get(lang, EMAIL_CORPO["pt"]).format(link=link)):
+                pessoa["ultimo_envio"] = agora.isoformat()
+                salvar(DB)
+            return self.json({"ok": True})
         if p == "/api/orar":
             # Quem só quer orar: recebe uma oração geral, sem cadastro nem dados.
             d = self.corpo()
@@ -580,8 +643,10 @@ class Handler(BaseHTTPRequestHandler):
             # Já recebeu um pedido agora: não entregar outro pela rotina semanal.
             pessoa["semana"] = semana()
             salvar(DB)
-            link = SITE_URL + "/?token=" + pessoa["token"]
+            link = SITE_URL + "/?token=" + pessoa["token"] + "&aba=testemunho"
             enviar_whatsapp(pessoa["zap"], WA_MENSAGENS.get(lang, WA_MENSAGENS["pt"]).format(link=link), lang)
+            enviar_email(pessoa["email"], EMAIL_TITULO.get(lang, EMAIL_TITULO["pt"]),
+                         EMAIL_CORPO.get(lang, EMAIL_CORPO["pt"]).format(link=link))
             return self.json({"status": status, "token": pessoa["token"],
                               "pedido": {"texto": texto_pedido(proximo, lang),
                                          "autor": autor_pedido(proximo, lang),

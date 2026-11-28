@@ -106,7 +106,12 @@
   <section id="aba-testemunho" class="hidden">
     <div id="sem-token-testemunho" class="hidden">
       <h2 data-i18n="aba_testemunho">Contar testemunho</h2>
-      <p class="pequeno" data-i18n="sem_token_testemunho">Você pode contar somente a resposta do seu próprio pedido.</p>
+      <p class="pequeno" data-i18n="sem_token_testemunho">Você pode contar somente a resposta do seu próprio pedido. Digite o e-mail que usou no cadastro para receber seu link de acesso.</p>
+      <form id="reenviar" class="acesso-email">
+        <label><span data-i18n="email">E-mail</span><input type="email" name="email" required></label>
+        <button type="submit" data-i18n="receber_link">Receber meu link</button>
+        <p class="erro hidden" id="erro3"></p>
+      </form>
     </div>
     <form id="testemunho" class="hidden">
       <h2 style="margin-top:0" data-i18n="aba_testemunho">Contar testemunho</h2>

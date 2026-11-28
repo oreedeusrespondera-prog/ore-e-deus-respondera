@@ -62,6 +62,19 @@ $("form").addEventListener("submit", async (e) => {
   } catch(ex) { erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
 
+$("reenviar").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const erro = $("erro3"); erro.classList.add("hidden");
+  const email = new FormData(e.target).get("email");
+  try {
+    const d = await api("/api/reenviar", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:email, lang:window.IDIOMA})});
+    erro.style.color = "var(--sucesso)";
+    erro.textContent = t("link_enviado");
+    erro.classList.remove("hidden");
+  } catch(ex) { erro.style.color = "var(--erro)"; erro.textContent = ex.message; erro.classList.remove("hidden"); }
+});
+
 const campoData = document.querySelector('#testemunho input[name="data"]');
 if (campoData) campoData.addEventListener("input", (e) => {
   const sep = window.IDIOMA === "pt" ? "-" : "/";
@@ -168,12 +181,14 @@ document.addEventListener("idioma", () => {
 
 (async () => {
   try {
-    const urlToken = new URLSearchParams(location.search).get("token");
+    const params = new URLSearchParams(location.search);
+    const urlToken = params.get("token");
     if (urlToken) guardarToken(urlToken);
     else TOKEN = localStorage.getItem("token") || "";
     pintarAviso();
     await carregarTestemunhos();
     await carregarMe();
-    mostrarAba(urlToken ? "orar" : "pedir");
+    const aba = params.get("aba");
+    mostrarAba(aba === "testemunho" ? "testemunho" : (urlToken ? "orar" : "pedir"));
   } catch(ex) { console.error(ex); }
 })();
