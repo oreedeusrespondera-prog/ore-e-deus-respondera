@@ -598,11 +598,6 @@ class Handler(BaseHTTPRequestHandler):
             return self.json({"nome": pessoa["nome"], "recebidos": recebidos,
                               "meus_pedidos": meus_pedidos,
                               "pode_testemunhar": len(meus_pedidos) > 0})
-        if p == "/api/debug-email":
-            if (q.get("token") or [""])[0] != os.environ.get("ADMIN", "330216"):
-                return self.json({"erro": "Não autorizado."}, 401)
-            return self.json({"host": EMAIL_USER and EMAIL_HOST, "port": EMAIL_PORT,
-                              "de": EMAIL_FROM, "erro": ULTIMO_ERRO_EMAIL[0]})
         if p == "/api/lembretes":
             if not CRON_SECRET or (q.get("token") or [""])[0] != CRON_SECRET:
                 return self.json({"erro": "Não autorizado."}, 401)
