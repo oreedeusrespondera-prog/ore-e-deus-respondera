@@ -46,7 +46,7 @@ body{
 .marca{display:inline-flex;align-items:center;gap:8px;color:var(--dourado-300);
   text-decoration:none;font-size:.7rem;letter-spacing:.18em;font-weight:600}
 .marca svg{width:18px;height:18px;fill:currentColor}
-.marca span{text-transform:uppercase}
+.marca span{font-size:.78rem}
 .idiomas{display:flex;align-items:center;gap:4px;padding:4px 8px;
   background:rgba(255,255,255,.06);border:1px solid rgba(240,211,141,.28);border-radius:999px}
 .idiomas svg{width:15px;height:15px;fill:var(--dourado-300);margin:0 4px 0 2px;flex:none}

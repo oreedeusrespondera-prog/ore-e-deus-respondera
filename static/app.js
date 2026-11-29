@@ -198,9 +198,11 @@ $("destaque-testemunho").addEventListener("focusout", iniciarDestaque);
 async function carregarMe() {
   const semOrar = $("sem-token-orar"), comOrar = $("orar-conteudo");
   const semTest = $("sem-token-testemunho"), formTest = $("testemunho");
+  const semPedido = $("sem-pedido-testemunho");
   if (!TOKEN) {
     semOrar.classList.remove("hidden"); comOrar.classList.add("hidden");
-    semTest.classList.remove("hidden"); formTest.classList.add("hidden");
+    semTest.classList.remove("hidden"); semPedido.classList.add("hidden");
+    formTest.classList.add("hidden");
     $("mensagem-oracao").classList.add("hidden");
     return;
   }
@@ -213,11 +215,14 @@ async function carregarMe() {
     localStorage.removeItem("token");
     document.cookie = "ore_token=; Max-Age=0; Path=/";
     semOrar.classList.remove("hidden"); comOrar.classList.add("hidden");
-    semTest.classList.remove("hidden"); formTest.classList.add("hidden");
+    semTest.classList.remove("hidden"); semPedido.classList.add("hidden");
+    formTest.classList.add("hidden");
     $("mensagem-oracao").classList.add("hidden");
     return;
   }
   PODE_TESTEMUNHAR = !!me.pode_testemunhar;
+  semTest.classList.add("hidden");
+  semPedido.classList.toggle("hidden", PODE_TESTEMUNHAR);
   const seletor = $("pedido-escolhido");
   const pedidos = me.meus_pedidos || [];
   MEUS_PEDIDOS = pedidos;
@@ -251,7 +256,6 @@ async function carregarMe() {
   } else aviso.classList.add("hidden");
 
   semOrar.classList.add("hidden"); comOrar.classList.remove("hidden");
-  semTest.classList.toggle("hidden", PODE_TESTEMUNHAR);
   formTest.classList.toggle("hidden", !PODE_TESTEMUNHAR);
 }
 

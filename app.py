@@ -40,8 +40,7 @@ WA_VERSION = os.environ.get("WA_VERSION", "v21.0")
 WA_TEMPLATE = os.environ.get("WA_TEMPLATE", "")
 CRON_SECRET = os.environ.get("CRON_SECRET", "")
 
-NOTICE = ("Aviso: Esta é uma corrente de oração — um ora pelo outro. "
-          "Você receberá um pedido para orar e poderá contar a resposta do seu próprio pedido.")
+NOTICE = "Aviso: seu e-mail e WhatsApp nunca são divulgados. Apenas seu primeiro nome aparece para quem ora."
 
 VERSOS = [
     {"ref": "Tiago 5:16", "texto": "Orai uns pelos outros, para que sejais curados. A oração eficaz do justo pode muito em seus efeitos."},
