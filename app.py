@@ -512,12 +512,14 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
-    def json(self, obj, code=200):
+    def json(self, obj, code=200, headers=None):
         b = json.dumps(obj, ensure_ascii=False).encode()
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(b)))
         self.send_header("Cache-Control", "no-store")
+        for chave, valor in (headers or {}).items():
+            self.send_header(chave, valor)
         self.end_headers()
         self.wfile.write(b)
 
@@ -631,7 +633,8 @@ class Handler(BaseHTTPRequestHandler):
                                      "data": (c.get("data") or "")[:10]})
             return self.json({"nome": primeiro_nome(pessoa["nome"]), "recebidos": recebidos,
                               "meus_pedidos": meus_pedidos, "confirmacoes_recebidas": confirmacoes,
-                              "pode_testemunhar": len(meus_pedidos) > 0})
+                              "pode_testemunhar": len(meus_pedidos) > 0},
+                             headers={"Set-Cookie": "ore_token=%s; Max-Age=31536000; Path=/; SameSite=Lax" % pessoa["token"]})
         if p == "/api/lembretes":
             if not CRON_SECRET or (q.get("token") or [""])[0] != CRON_SECRET:
                 return self.json({"erro": "Não autorizado."}, 401)
@@ -675,8 +678,8 @@ class Handler(BaseHTTPRequestHandler):
             ultimo = pessoa.get("ultimo_envio")
             if ultimo:
                 try:
-                    if (agora - datetime.datetime.fromisoformat(ultimo)).total_seconds() < 60:
-                        return self.json({"erro": ERRO_LINK_RECENTE.get(lang, ERRO_LINK_RECENTE["pt"])}, 429)
+                    if (agora - datetime.datetime.fromisoformat(ultimo)).total_seconds() < 10:
+                        return self.json({"erro": "Aguarde alguns segundos e tente novamente."}, 429)
                 except Exception:
                     pass
             link = SITE_URL + "/?token=" + pessoa["token"]

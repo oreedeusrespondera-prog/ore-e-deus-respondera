@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s || "").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let TOKEN = "", ULTIMO = null, PODE_TESTEMUNHAR = false, MEUS_PEDIDOS = [], NOME_USUARIO = "";
+let TOKEN = "", ULTIMO = null, PODE_TESTEMUNHAR = false, MEUS_PEDIDOS = [];
 
 async function api(path, options) {
   const r = await fetch(path, options);
@@ -24,27 +24,26 @@ function mostrarAba(nome) {
 }
 window.mostrarAba = mostrarAba;
 
-function atualizarAcesso() {
-  const entrar = $("entrar-btn"), usuario = $("usuario"), sair = $("sair-header");
-  if (!entrar || !usuario || !sair) return;
-  entrar.classList.toggle("hidden", !!TOKEN);
-  sair.classList.toggle("hidden", !TOKEN);
-  usuario.classList.toggle("hidden", !TOKEN);
-  usuario.textContent = TOKEN && NOME_USUARIO ? NOME_USUARIO : "";
-}
 function abrirLogin() {
   $("login-painel").classList.remove("hidden");
-  $("entrar-btn").classList.add("hidden");
   ["abrir-login-orar", "abrir-login-test"].forEach(id => $(id)?.classList.add("hidden"));
   $("login-form").querySelector("input")?.focus();
 }
 
-["entrar-btn", "abrir-login-orar", "abrir-login-test"].forEach(id => {
+["abrir-login-orar", "abrir-login-test"].forEach(id => {
   const el = $(id);
   if (el) el.addEventListener("click", abrirLogin);
 });
 
-function guardarToken(tok) { TOKEN = tok; localStorage.setItem("token", tok); }
+function lerCookie() {
+  const item = document.cookie.split("; ").find(x => x.startsWith("ore_token="));
+  return item ? decodeURIComponent(item.split("=").slice(1).join("=")) : "";
+}
+function guardarToken(tok) {
+  TOKEN = tok;
+  localStorage.setItem("token", tok);
+  document.cookie = "ore_token=" + encodeURIComponent(tok) + "; Max-Age=31536000; Path=/; SameSite=Lax";
+}
 
 document.querySelectorAll("[data-aba]").forEach(b =>
   b.addEventListener("click", () => mostrarAba(b.dataset.aba)));
@@ -71,13 +70,6 @@ $("form").addEventListener("submit", async (e) => {
   } catch(ex) { erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
 
-$("sair").addEventListener("click", () => {
-  TOKEN = "";
-  localStorage.removeItem("token");
-  $("testemunho").classList.add("hidden");
-  $("sem-token-testemunho").classList.remove("hidden");
-});
-
 $("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const erro = $("login-msg"); erro.classList.add("hidden");
@@ -91,9 +83,10 @@ $("login-form").addEventListener("submit", async (e) => {
   } catch(ex) { erro.style.color = "var(--erro)"; erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
 
-$("sair-header").addEventListener("click", () => {
-  TOKEN = ""; NOME_USUARIO = "";
+$("sair").addEventListener("click", () => {
+  TOKEN = "";
   localStorage.removeItem("token");
+  document.cookie = "ore_token=; Max-Age=0; Path=/";
   $("testemunho").classList.add("hidden");
   $("sem-token-testemunho").classList.remove("hidden");
   $("sem-token-orar").classList.remove("hidden");
@@ -101,7 +94,6 @@ $("sair-header").addEventListener("click", () => {
   $("mensagem-oracao").classList.add("hidden");
   $("login-painel").classList.add("hidden");
   ["abrir-login-orar", "abrir-login-test"].forEach(id => $(id)?.classList.remove("hidden"));
-  atualizarAcesso();
 });
 
 $("pedido-escolhido").addEventListener("change", (e) => {
@@ -207,8 +199,6 @@ async function carregarMe() {
   const semOrar = $("sem-token-orar"), comOrar = $("orar-conteudo");
   const semTest = $("sem-token-testemunho"), formTest = $("testemunho");
   if (!TOKEN) {
-    NOME_USUARIO = "";
-    atualizarAcesso();
     semOrar.classList.remove("hidden"); comOrar.classList.add("hidden");
     semTest.classList.remove("hidden"); formTest.classList.add("hidden");
     $("mensagem-oracao").classList.add("hidden");
@@ -219,16 +209,14 @@ async function carregarMe() {
     me = await api("/api/me?token=" + encodeURIComponent(TOKEN) + "&lang=" + encodeURIComponent(window.IDIOMA));
   } catch(ex) {
     // Link vencido/inválido: limpa e mostra a opção de pedir outro pelo e-mail.
-    TOKEN = ""; NOME_USUARIO = "";
+    TOKEN = "";
     localStorage.removeItem("token");
-    atualizarAcesso();
+    document.cookie = "ore_token=; Max-Age=0; Path=/";
     semOrar.classList.remove("hidden"); comOrar.classList.add("hidden");
     semTest.classList.remove("hidden"); formTest.classList.add("hidden");
     $("mensagem-oracao").classList.add("hidden");
     return;
   }
-  NOME_USUARIO = me.nome || "";
-  atualizarAcesso();
   PODE_TESTEMUNHAR = !!me.pode_testemunhar;
   const seletor = $("pedido-escolhido");
   const pedidos = me.meus_pedidos || [];
@@ -283,7 +271,7 @@ document.addEventListener("idioma", () => {
     const params = new URLSearchParams(location.search);
     const urlToken = params.get("token");
     if (urlToken) guardarToken(urlToken);
-    else TOKEN = localStorage.getItem("token") || "";
+    else TOKEN = localStorage.getItem("token") || lerCookie() || "";
     const aba = params.get("aba");
     // A aba é escolhida antes de qualquer carregamento, para um link inválido
     // nunca deixar a pessoa na aba errada.
