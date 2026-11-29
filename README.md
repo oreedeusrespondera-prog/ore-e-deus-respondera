@@ -24,7 +24,7 @@ Defina no Render: `BREVO_KEY` (chave da API Brevo) e `EMAIL_FROM`
 (ex.: `oreedeusrespondera@gmail.com`, remetente verificado na Brevo).
 A Brevo gratuita permite 300 e-mails/dia, sem domínio próprio.
 `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER` e `EMAIL_PASS` ficam como fallback SMTP.
-O reenvio é limitado a 1 por hora por e-mail.
+O reenvio é limitado a 1 por minuto por e-mail.
 
 ## WhatsApp (API oficial da Meta)
 Para ativar os avisos, defina no Render:

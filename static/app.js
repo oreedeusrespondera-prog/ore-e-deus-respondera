@@ -32,7 +32,12 @@ function atualizarAcesso() {
   usuario.classList.toggle("hidden", !TOKEN);
   usuario.textContent = TOKEN && NOME_USUARIO ? NOME_USUARIO : "";
 }
-function abrirLogin() { $("login-painel").classList.remove("hidden"); }
+function abrirLogin() {
+  $("login-painel").classList.remove("hidden");
+  $("entrar-btn").classList.add("hidden");
+  ["abrir-login-orar", "abrir-login-test"].forEach(id => $(id)?.classList.add("hidden"));
+  $("login-form").querySelector("input")?.focus();
+}
 
 ["entrar-btn", "abrir-login-orar", "abrir-login-test"].forEach(id => {
   const el = $(id);
@@ -95,6 +100,7 @@ $("sair-header").addEventListener("click", () => {
   $("orar-conteudo").classList.add("hidden");
   $("mensagem-oracao").classList.add("hidden");
   $("login-painel").classList.add("hidden");
+  ["abrir-login-orar", "abrir-login-test"].forEach(id => $(id)?.classList.remove("hidden"));
   atualizarAcesso();
 });
 

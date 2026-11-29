@@ -77,6 +77,11 @@ EMAIL_TITULO = {
     "en": "Your access to the prayer chain",
     "es": "Tu acceso a la cadena de oración",
 }
+ERRO_LINK_RECENTE = {
+    "pt": "Você já recebeu um link há pouco. Aguarde um minuto ou confira sua caixa de entrada e o spam.",
+    "en": "You already received a link. Wait a minute or check your inbox and spam.",
+    "es": "Ya recibiste un enlace. Espera un minuto o revisa tu correo y la carpeta de spam.",
+}
 EMAIL_CORPO = {
     "pt": "Seu pedido foi recebido.\n\nPara orar por alguém ou contar o seu testemunho, acesse seu link privado:\n{link}\n\nNão precisa de senha. Guarde este e-mail ou solicite outro a qualquer momento no site.\n\nOre e Deus Responderá",
     "en": "Your request was received.\n\nTo pray for someone or share your testimony, use your private link:\n{link}\n\nNo password needed. You can request another link on the site at any time.\n\nPray and God Will Answer",
@@ -670,8 +675,8 @@ class Handler(BaseHTTPRequestHandler):
             ultimo = pessoa.get("ultimo_envio")
             if ultimo:
                 try:
-                    if (agora - datetime.datetime.fromisoformat(ultimo)).total_seconds() < 3600:
-                        return self.json({"erro": "Você já recebeu um link recentemente. Tente novamente em uma hora."}, 429)
+                    if (agora - datetime.datetime.fromisoformat(ultimo)).total_seconds() < 60:
+                        return self.json({"erro": ERRO_LINK_RECENTE.get(lang, ERRO_LINK_RECENTE["pt"])}, 429)
                 except Exception:
                     pass
             link = SITE_URL + "/?token=" + pessoa["token"]
@@ -692,8 +697,8 @@ class Handler(BaseHTTPRequestHandler):
             ultimo = pessoa.get("ultimo_envio")
             if ultimo:
                 try:
-                    if (agora - datetime.datetime.fromisoformat(ultimo)).total_seconds() < 3600:
-                        return self.json({"erro": "Você já recebeu um link recentemente. Tente novamente em uma hora."}, 429)
+                    if (agora - datetime.datetime.fromisoformat(ultimo)).total_seconds() < 60:
+                        return self.json({"erro": ERRO_LINK_RECENTE.get(lang, ERRO_LINK_RECENTE["pt"])}, 429)
                 except Exception:
                     pass
             link = SITE_URL + "/?token=" + pessoa["token"] + "&aba=testemunho"
