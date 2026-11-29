@@ -15,7 +15,7 @@ function pintarAviso() { $("aviso").textContent = t("notice"); }
 
 function mostrarAba(nome) {
   document.querySelectorAll("[data-aba]").forEach(b => b.classList.toggle("ativo", b.dataset.aba === nome));
-  ["pedir", "orar", "testemunho", "confirmar"].forEach(n => {
+  ["pedir", "orar", "testemunho"].forEach(n => {
     const el = $("aba-" + n);
     if (el) el.classList.toggle("hidden", n !== nome);
   });
@@ -187,12 +187,9 @@ async function carregarMe() {
   if (!TOKEN) {
     semOrar.classList.remove("hidden"); comOrar.classList.add("hidden");
     semTest.classList.remove("hidden"); formTest.classList.add("hidden");
-    $("sem-token-confirmar").classList.remove("hidden");
-    $("lista-confirmar").innerHTML = "";
     $("mensagem-oracao").classList.add("hidden");
     return;
   }
-  $("sem-token-confirmar").classList.add("hidden");
   let me;
   try {
     me = await api("/api/me?token=" + encodeURIComponent(TOKEN) + "&lang=" + encodeURIComponent(window.IDIOMA));
@@ -202,8 +199,6 @@ async function carregarMe() {
     localStorage.removeItem("token");
     semOrar.classList.remove("hidden"); comOrar.classList.add("hidden");
     semTest.classList.remove("hidden"); formTest.classList.add("hidden");
-    $("sem-token-confirmar").classList.remove("hidden");
-    $("lista-confirmar").innerHTML = "";
     $("mensagem-oracao").classList.add("hidden");
     return;
   }
@@ -215,25 +210,22 @@ async function carregarMe() {
     pedidos.map(p => `<option value="${esc(p.id)}">${esc(p.texto.slice(0, 80))}${p.texto.length > 80 ? "…" : ""}${p.tem_testemunho ? " ✓" : ""}</option>`).join("");
   $("texto-pedido-escolhido").classList.add("hidden");
   $("lista").innerHTML = me.recebidos.length
-    ? me.recebidos.map(r=>`<div class="item"><div class="autor">${esc(r.autor)}</div><p>${esc(r.texto)}</p><div class="versos">${versosHtml(r.versos)}</div></div>`).join("")
+    ? me.recebidos.map(r=>`<div class="item">
+        <div class="autor">${esc(r.autor)}</div><p>${esc(r.texto)}</p>
+        <div class="versos">${versosHtml(r.versos)}</div>
+        <label class="check-confirmar">
+          <input type="checkbox" data-confirmar="${esc(r.id)}" ${r.confirmado ? "checked disabled" : ""}>
+          <span>${esc(t("orei_por_este"))}</span>
+        </label>
+      </div>`).join("")
     : `<p class='pequeno'>${esc(t("nenhum_recebido"))}</p>`;
-
-  const confirmar = $("lista-confirmar");
-  confirmar.innerHTML = me.recebidos.length
-    ? me.recebidos.map(r => `<div class="item item-confirmar"><div><div class="autor">${esc(r.autor)}</div><p>${esc(r.texto)}</p></div>` +
-        (r.confirmado ? `<span class="pequeno">✓ ${esc(t("ja_confirmado"))}</span>` :
-         `<button type="button" class="botao" data-confirmar="${esc(r.id)}">${esc(t("botao_confirmar"))}</button>`) + `</div>`).join("")
-    : `<p class='pequeno'>${esc(t("nenhum_recebido"))}</p>`;
-  confirmar.querySelectorAll("[data-confirmar]").forEach(b =>
-    b.addEventListener("click", async () => {
+  $("lista").querySelectorAll("[data-confirmar]:not(:disabled)").forEach(c =>
+    c.addEventListener("change", async () => {
+      c.disabled = true;
       try {
-        const d = await api("/api/confirmar-oracao", {method:"POST", headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({token:TOKEN, pedido_id:b.dataset.confirmar, lang:window.IDIOMA})});
-        const msg = $("msg-confirmacao");
-        msg.textContent = t("confirmacao_enviada").replace("{nome}", d.nome || "");
-        msg.classList.remove("hidden");
-        await carregarMe();
-      } catch(ex) { alert(ex.message); }
+        await api("/api/confirmar-oracao", {method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({token:TOKEN, pedido_id:c.dataset.confirmar, lang:window.IDIOMA})});
+      } catch(ex) { c.checked = false; c.disabled = false; alert(ex.message); }
     }));
 
   const msgs = me.confirmacoes_recebidas || [];
@@ -268,7 +260,7 @@ document.addEventListener("idioma", () => {
     const aba = params.get("aba");
     // A aba é escolhida antes de qualquer carregamento, para um link inválido
     // nunca deixar a pessoa na aba errada.
-    const destino = ["testemunho", "confirmar", "orar", "pedir"].includes(aba)
+    const destino = ["testemunho", "orar", "pedir"].includes(aba)
       ? aba : (urlToken ? "orar" : "pedir");
     mostrarAba(destino);
     pintarAviso();

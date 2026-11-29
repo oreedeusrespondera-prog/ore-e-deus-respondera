@@ -62,6 +62,9 @@ body{
 .subtitulo{position:relative;z-index:2;margin:8px 0 0;text-align:center;
   color:var(--dourado-300);font-size:.62rem;letter-spacing:.34em;font-weight:600}
 
+.check-confirmar{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;
+  border-top:1px solid var(--linha);color:var(--verde-700);font-weight:600;font-size:.85rem;cursor:pointer}
+.check-confirmar input{width:auto;margin:0;accent-color:var(--dourado-700)}
 .mensagem-oracao{max-width:860px;margin:18px auto 0;padding:12px 16px;background:#f3e6c4;
   border-left:3px solid var(--dourado-500);border-radius:var(--raio);text-align:center;
   color:var(--verde-700);font-weight:600}
