@@ -40,6 +40,11 @@
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="es">ES</button>
     </div>
+    <div class="acesso">
+      <button type="button" id="entrar-btn">Entrar</button>
+      <span id="usuario" class="hidden"></span>
+      <button type="button" id="sair-header" class="hidden">Sair</button>
+    </div>
   </nav>
   <img src="/faixa-pt.png" data-banner alt="Ore e Deus Responderá — corrente de oração" class="faixa">
   <h1 class="sr-only" data-i18n="nome_completo">Ore e Deus Responderá</h1>
@@ -48,6 +53,16 @@
 <div class="aviso">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
   <span id="aviso"></span>
+</div>
+
+<div class="login-painel hidden" id="login-painel">
+  <form id="login-form">
+    <p class="pequeno" data-i18n="login_nota">Entre com seu nome e e-mail. Enviamos um link para você entrar — sem senha.</p>
+    <label><span data-i18n="primeiro_nome">Primeiro nome</span><input name="nome" required></label>
+    <label><span data-i18n="email">E-mail</span><input name="email" type="email" required></label>
+    <button type="submit" data-i18n="entrar">Entrar</button>
+    <p class="erro hidden" id="login-msg"></p>
+  </form>
 </div>
 
 <main>
@@ -90,8 +105,8 @@
   <section id="aba-orar" class="hidden">
     <div id="sem-token-orar" class="hidden">
       <h2 data-i18n="aba_orar">Orar por alguém</h2>
-      <p class="pequeno" data-i18n="sem_token_orar">Você pode orar por outra pessoa sem pedir nada. Receba uma oração geral e ore por ela.</p>
-      <p class="central"><button type="button" class="botao" id="receber-oracao" data-i18n="receber_oracao">Receber pedido para orar</button></p>
+      <p class="pequeno" data-i18n="sem_token_orar">Entre com seu e-mail para orar por alguém. Quem pediu poderá saber que você está orando.</p>
+      <p class="central"><button type="button" class="botao" id="abrir-login-orar" data-i18n="entrar">Entrar</button></p>
       <div class="cartao hidden" id="oracao-voluntaria">
         <div class="autor" id="oracao-voluntaria-autor"></div>
         <p id="oracao-voluntaria-texto"></p>
@@ -108,12 +123,8 @@
   <section id="aba-testemunho" class="hidden">
     <div id="sem-token-testemunho" class="hidden">
       <h2 data-i18n="aba_testemunho">Contar testemunho</h2>
-      <p class="pequeno" data-i18n="sem_token_testemunho">Você pode contar somente a resposta do seu próprio pedido. Digite o e-mail que usou no cadastro para receber seu link de acesso.</p>
-      <form id="reenviar" class="acesso-email">
-        <label><span data-i18n="email">E-mail</span><input type="email" name="email" required></label>
-        <button type="submit" data-i18n="receber_link">Receber meu link</button>
-        <p class="erro hidden" id="erro3"></p>
-      </form>
+      <p class="pequeno" data-i18n="sem_token_testemunho">Você pode contar somente a resposta do seu próprio pedido. Entre com seu e-mail para acessar.</p>
+      <p class="central"><button type="button" class="botao" id="abrir-login-test" data-i18n="entrar">Entrar</button></p>
     </div>
     <form id="testemunho" class="hidden">
       <h2 style="margin-top:0" data-i18n="aba_testemunho">Contar testemunho</h2>

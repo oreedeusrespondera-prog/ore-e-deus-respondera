@@ -654,6 +654,32 @@ class Handler(BaseHTTPRequestHandler):
     @travado
     def do_POST(self):
         p = urlparse(self.path).path
+        if p == "/api/login":
+            d = self.corpo()
+            nome = primeiro_nome((d.get("nome") or "").strip())
+            email = (d.get("email") or "").strip().lower()
+            lang = d.get("lang", "pt")
+            if not nome or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+                return self.json({"erro": "Informe seu nome e um e-mail válido."}, 400)
+            pessoa = next((x for x in DB["pessoas"] if x["email"] == email), None)
+            if not pessoa:
+                pessoa = {"id": secrets.token_hex(6), "nome": nome, "email": email,
+                          "zap": "", "token": secrets.token_urlsafe(32), "semana": None}
+                DB["pessoas"].append(pessoa)
+            agora = datetime.datetime.now(datetime.timezone.utc)
+            ultimo = pessoa.get("ultimo_envio")
+            if ultimo:
+                try:
+                    if (agora - datetime.datetime.fromisoformat(ultimo)).total_seconds() < 3600:
+                        return self.json({"erro": "Você já recebeu um link recentemente. Tente novamente em uma hora."}, 429)
+                except Exception:
+                    pass
+            link = SITE_URL + "/?token=" + pessoa["token"]
+            if enviar_email(pessoa["email"], EMAIL_TITULO.get(lang, EMAIL_TITULO["pt"]),
+                            EMAIL_CORPO.get(lang, EMAIL_CORPO["pt"]).format(link=link)):
+                pessoa["ultimo_envio"] = agora.isoformat()
+                salvar(DB)
+            return self.json({"ok": True})
         if p == "/api/reenviar":
             d = self.corpo()
             email = (d.get("email") or "").strip().lower()
@@ -701,8 +727,10 @@ class Handler(BaseHTTPRequestHandler):
                 salvar(DB)
             return self.json({"ok": True, "nome": primeiro_nome(pessoa["nome"])})
         if p == "/api/orar":
-            # Quem só quer orar: recebe uma oração geral, sem cadastro nem dados.
+            # Só quem entrou pode orar. Quem não tem pedido recebe uma oração geral.
             d = self.corpo()
+            if not any(x["token"] == d.get("token") for x in DB["pessoas"]):
+                return self.json({"erro": "Entre com seu e-mail para orar."}, 401)
             lang = d.get("lang", "pt")
             opcao = random.choice(ORACOES_GERAIS)
             textos = {"pt": opcao[0], "en": opcao[1], "es": opcao[2]}

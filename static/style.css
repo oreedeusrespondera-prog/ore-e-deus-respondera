@@ -65,6 +65,13 @@ body{
 .check-confirmar{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;
   border-top:1px solid var(--linha);color:var(--verde-700);font-weight:600;font-size:.85rem;cursor:pointer}
 .check-confirmar input{width:auto;margin:0;accent-color:var(--dourado-700)}
+.acesso{display:flex;align-items:center;gap:8px}
+.acesso button{background:transparent;border:1px solid rgba(240,211,141,.4);color:var(--dourado-300);
+  border-radius:999px;padding:5px 12px;font:inherit;font-size:.72rem;font-weight:600;cursor:pointer}
+.acesso button:hover{filter:none;transform:none;background:rgba(240,211,141,.12)}
+.acesso span{color:var(--dourado-100);font-size:.78rem;font-weight:600}
+.login-painel{max-width:640px;margin:16px auto 0;padding:0 20px}
+.login-painel form{background:var(--creme)}
 .mensagem-oracao{max-width:860px;margin:18px auto 0;padding:12px 16px;background:#f3e6c4;
   border-left:3px solid var(--dourado-500);border-radius:var(--raio);text-align:center;
   color:var(--verde-700);font-weight:600}

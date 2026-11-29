@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s || "").replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let TOKEN = "", ULTIMO = null, PODE_TESTEMUNHAR = false, MEUS_PEDIDOS = [];
+let TOKEN = "", ULTIMO = null, PODE_TESTEMUNHAR = false, MEUS_PEDIDOS = [], NOME_USUARIO = "";
 
 async function api(path, options) {
   const r = await fetch(path, options);
@@ -24,15 +24,19 @@ function mostrarAba(nome) {
 }
 window.mostrarAba = mostrarAba;
 
-$("receber-oracao").addEventListener("click", async () => {
-  try {
-    const d = await api("/api/orar", {method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({lang:window.IDIOMA})});
-    $("oracao-voluntaria-autor").textContent = d.autor;
-    $("oracao-voluntaria-texto").textContent = d.texto;
-    $("oracao-voluntaria-versos").innerHTML = versosHtml(d.versos);
-    $("oracao-voluntaria").classList.remove("hidden");
-  } catch(ex) { console.error(ex); }
+function atualizarAcesso() {
+  const entrar = $("entrar-btn"), usuario = $("usuario"), sair = $("sair-header");
+  if (!entrar || !usuario || !sair) return;
+  entrar.classList.toggle("hidden", !!TOKEN);
+  sair.classList.toggle("hidden", !TOKEN);
+  usuario.classList.toggle("hidden", !TOKEN);
+  usuario.textContent = TOKEN && NOME_USUARIO ? NOME_USUARIO : "";
+}
+function abrirLogin() { $("login-painel").classList.remove("hidden"); }
+
+["entrar-btn", "abrir-login-orar", "abrir-login-test"].forEach(id => {
+  const el = $(id);
+  if (el) el.addEventListener("click", abrirLogin);
 });
 
 function guardarToken(tok) { TOKEN = tok; localStorage.setItem("token", tok); }
@@ -69,17 +73,29 @@ $("sair").addEventListener("click", () => {
   $("sem-token-testemunho").classList.remove("hidden");
 });
 
-$("reenviar").addEventListener("submit", async (e) => {
+$("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const erro = $("erro3"); erro.classList.add("hidden");
-  const email = new FormData(e.target).get("email");
+  const erro = $("login-msg"); erro.classList.add("hidden");
+  const f = new FormData(e.target);
   try {
-    const d = await api("/api/reenviar", {method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({email:email, lang:window.IDIOMA})});
+    await api("/api/login", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({nome:f.get("nome"), email:f.get("email"), lang:window.IDIOMA})});
     erro.style.color = "var(--sucesso)";
     erro.textContent = t("link_enviado");
     erro.classList.remove("hidden");
   } catch(ex) { erro.style.color = "var(--erro)"; erro.textContent = ex.message; erro.classList.remove("hidden"); }
+});
+
+$("sair-header").addEventListener("click", () => {
+  TOKEN = ""; NOME_USUARIO = "";
+  localStorage.removeItem("token");
+  $("testemunho").classList.add("hidden");
+  $("sem-token-testemunho").classList.remove("hidden");
+  $("sem-token-orar").classList.remove("hidden");
+  $("orar-conteudo").classList.add("hidden");
+  $("mensagem-oracao").classList.add("hidden");
+  $("login-painel").classList.add("hidden");
+  atualizarAcesso();
 });
 
 $("pedido-escolhido").addEventListener("change", (e) => {
@@ -185,6 +201,8 @@ async function carregarMe() {
   const semOrar = $("sem-token-orar"), comOrar = $("orar-conteudo");
   const semTest = $("sem-token-testemunho"), formTest = $("testemunho");
   if (!TOKEN) {
+    NOME_USUARIO = "";
+    atualizarAcesso();
     semOrar.classList.remove("hidden"); comOrar.classList.add("hidden");
     semTest.classList.remove("hidden"); formTest.classList.add("hidden");
     $("mensagem-oracao").classList.add("hidden");
@@ -195,13 +213,16 @@ async function carregarMe() {
     me = await api("/api/me?token=" + encodeURIComponent(TOKEN) + "&lang=" + encodeURIComponent(window.IDIOMA));
   } catch(ex) {
     // Link vencido/inválido: limpa e mostra a opção de pedir outro pelo e-mail.
-    TOKEN = "";
+    TOKEN = ""; NOME_USUARIO = "";
     localStorage.removeItem("token");
+    atualizarAcesso();
     semOrar.classList.remove("hidden"); comOrar.classList.add("hidden");
     semTest.classList.remove("hidden"); formTest.classList.add("hidden");
     $("mensagem-oracao").classList.add("hidden");
     return;
   }
+  NOME_USUARIO = me.nome || "";
+  atualizarAcesso();
   PODE_TESTEMUNHAR = !!me.pode_testemunhar;
   const seletor = $("pedido-escolhido");
   const pedidos = me.meus_pedidos || [];
