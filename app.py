@@ -30,6 +30,7 @@ EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "465"))
 EMAIL_USER = os.environ.get("EMAIL_USER", "")
 EMAIL_PASS = os.environ.get("EMAIL_PASS", "")
 EMAIL_FROM = os.environ.get("EMAIL_FROM", "") or EMAIL_USER
+ULTIMO_ERRO_EMAIL = [""]
 # WhatsApp Cloud API (Meta).
 WA_TOKEN = os.environ.get("WA_TOKEN", "")
 WA_PHONE_ID = os.environ.get("WA_PHONE_ID", "")
@@ -102,6 +103,7 @@ def enviar_email(destinatario, assunto, corpo):
             smtp.send_message(msg)
         return True
     except Exception as e:
+        ULTIMO_ERRO_EMAIL[0] = str(e)[:300]
         print("E-mail não enviado:", str(e)[:200], flush=True)
         return False
 
@@ -570,6 +572,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.json({"nome": pessoa["nome"], "recebidos": recebidos,
                               "meus_pedidos": meus_pedidos,
                               "pode_testemunhar": len(meus_pedidos) > 0})
+        if p == "/api/debug-email":
+            if (q.get("token") or [""])[0] != os.environ.get("ADMIN", "330216"):
+                return self.json({"erro": "Não autorizado."}, 401)
+            return self.json({"host": EMAIL_USER and EMAIL_HOST, "port": EMAIL_PORT,
+                              "de": EMAIL_FROM, "erro": ULTIMO_ERRO_EMAIL[0]})
         if p == "/api/lembretes":
             if not CRON_SECRET or (q.get("token") or [""])[0] != CRON_SECRET:
                 return self.json({"erro": "Não autorizado."}, 401)
