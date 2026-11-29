@@ -65,6 +65,9 @@ body{
 .campo-data{margin-bottom:14px;color:var(--muted);font-weight:600;font-size:.9rem}
 .data-tres{display:flex;gap:8px;margin-top:5px}
 .data-tres select{flex:1;width:auto;margin:0;padding:10px 8px}
+.link-sair{background:transparent;color:var(--verde-700);border:0;padding:4px;
+  font-size:.82rem;text-decoration:underline;cursor:pointer}
+.link-sair:hover{filter:none;transform:none}
 .acesso-email{max-width:480px}
 .acesso-email .erro{color:var(--sucesso);font-weight:600}
 

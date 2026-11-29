@@ -62,6 +62,13 @@ $("form").addEventListener("submit", async (e) => {
   } catch(ex) { erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
 
+$("sair").addEventListener("click", () => {
+  TOKEN = "";
+  localStorage.removeItem("token");
+  $("testemunho").classList.add("hidden");
+  $("sem-token-testemunho").classList.remove("hidden");
+});
+
 $("reenviar").addEventListener("submit", async (e) => {
   e.preventDefault();
   const erro = $("erro3"); erro.classList.add("hidden");
@@ -139,11 +146,14 @@ function mudarDestaque(delta) {
 function pintarDestaque() {
   const caixa = $("destaque-testemunho"), cartao = $("destaque-cartao");
   caixa.classList.remove("hidden");
+  const controles = caixa.querySelector(".controles");
   if (!TESTEMUNHOS.length) {
     cartao.innerHTML = `<p class='pequeno'>${esc(t("nenhum_testemunho"))}</p>`;
     $("test-pontos").innerHTML = "";
+    if (controles) controles.classList.add("hidden");
     return;
   }
+  if (controles) controles.classList.remove("hidden");
   const x = TESTEMUNHOS[INDICE_TESTE];
   cartao.classList.add("mudando");
   setTimeout(() => {
@@ -179,7 +189,17 @@ async function carregarMe() {
     semTest.classList.remove("hidden"); formTest.classList.add("hidden");
     return;
   }
-  const me = await api("/api/me?token=" + encodeURIComponent(TOKEN) + "&lang=" + encodeURIComponent(window.IDIOMA));
+  let me;
+  try {
+    me = await api("/api/me?token=" + encodeURIComponent(TOKEN) + "&lang=" + encodeURIComponent(window.IDIOMA));
+  } catch(ex) {
+    // Link vencido/inválido: limpa e mostra a opção de pedir outro pelo e-mail.
+    TOKEN = "";
+    localStorage.removeItem("token");
+    semOrar.classList.remove("hidden"); comOrar.classList.add("hidden");
+    semTest.classList.remove("hidden"); formTest.classList.add("hidden");
+    return;
+  }
   PODE_TESTEMUNHAR = !!me.pode_testemunhar;
   const seletor = $("pedido-escolhido");
   const pedidos = me.meus_pedidos || [];
@@ -212,11 +232,13 @@ document.addEventListener("idioma", () => {
     const urlToken = params.get("token");
     if (urlToken) guardarToken(urlToken);
     else TOKEN = localStorage.getItem("token") || "";
+    const aba = params.get("aba");
+    // A aba é escolhida antes de qualquer carregamento, para um link inválido
+    // nunca deixar a pessoa na aba errada.
+    mostrarAba(aba === "testemunho" ? "testemunho" : (urlToken ? "orar" : "pedir"));
     pintarAviso();
     popularData();
-    await carregarTestemunhos();
+    carregarTestemunhos().catch(()=>{});
     await carregarMe();
-    const aba = params.get("aba");
-    mostrarAba(aba === "testemunho" ? "testemunho" : (urlToken ? "orar" : "pedir"));
   } catch(ex) { console.error(ex); }
 })();
