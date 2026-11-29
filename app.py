@@ -438,10 +438,15 @@ def texto_pedido(pedido, lang="pt"):
     return i18n.get(lang, pedido.get("texto", ""))
 
 
+def primeiro_nome(nome):
+    """Nunca expõe sobrenome: pega apenas a primeira palavra."""
+    return (nome or "").strip().split()[0] if (nome or "").strip() else ""
+
+
 def autor_pedido(pedido, lang="pt"):
     if pedido.get("geral"):
         return AUTOR_GERAL.get(lang, AUTOR_GERAL["pt"])
-    return pedido.get("nome", "")
+    return primeiro_nome(pedido.get("nome", ""))
 
 
 def ja_entregue(pedido, pessoa):
@@ -560,7 +565,8 @@ class Handler(BaseHTTPRequestHandler):
                 if t["status"] != "aprovado":
                     continue
                 pessoa = next((x for x in DB["pessoas"] if x["id"] == t["pessoa"]), {})
-                itens.append({"nome": pessoa.get("nome", ""), "data": t["data"], "texto": t["texto"]})
+                itens.append({"nome": primeiro_nome(pessoa.get("nome", "")),
+                              "data": t["data"], "texto": t["texto"]})
             return self.json({"itens": itens})
         if p == "/api/me":
             token = (q.get("token") or [""])[0]
@@ -595,7 +601,7 @@ class Handler(BaseHTTPRequestHandler):
                     "data": (r.get("data") or "")[:10], "status": r["status"],
                     "tem_testemunho": any(t.get("pedido_id") == r["id"] for t in DB["testemunhos"]),
                 })
-            return self.json({"nome": pessoa["nome"], "recebidos": recebidos,
+            return self.json({"nome": primeiro_nome(pessoa["nome"]), "recebidos": recebidos,
                               "meus_pedidos": meus_pedidos,
                               "pode_testemunhar": len(meus_pedidos) > 0})
         if p == "/api/lembretes":
@@ -659,6 +665,7 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/pedido":
             d = self.corpo()
             nome, email, zap, texto = [(d.get(k) or "").strip() for k in ("nome", "email", "whatsapp", "texto")]
+            nome = primeiro_nome(nome)
             lang = d.get("lang", "pt")
             if not nome or not email or not zap or len(texto) < 5 or not d.get("consent"):
                 return self.json({"erro": "Preencha todos os campos."}, 400)

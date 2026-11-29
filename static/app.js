@@ -138,15 +138,16 @@ function mudarDestaque(delta) {
 }
 function pintarDestaque() {
   const caixa = $("destaque-testemunho"), cartao = $("destaque-cartao");
-  if (!TESTEMUNHOS.length) { caixa.classList.add("hidden"); return; }
   caixa.classList.remove("hidden");
+  if (!TESTEMUNHOS.length) {
+    cartao.innerHTML = `<p class='pequeno'>${esc(t("nenhum_testemunho"))}</p>`;
+    $("test-pontos").innerHTML = "";
+    return;
+  }
   const x = TESTEMUNHOS[INDICE_TESTE];
-  const longo = x.texto.length > 280;
   cartao.classList.add("mudando");
   setTimeout(() => {
-    cartao.innerHTML = `<div class="autor">${esc(x.nome)} · ${esc(x.data)}</div>` +
-      `<p>${esc(longo ? x.texto.slice(0, 280) + "…" : x.texto)}</p>` +
-      (longo ? `<p class="pequeno"><a href="#testemunho-${INDICE_TESTE}">${esc(t("ver_completo"))}</a></p>` : "");
+    cartao.innerHTML = `<div class="autor">${esc(x.nome)} · ${esc(x.data)}</div><p>${esc(x.texto)}</p>`;
     cartao.classList.remove("mudando");
   }, 180);
   $("test-pontos").innerHTML = TESTEMUNHOS.map((_, i) =>
@@ -159,9 +160,6 @@ async function carregarTestemunhos() {
   const d = await api("/api/testimonies");
   TESTEMUNHOS = d.itens;
   if (INDICE_TESTE >= TESTEMUNHOS.length) INDICE_TESTE = 0;
-  $("testemunhos").innerHTML = TESTEMUNHOS.length
-    ? TESTEMUNHOS.map((x, i) => `<div class="item" id="testemunho-${i}"><div class="autor">${esc(x.nome)} · ${esc(x.data)}</div><p>${esc(x.texto)}</p></div>`).join("")
-    : `<p class='pequeno'>${esc(t("nenhum_testemunho"))}</p>`;
   pintarDestaque();
   iniciarDestaque();
 }
