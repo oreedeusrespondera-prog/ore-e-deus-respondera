@@ -31,6 +31,8 @@ EMAIL_USER = os.environ.get("EMAIL_USER", "")
 EMAIL_PASS = os.environ.get("EMAIL_PASS", "")
 EMAIL_FROM = os.environ.get("EMAIL_FROM", "") or EMAIL_USER
 ULTIMO_ERRO_EMAIL = [""]
+# Brevo envia por HTTPS (o Render bloqueia SMTP). Chave em BREVO_KEY.
+BREVO_KEY = os.environ.get("BREVO_KEY", "")
 # WhatsApp Cloud API (Meta).
 WA_TOKEN = os.environ.get("WA_TOKEN", "")
 WA_PHONE_ID = os.environ.get("WA_PHONE_ID", "")
@@ -83,8 +85,32 @@ EMAIL_CORPO = {
 
 
 def enviar_email(destinatario, assunto, corpo):
-    """Envia o link privado por e-mail (SMTP). Silencioso se não configurado."""
-    if not (EMAIL_HOST and EMAIL_USER and EMAIL_PASS and destinatario):
+    """Envia o link privado por e-mail. Brevo (HTTPS) ou SMTP como fallback."""
+    if not destinatario:
+        return False
+    if BREVO_KEY and EMAIL_FROM:
+        try:
+            import html as html_lib
+            payload = {
+                "sender": {"name": "Ore e Deus Responderá", "email": EMAIL_FROM},
+                "to": [{"email": destinatario}],
+                "subject": assunto,
+                "htmlContent": "<pre style='font-family:Arial,sans-serif;font-size:15px'>" +
+                               html_lib.escape(corpo) + "</pre>",
+            }
+            req = urllib.request.Request(
+                "https://api.brevo.com/v3/smtp/email",
+                data=json.dumps(payload).encode(),
+                headers={"api-key": BREVO_KEY, "Content-Type": "application/json"},
+                method="POST")
+            with urllib.request.urlopen(req, timeout=20) as r:
+                json.load(r)
+            return True
+        except Exception as e:
+            ULTIMO_ERRO_EMAIL[0] = str(e)[:300]
+            print("E-mail Brevo não enviado:", str(e)[:200], flush=True)
+            return False
+    if not (EMAIL_HOST and EMAIL_USER and EMAIL_PASS):
         return False
     try:
         import smtplib

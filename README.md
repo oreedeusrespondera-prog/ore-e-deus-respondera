@@ -19,9 +19,11 @@ Cada pessoa conta apenas a resposta do seu próprio pedido, com data dd-mm-aaaa.
 
 ## Acesso ao testemunho por e-mail (link mágico)
 Sem senha: a pessoa digita o e-mail cadastrado e recebe o link privado.
-Defina no Render: `EMAIL_HOST`, `EMAIL_PORT` (465 SSL ou 587 TLS), `EMAIL_USER`,
-`EMAIL_PASS` e, opcionalmente, `EMAIL_FROM`.
-Com Gmail: use smtp.gmail.com, porta 465 e uma "senha de app" gerada na conta Google.
+O Render bloqueia SMTP (portas 25/465/587), então o envio usa a API HTTPS da Brevo.
+Defina no Render: `BREVO_KEY` (chave da API Brevo) e `EMAIL_FROM`
+(ex.: `oreedeusrespondera@gmail.com`, remetente verificado na Brevo).
+A Brevo gratuita permite 300 e-mails/dia, sem domínio próprio.
+`EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER` e `EMAIL_PASS` ficam como fallback SMTP.
 O reenvio é limitado a 1 por hora por e-mail.
 
 ## WhatsApp (API oficial da Meta)
