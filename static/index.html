@@ -55,7 +55,10 @@
     <button type="button" data-aba="pedir" class="ativo"><span data-i18n="aba_pedir">Pedir oração</span></button>
     <button type="button" data-aba="orar"><span data-i18n="aba_orar">Orar por alguém</span></button>
     <button type="button" data-aba="testemunho"><span data-i18n="aba_testemunho">Contar testemunho</span></button>
+    <button type="button" data-aba="confirmar"><span data-i18n="aba_confirmar">Confirmei minha oração</span></button>
   </nav>
+
+  <div class="mensagem-oracao hidden" id="mensagem-oracao"></div>
 
   <!-- ABA 1: PEDIR ORAÇÃO -->
   <section id="aba-pedir">
@@ -131,6 +134,17 @@
       <p class="erro hidden" id="erro2"></p>
       <p class="pequeno"><button type="button" class="link-sair" id="sair" data-i18n="sair">Sair / usar outro e-mail</button></p>
     </form>
+  </section>
+
+  <!-- ABA 4: CONFIRMAR ORAÇÃO -->
+  <section id="aba-confirmar" class="hidden">
+    <h2 data-i18n="aba_confirmar">Confirmei minha oração</h2>
+    <p class="pequeno" data-i18n="confirmar_nota">Se você orou por alguém, confirme aqui. A pessoa que pediu receberá uma mensagem com o seu primeiro nome.</p>
+    <div id="sem-token-confirmar" class="hidden">
+      <p class="pequeno" data-i18n="confirmar_sem_token">Para confirmar, abra o link que você recebeu ou use a aba "Pedir oração".</p>
+    </div>
+    <p class="pequeno hidden" id="msg-confirmacao"></p>
+    <div id="lista-confirmar"></div>
   </section>
 
   <section>

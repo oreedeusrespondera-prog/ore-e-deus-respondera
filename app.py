@@ -84,6 +84,18 @@ EMAIL_CORPO = {
 }
 
 
+EMAIL_ASSUNTO_ORACAO = {
+    "pt": "Alguém está orando por você",
+    "en": "Someone is praying for you",
+    "es": "Alguien está orando por ti",
+}
+EMAIL_ORACAO = {
+    "pt": "{nome} está orando por você.\n\nEsta é uma corrente de oração: sem vínculo, mas com caridade.\n\nOre e Deus Responderá",
+    "en": "{nome} is praying for you.\n\nThis is a prayer chain: no bond, but with charity.\n\nPray and God Will Answer",
+    "es": "{nome} está orando por ti.\n\nEsta es una cadena de oración: sin vínculo, pero con caridad.\n\nOra y Dios Responderá",
+}
+
+
 def enviar_email(destinatario, assunto, corpo):
     """Envia o link privado por e-mail. Brevo (HTTPS) ou SMTP como fallback."""
     if not destinatario:
@@ -285,7 +297,7 @@ def gh_put(conteudo, sha):
 
 
 def carregar():
-    vazio = {"pessoas": [], "pedidos": [], "entregas": [], "testemunhos": []}
+    vazio = {"pessoas": [], "pedidos": [], "entregas": [], "testemunhos": [], "oracoes_confirmadas": []}
     if GH_TOKEN:
         try:
             texto, sha = gh_get()
@@ -317,6 +329,7 @@ def salvar(d):
 
 
 DB = carregar()
+DB.setdefault("oracoes_confirmadas", [])
 
 
 def semear_oracoes():
@@ -588,8 +601,10 @@ class Handler(BaseHTTPRequestHandler):
                 r = next((x for x in DB["pedidos"] if x["id"] == e["pedido"]), None)
                 if r and r["status"] in ("aprovado", "convertido"):
                     # Sem data: a data é apenas da pessoa que pediu, nunca de quem ora.
-                    recebidos.append({"texto": texto_pedido(r, lang),
-                                      "autor": autor_pedido(r, lang), "versos": r["versos"]})
+                    recebidos.append({"id": r["id"], "texto": texto_pedido(r, lang),
+                                      "autor": autor_pedido(r, lang), "versos": r["versos"],
+                                      "confirmado": any(c["pedido"] == r["id"] and c["pessoa"] == pessoa["id"]
+                                                        for c in DB["oracoes_confirmadas"])})
             meus_pedidos = []
             for r in DB["pedidos"]:
                 if r.get("geral") or r["autor"] != pessoa["id"]:
@@ -601,8 +616,16 @@ class Handler(BaseHTTPRequestHandler):
                     "data": (r.get("data") or "")[:10], "status": r["status"],
                     "tem_testemunho": any(t.get("pedido_id") == r["id"] for t in DB["testemunhos"]),
                 })
+            confirmacoes = []
+            for c in DB["oracoes_confirmadas"]:
+                pedido = next((x for x in DB["pedidos"] if x["id"] == c["pedido"]), None)
+                if not pedido or pedido["autor"] != pessoa["id"]:
+                    continue
+                quem = next((x for x in DB["pessoas"] if x["id"] == c["pessoa"]), None)
+                confirmacoes.append({"nome": primeiro_nome(quem["nome"]) if quem else "",
+                                     "data": (c.get("data") or "")[:10]})
             return self.json({"nome": primeiro_nome(pessoa["nome"]), "recebidos": recebidos,
-                              "meus_pedidos": meus_pedidos,
+                              "meus_pedidos": meus_pedidos, "confirmacoes_recebidas": confirmacoes,
                               "pode_testemunhar": len(meus_pedidos) > 0})
         if p == "/api/lembretes":
             if not CRON_SECRET or (q.get("token") or [""])[0] != CRON_SECRET:
@@ -653,6 +676,30 @@ class Handler(BaseHTTPRequestHandler):
                 pessoa["ultimo_envio"] = agora.isoformat()
                 salvar(DB)
             return self.json({"ok": True})
+        if p == "/api/confirmar-oracao":
+            d = self.corpo()
+            pessoa = next((x for x in DB["pessoas"] if x["token"] == d.get("token")), None)
+            if not pessoa:
+                return self.json({"erro": "Link inválido."}, 401)
+            pedido_id = d.get("pedido_id")
+            if not any(e["pedido"] == pedido_id and e["pessoa"] == pessoa["id"] for e in DB["entregas"]):
+                return self.json({"erro": "Você não recebeu este pedido."}, 400)
+            ja = any(c["pedido"] == pedido_id and c["pessoa"] == pessoa["id"]
+                     for c in DB["oracoes_confirmadas"])
+            if not ja:
+                DB["oracoes_confirmadas"].append({
+                    "id": secrets.token_hex(6), "pedido": pedido_id, "pessoa": pessoa["id"],
+                    "data": datetime.datetime.now(datetime.timezone.utc).isoformat()})
+                pedido = next((x for x in DB["pedidos"] if x["id"] == pedido_id), None)
+                autor = next((x for x in DB["pessoas"] if x["id"] == pedido["autor"]), None) if pedido else None
+                if autor:
+                    lang = d.get("lang", "pt")
+                    enviar_email(autor["email"],
+                                 EMAIL_ASSUNTO_ORACAO.get(lang, EMAIL_ASSUNTO_ORACAO["pt"]),
+                                 EMAIL_ORACAO.get(lang, EMAIL_ORACAO["pt"]).format(
+                                     nome=primeiro_nome(pessoa["nome"])))
+                salvar(DB)
+            return self.json({"ok": True, "nome": primeiro_nome(pessoa["nome"])})
         if p == "/api/orar":
             # Quem só quer orar: recebe uma oração geral, sem cadastro nem dados.
             d = self.corpo()
