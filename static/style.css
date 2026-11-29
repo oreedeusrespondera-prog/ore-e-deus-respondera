@@ -62,6 +62,9 @@ body{
 .subtitulo{position:relative;z-index:2;margin:8px 0 0;text-align:center;
   color:var(--dourado-300);font-size:.62rem;letter-spacing:.34em;font-weight:600}
 
+.campo-data{margin-bottom:14px;color:var(--muted);font-weight:600;font-size:.9rem}
+.data-tres{display:flex;gap:8px;margin-top:5px}
+.data-tres select{flex:1;width:auto;margin:0;padding:10px 8px}
 .acesso-email{max-width:480px}
 .acesso-email .erro{color:var(--sucesso);font-weight:600}
 

@@ -28,7 +28,8 @@ const IDIOMAS = {
     ore_nota: "Ore por quem pediu, com caridade e em silêncio.",
     nenhum_recebido: "Você ainda não recebeu pedidos.",
     em_breve: "Em breve alguém orará por você.",
-    informar: "Informar resposta", data_resposta: "Data da resposta (dd-mm-aaaa)",
+    informar: "Informar resposta", data_resposta: "Data da resposta",
+    meses: ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"],
     meus_nota: "Escolha qual dos seus pedidos foi atendido, informe a data e conte o que aconteceu.",
     qual_pedido: "Qual pedido foi atendido?", escolha_pedido: "Escolha um pedido",
     contar_resposta: "Contar minha resposta",
@@ -95,7 +96,8 @@ const IDIOMAS = {
     ore_nota: "Pray for the one who asked, with charity and in silence.",
     nenhum_recebido: "You have not received any requests yet.",
     em_breve: "Someone will pray for you soon.",
-    informar: "Report an answer", data_resposta: "Date of the answer (mm/dd/yyyy)",
+    informar: "Report an answer", data_resposta: "Date of the answer",
+    meses: ["January","February","March","April","May","June","July","August","September","October","November","December"],
     meus_nota: "Choose which of your requests was answered, enter the date and tell what happened.",
     qual_pedido: "Which request was answered?", escolha_pedido: "Choose a request",
     contar_resposta: "Report my answer",
@@ -162,7 +164,8 @@ const IDIOMAS = {
     ore_nota: "Ora por quien pidió, con caridad y en silencio.",
     nenhum_recebido: "Todavía no has recibido peticiones.",
     em_breve: "Pronto alguien orará por ti.",
-    informar: "Informar respuesta", data_resposta: "Fecha de la respuesta (dd-mm-aaaa)",
+    informar: "Informar respuesta", data_resposta: "Fecha de la respuesta",
+    meses: ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
     meus_nota: "Elige cuál de tus peticiones fue respondida, indica la fecha y cuenta lo que pasó.",
     qual_pedido: "¿Qué petición fue respondida?", escolha_pedido: "Elige una petición",
     contar_resposta: "Contar mi respuesta",
@@ -204,6 +207,8 @@ const IDIOMAS = {
 };
 
 let IDIOMA = "pt";
+window.IDIOMA = IDIOMA;
+window.IDIOMAS = IDIOMAS;
 
 function detectarIdioma() {
   const salvo = localStorage.getItem("idioma");
@@ -221,6 +226,7 @@ function t(chave) {
 
 function aplicarIdioma(lang) {
   IDIOMA = IDIOMAS[lang] ? lang : "pt";
+  window.IDIOMA = IDIOMA;
   localStorage.setItem("idioma", IDIOMA);
   document.documentElement.lang = IDIOMA === "en" ? "en" : IDIOMA === "es" ? "es" : "pt-BR";
   document.querySelectorAll("[data-i18n]").forEach(el => {

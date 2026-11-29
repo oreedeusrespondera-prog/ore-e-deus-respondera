@@ -118,7 +118,14 @@
       <p class="pequeno" data-i18n="meus_nota">Escolha qual dos seus pedidos foi atendido, informe a data e conte o que aconteceu.</p>
       <label><span data-i18n="qual_pedido">Qual pedido foi atendido?</span><select name="pedido_id" id="pedido-escolhido" required></select></label>
       <p class="aviso-pequeno hidden" id="texto-pedido-escolhido"></p>
-      <label><span data-i18n="data_resposta">Data da resposta (dd-mm-aaaa)</span><input type="text" name="data" placeholder="dd-mm-aaaa" inputmode="numeric" maxlength="10" required></label>
+      <div class="campo-data">
+        <span data-i18n="data_resposta">Data da resposta</span>
+        <div class="data-tres">
+          <select id="dia-resposta" aria-label="Dia"></select>
+          <select id="mes-resposta" aria-label="Mês"></select>
+          <select id="ano-resposta" aria-label="Ano"></select>
+        </div>
+      </div>
       <label><span data-i18n="testemunho">Testemunho</span><textarea name="texto" rows="4" required></textarea></label>
       <button type="submit" data-i18n="enviar_testemunho">Enviar testemunho</button>
       <p class="erro hidden" id="erro2"></p>

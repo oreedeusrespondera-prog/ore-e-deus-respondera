@@ -82,29 +82,40 @@ $("pedido-escolhido").addEventListener("change", (e) => {
   else caixa.classList.add("hidden");
 });
 
-const campoData = document.querySelector('#testemunho input[name="data"]');
-if (campoData) campoData.addEventListener("input", (e) => {
-  const sep = window.IDIOMA === "pt" ? "-" : "/";
-  let v = e.target.value.replace(/\D/g, "").slice(0, 8);
-  if (v.length > 2) v = v.slice(0, 2) + sep + v.slice(2);
-  if (v.length > 5) v = v.slice(0, 5) + sep + v.slice(5);
-  e.target.value = v;
-});
+function popularData() {
+  const dia = $("dia-resposta"), mes = $("mes-resposta"), ano = $("ano-resposta");
+  if (!dia || !mes || !ano) return;
+  const hoje = new Date(), atual = hoje.getFullYear();
+  dia.innerHTML = Array.from({length:31}, (_,i) => `<option value="${i+1}">${i+1}</option>`).join("");
+  mes.innerHTML = (window.IDIOMAS[window.IDIOMA].meses || []).map((m,i) => `<option value="${i+1}">${esc(m)}</option>`).join("");
+  const anos = [];
+  for (let a = atual + 1; a >= atual - 6; a--) anos.push(a);
+  ano.innerHTML = anos.map(a => `<option value="${a}">${a}</option>`).join("");
+  dia.value = String(hoje.getDate());
+  mes.value = String(hoje.getMonth() + 1);
+  ano.value = String(atual);
+}
+function dataEscolhida() {
+  const d = $("dia-resposta").value, m = $("mes-resposta").value, a = $("ano-resposta").value;
+  if (!d || !m || !a) return "";
+  const dd = String(d).padStart(2, "0"), mm = String(m).padStart(2, "0");
+  return window.IDIOMA === "pt" ? `${dd}-${mm}-${a}` : `${mm}/${dd}/${a}`;
+}
 
 $("testemunho").addEventListener("submit", async (e) => {
   e.preventDefault();
   const erro = $("erro2"); erro.classList.add("hidden");
   const f = new FormData(e.target);
-  const ok = window.IDIOMA === "pt" ? /^\d{2}-\d{2}-\d{4}$/ : /^\d{2}\/\d{2}\/\d{4}$/;
+  const data = dataEscolhida();
   if (!f.get("pedido_id")) {
     erro.style.color = "var(--erro)"; erro.textContent = t("escolha_pedido"); erro.classList.remove("hidden"); return;
   }
-  if (!ok.test(f.get("data") || "")) {
+  if (!data) {
     erro.style.color = "var(--erro)"; erro.textContent = t("data_invalida"); erro.classList.remove("hidden"); return;
   }
   try {
     await api("/api/testemunho", {method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({token:TOKEN, pedido_id:f.get("pedido_id"), data:f.get("data"),
+      body:JSON.stringify({token:TOKEN, pedido_id:f.get("pedido_id"), data:data,
                            texto:f.get("texto"), lang:window.IDIOMA})});
     erro.style.color = "#7a5a1e"; erro.textContent = t("testemunho_enviado"); erro.classList.remove("hidden");
     e.target.reset();
@@ -188,6 +199,7 @@ async function carregarMe() {
 
 document.addEventListener("idioma", () => {
   pintarAviso();
+  popularData();
   if (ULTIMO && ULTIMO.pedido) {
     $("pedido").textContent = ULTIMO.pedido.texto;
     $("versos").innerHTML = versosHtml(window.IDIOMAS[window.IDIOMA].versos);
@@ -203,6 +215,7 @@ document.addEventListener("idioma", () => {
     if (urlToken) guardarToken(urlToken);
     else TOKEN = localStorage.getItem("token") || "";
     pintarAviso();
+    popularData();
     await carregarTestemunhos();
     await carregarMe();
     const aba = params.get("aba");
