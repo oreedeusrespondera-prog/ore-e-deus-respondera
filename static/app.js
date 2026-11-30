@@ -64,8 +64,9 @@ $("form").addEventListener("submit", async (e) => {
     $("autor").textContent = d.pedido ? d.pedido.autor : "";
     $("pedido").textContent = d.pedido ? d.pedido.texto : t("em_breve");
     $("versos").innerHTML = d.pedido ? versosHtml(d.pedido.versos) : "";
-    $("inicio").classList.add("hidden");
     $("confirmacao").classList.remove("hidden");
+    $("confirmacao").scrollIntoView({ behavior: "smooth", block: "center" });
+    e.target.reset();
     await carregarMe();
   } catch(ex) { erro.textContent = ex.message; erro.classList.remove("hidden"); }
 });
@@ -232,7 +233,6 @@ async function carregarMe() {
   $("lista").innerHTML = me.recebidos.length
     ? me.recebidos.map(r=>`<div class="item">
         <div class="autor">${esc(r.autor)}</div><p>${esc(r.texto)}</p>
-        <div class="versos">${versosHtml(r.versos)}</div>
         <label class="check-confirmar">
           <input type="checkbox" data-confirmar="${esc(r.id)}" ${r.confirmado ? "checked disabled" : ""}>
           <span>${esc(t("orei_por_este"))}</span>
