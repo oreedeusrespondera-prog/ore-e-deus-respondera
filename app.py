@@ -243,6 +243,7 @@ CONTRARIOS_FORTES = [
     "vingan", "tráfico", "trafico", "roubo", "golpe", "droga",
     "universo", "lei da atração", "lei da atracao", "energia", "chakra",
     "carma", "karma", "reencarnação", "reencarnacao", "meditação", "meditacao",
+    "tora", "torah", "talmude", "talmud", "judaismo", "judaísmo",
 ]
 CONTRARIOS_CONTEXTUAIS = ["diabo", "tentação", "tentacao", "sexo"]
 
@@ -392,7 +393,8 @@ def classificar(texto, tipo):
             return "rejeitado"
         return "aprovado"
     # Pedidos: o que não bate com o padrão vira oração pela conversão da pessoa.
-    if fortes or contextuais or not n_cr:
+    # Termos como "diabo" não bastam sozinhos se há contexto cristão ("ore... em Cristo").
+    if fortes or (contextuais and not n_cr) or not n_cr:
         return "convertido"
     return "aprovado"
 
@@ -751,6 +753,8 @@ class Handler(BaseHTTPRequestHandler):
             lang = d.get("lang", "pt")
             if not nome or not email or not zap or len(texto) < 5 or not d.get("consent"):
                 return self.json({"erro": "Preencha todos os campos."}, 400)
+            if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+                return self.json({"erro": "Informe um e-mail válido."}, 400)
             status = classificar(texto, "pedido")
             pessoa = next((x for x in DB["pessoas"] if x["email"] == email.lower() or x["zap"] == zap), None)
             if not pessoa:

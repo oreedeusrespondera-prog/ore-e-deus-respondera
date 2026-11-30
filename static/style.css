@@ -134,8 +134,8 @@ button:hover,.botao:hover{filter:brightness(1.07);transform:translateY(-1px)}
 /* ---------- Cartões ---------- */
 .cartao{background:var(--creme);border:1px solid var(--linha);border-left:3px solid var(--dourado-500);
   border-radius:var(--raio);padding:24px;max-width:640px;margin:20px auto;box-shadow:var(--sombra)}
-.cartao .autor,.item .autor{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
-  color:var(--dourado-700);font-weight:600}
+.cartao .autor,.item .autor,#destaque-cartao .autor{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  color:#704c12;font-weight:600}
 .versos{border-top:1px solid var(--linha);padding-top:14px;font-size:.9rem;
   color:var(--muted);font-style:italic}
 .versos b{color:var(--verde-700);font-style:normal}
