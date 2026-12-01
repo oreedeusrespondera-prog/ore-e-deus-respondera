@@ -67,9 +67,18 @@ WA_MENSAGENS = {
     "es": "Tu petición fue recibida. Para orar por alguien o contar tu testimonio: {link}",
 }
 WA_LEMBRETE = {
-    "pt": "Lembrete da corrente de oração: alguém está esperando sua oração. {link}",
-    "en": "Prayer chain reminder: someone is waiting for your prayer. {link}",
-    "es": "Recordatorio de la cadena de oración: alguien espera tu oración. {link}",
+    "pt": ("Um lembrete carinhoso da corrente: alguém confiou um pedido e está esperando uma oração. "
+           "Se quiser, ore por essa pessoa e marque no site que você orou. "
+           "Se sentir no coração, você também pode orar por mais alguém. "
+           "Sua participação é sempre voluntária. {link}"),
+    "en": ("A gentle reminder from the prayer chain: someone trusted a request and is waiting for a prayer. "
+           "If you wish, pray for that person and mark it on the site. "
+           "If you feel led, you may also pray for someone else. "
+           "Your participation is always voluntary. {link}"),
+    "es": ("Un recordatorio cariñoso de la cadena: alguien confió una petición y espera una oración. "
+           "Si quieres, ora por esa persona y marca en el sitio que oraste. "
+           "Si sientes en el corazón, también puedes orar por alguien más. "
+           "Tu participación es siempre voluntaria. {link}"),
 }
 EMAIL_TITULO = {
     "pt": "Seu acesso à corrente de oração",
@@ -660,11 +669,15 @@ class Handler(BaseHTTPRequestHandler):
             for pessoa in DB["pessoas"]:
                 if pessoa.get("ultimo_lembrete") == hoje:
                     continue
-                if not any(x["autor"] == pessoa["id"] for x in DB["pedidos"]):
+                # Só lembra quem recebeu um pedido e ainda não marcou que orou.
+                pendente = any(
+                    e["pessoa"] == pessoa["id"] and not any(
+                        c["pedido"] == e["pedido"] and c["pessoa"] == pessoa["id"]
+                        for c in DB["oracoes_confirmadas"])
+                    for e in DB["entregas"])
+                if not pendente:
                     continue
-                if any(t["pessoa"] == pessoa["id"] and t["status"] == "aprovado" for t in DB["testemunhos"]):
-                    continue
-                link = SITE_URL + "/entrar?token=" + pessoa["token"]
+                link = SITE_URL + "/entrar?token=" + pessoa["token"] + "&aba=orar"
                 if enviar_whatsapp(pessoa["zap"], WA_LEMBRETE["pt"].format(link=link), "pt"):
                     pessoa["ultimo_lembrete"] = hoje
                     enviados += 1
