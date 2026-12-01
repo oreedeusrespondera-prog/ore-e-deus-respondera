@@ -35,8 +35,8 @@ function abrirLogin() {
   if (el) el.addEventListener("click", abrirLogin);
 });
 
-function lerCookie() {
-  const item = document.cookie.split("; ").find(x => x.startsWith("ore_token="));
+function lerCookie(nome = "ore_token") {
+  const item = document.cookie.split("; ").find(x => x.startsWith(nome + "="));
   return item ? decodeURIComponent(item.split("=").slice(1).join("=")) : "";
 }
 function guardarToken(tok) {
@@ -275,12 +275,14 @@ document.addEventListener("idioma", () => {
     const params = new URLSearchParams(location.search);
     const urlToken = params.get("token");
     if (urlToken) guardarToken(urlToken);
-    else TOKEN = localStorage.getItem("token") || lerCookie() || "";
+    else TOKEN = lerCookie() || localStorage.getItem("token") || "";
     const aba = params.get("aba");
     // A aba é escolhida antes de qualquer carregamento, para um link inválido
     // nunca deixar a pessoa na aba errada.
-    const destino = ["testemunho", "orar", "pedir"].includes(aba)
-      ? aba : (urlToken ? "orar" : "pedir");
+    const abaCookie = lerCookie("ore_aba");
+    if (abaCookie) document.cookie = "ore_aba=; Max-Age=0; Path=/";
+    const destino = ["testemunho", "orar", "pedir"].includes(abaCookie) ? abaCookie
+      : (["testemunho", "orar", "pedir"].includes(aba) ? aba : (TOKEN ? "orar" : "pedir"));
     mostrarAba(destino);
     pintarAviso();
     popularData();

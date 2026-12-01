@@ -445,15 +445,16 @@ def enviar_whatsapp(telefone, mensagem, lang="pt"):
         return False
 
 
-def texto_pedido(pedido, lang="pt"):
+def texto_pedido(pedido, lang="pt", para_autor=False):
+    i18n = pedido.get("texto_i18n") or {}
     if pedido.get("geral"):
-        return pedido.get("texto_i18n", {}).get(lang, pedido.get("texto", ""))
-    if pedido.get("status") == "convertido":
+        return i18n.get(lang, pedido.get("texto", ""))
+    # Quem pediu sempre vê o texto original; quem ora vê a versão convertida.
+    if pedido.get("status") == "convertido" and not para_autor:
         texto = CONVERSAO.get(lang, CONVERSAO["pt"])
         for marcador in ("{nome}", "{name}", "{nombre}"):
             texto = texto.replace(marcador, pedido.get("nome", ""))
         return texto
-    i18n = pedido.get("texto_i18n") or {}
     return i18n.get(lang, pedido.get("texto", ""))
 
 
@@ -562,6 +563,21 @@ class Handler(BaseHTTPRequestHandler):
         p, q = u.path, parse_qs(u.query)
         if p in ("/", "/index.html"):
             return self.arquivo("index.html")
+        if p == "/entrar":
+            # Link mágico: grava o acesso em cookie e volta ao endereço limpo.
+            token = (q.get("token") or [""])[0]
+            if not token or not any(x["token"] == token for x in DB["pessoas"]):
+                return self.json({"erro": "Link inválido."}, 401)
+            cookies = ["ore_token=%s; Max-Age=31536000; Path=/; SameSite=Lax" % token]
+            aba = (q.get("aba") or [""])[0]
+            if aba in ("testemunho", "orar", "pedir"):
+                cookies.append("ore_aba=%s; Max-Age=120; Path=/; SameSite=Lax" % aba)
+            self.send_response(302)
+            self.send_header("Location", "/")
+            for cookie in cookies:
+                self.send_header("Set-Cookie", cookie)
+            self.end_headers()
+            return
         if p == "/robots.txt":
             return self.arquivo_base("robots.txt", "text/plain; charset=utf-8")
         if p == "/sitemap.xml":
@@ -620,7 +636,7 @@ class Handler(BaseHTTPRequestHandler):
                 if r["status"] not in ("aprovado", "convertido", "revisar"):
                     continue
                 meus_pedidos.append({
-                    "id": r["id"], "texto": texto_pedido(r, lang),
+                    "id": r["id"], "texto": texto_pedido(r, lang, para_autor=True),
                     "data": (r.get("data") or "")[:10], "status": r["status"],
                     "tem_testemunho": any(t.get("pedido_id") == r["id"] for t in DB["testemunhos"]),
                 })
@@ -648,7 +664,7 @@ class Handler(BaseHTTPRequestHandler):
                     continue
                 if any(t["pessoa"] == pessoa["id"] and t["status"] == "aprovado" for t in DB["testemunhos"]):
                     continue
-                link = SITE_URL + "/?token=" + pessoa["token"]
+                link = SITE_URL + "/entrar?token=" + pessoa["token"]
                 if enviar_whatsapp(pessoa["zap"], WA_LEMBRETE["pt"].format(link=link), "pt"):
                     pessoa["ultimo_lembrete"] = hoje
                     enviados += 1
@@ -683,7 +699,7 @@ class Handler(BaseHTTPRequestHandler):
                         return self.json({"erro": "Aguarde alguns segundos e tente novamente."}, 429)
                 except Exception:
                     pass
-            link = SITE_URL + "/?token=" + pessoa["token"]
+            link = SITE_URL + "/entrar?token=" + pessoa["token"]
             if enviar_email(pessoa["email"], EMAIL_TITULO.get(lang, EMAIL_TITULO["pt"]),
                             EMAIL_CORPO.get(lang, EMAIL_CORPO["pt"]).format(link=link)):
                 pessoa["ultimo_envio"] = agora.isoformat()
@@ -705,7 +721,7 @@ class Handler(BaseHTTPRequestHandler):
                         return self.json({"erro": ERRO_LINK_RECENTE.get(lang, ERRO_LINK_RECENTE["pt"])}, 429)
                 except Exception:
                     pass
-            link = SITE_URL + "/?token=" + pessoa["token"] + "&aba=testemunho"
+            link = SITE_URL + "/entrar?token=" + pessoa["token"] + "&aba=testemunho"
             if enviar_email(pessoa["email"], EMAIL_TITULO.get(lang, EMAIL_TITULO["pt"]),
                             EMAIL_CORPO.get(lang, EMAIL_CORPO["pt"]).format(link=link)):
                 pessoa["ultimo_envio"] = agora.isoformat()
@@ -776,14 +792,18 @@ class Handler(BaseHTTPRequestHandler):
             # Já recebeu um pedido agora: não entregar outro pela rotina semanal.
             pessoa["semana"] = semana()
             salvar(DB)
-            link = SITE_URL + "/?token=" + pessoa["token"] + "&aba=testemunho"
+            link = SITE_URL + "/entrar?token=" + pessoa["token"] + "&aba=testemunho"
             enviar_whatsapp(pessoa["zap"], WA_MENSAGENS.get(lang, WA_MENSAGENS["pt"]).format(link=link), lang)
             enviar_email(pessoa["email"], EMAIL_TITULO.get(lang, EMAIL_TITULO["pt"]),
                          EMAIL_CORPO.get(lang, EMAIL_CORPO["pt"]).format(link=link))
+            # A confirmação mostra uma oração geral; o pedido da corrente fica
+            # somente na aba "Orar por alguém" — nunca o mesmo nas duas telas.
+            geral = random.choice(ORACOES_GERAIS)
+            textos_gerais = {"pt": geral[0], "en": geral[1], "es": geral[2]}
             return self.json({"status": status, "token": pessoa["token"],
-                              "pedido": {"texto": texto_pedido(proximo, lang),
-                                         "autor": autor_pedido(proximo, lang),
-                                         "versos": proximo["versos"]} if proximo else None})
+                              "pedido": {"texto": textos_gerais.get(lang, geral[0]),
+                                         "autor": AUTOR_GERAL.get(lang, AUTOR_GERAL["pt"]),
+                                         "versos": VERSOS}})
         if p == "/api/testemunho":
             d = self.corpo()
             pessoa = next((x for x in DB["pessoas"] if x["token"] == d.get("token")), None)
