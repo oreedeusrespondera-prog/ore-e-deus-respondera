@@ -33,9 +33,12 @@ Para ativar os avisos, defina no Render:
 - `WA_TEMPLATE` — (opcional) nome do modelo aprovado para mensagens fora da janela de 24 h
 - `SITE_URL` — (opcional) endereço público do site
 
-O aviso é enviado quando a pessoa pede oração e, diariamente, pelo workflow
-`.github/workflows/lembretes.yml`. Cadastre o segredo `CRON_SECRET` no GitHub
-com o mesmo valor da variável `CRON_SECRET` do Render.
+O aviso é enviado quando a pessoa pede oração. O lembrete diário
+(`.github/workflows/lembretes.yml`, 12h) vai somente para quem recebeu um
+pedido e ainda não marcou que orou — nunca cobra testemunho. A mensagem é
+motivacional e voluntária, com link para a aba "Orar por alguém".
+Cadastre o segredo `CRON_SECRET` no GitHub com o mesmo valor da variável
+`CRON_SECRET` do Render.
 
 ## Idiomas
 Português (padrão), inglês e espanhol. Escolha no canto superior direito.
