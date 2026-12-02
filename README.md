@@ -27,11 +27,26 @@ A Brevo gratuita permite 300 e-mails/dia, sem domínio próprio.
 O reenvio é limitado a 1 por minuto por e-mail.
 
 ## WhatsApp (API oficial da Meta)
-Para ativar os avisos, defina no Render:
-- `WA_TOKEN` — token de acesso do app do WhatsApp
-- `WA_PHONE_ID` — ID do número de telefone do WhatsApp Business
-- `WA_TEMPLATE` — (opcional) nome do modelo aprovado para mensagens fora da janela de 24 h
+Ativado em 02/12/2026 com o **número de teste da Meta** (nenhum número pessoal é usado como remetente).
+- App Meta: `Ore e Deus Respondera` (ID `926780870430032`)
+- Portfólio empresarial: `Ore e Deus Respondera`
+- Número de teste: `+1 555-159-5765` — Phone Number ID `1494439730415797`
+- WABA (teste): `1686852583107001`
+
+Variáveis no Render (nunca commitar o token neste repositório):
+- `WA_TOKEN` — token de usuário gerado no Graph API Explorer com as permissões
+  `whatsapp_business_messaging` e `whatsapp_business_management`
+- `WA_PHONE_ID` — ID do número de teste acima
+- `WA_VERSION` — `v25.0`
+- `WA_TEMPLATE` — (opcional) nome de modelo aprovado; vazio envia texto simples
 - `SITE_URL` — (opcional) endereço público do site
+
+O número de teste só envia para até 5 destinatários cadastrados no painel
+`Casos de uso → Conectar no WhatsApp → Etapa 1. Experimente → Gerenciar lista de números de telefone`.
+Cada destinatário confirmado recebe um código de 5 dígitos. Para renovar o token,
+use o Graph API Explorer (`developers.facebook.com/tools/explorer`) com o mesmo app
+e as duas permissões acima; se o painel não listar o número de teste, registrar via
+`POST /v25.0/{PHONE_NUMBER_ID}/register` com `{"messaging_product":"whatsapp","pin":"123456"}`.
 
 O aviso é enviado quando a pessoa pede oração. O lembrete diário
 (`.github/workflows/lembretes.yml`, 12h) vai somente para quem recebeu um

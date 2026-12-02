@@ -38,6 +38,7 @@ WA_TOKEN = os.environ.get("WA_TOKEN", "")
 WA_PHONE_ID = os.environ.get("WA_PHONE_ID", "")
 WA_VERSION = os.environ.get("WA_VERSION", "v21.0")
 WA_TEMPLATE = os.environ.get("WA_TEMPLATE", "")
+WA_VERIFY = os.environ.get("WA_VERIFY", "ore-wa-verify-330216")
 CRON_SECRET = os.environ.get("CRON_SECRET", "")
 
 NOTICE = "Aviso: seu e-mail e WhatsApp nunca são divulgados. Apenas seu primeiro nome aparece para quem ora."
@@ -344,6 +345,7 @@ def salvar(d):
 
 DB = carregar()
 DB.setdefault("oracoes_confirmadas", [])
+DB.setdefault("wa_eventos", [])
 
 
 def semear_oracoes():
@@ -587,6 +589,16 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Set-Cookie", cookie)
             self.end_headers()
             return
+        if p == "/api/whatsapp/webhook":
+            # Verificação inicial do webhook pedida pela Meta.
+            if (q.get("hub.verify_token") or [""])[0] == WA_VERIFY:
+                desafio = (q.get("hub.challenge") or [""])[0]
+                self.send_response(200)
+                self.send_header("Content-Type", "text/plain; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(desafio.encode())
+                return
+            return self.json({"erro": "Token inválido."}, 403)
         if p == "/robots.txt":
             return self.arquivo_base("robots.txt", "text/plain; charset=utf-8")
         if p == "/sitemap.xml":
@@ -692,6 +704,22 @@ class Handler(BaseHTTPRequestHandler):
     @travado
     def do_POST(self):
         p = urlparse(self.path).path
+        if p == "/api/whatsapp/webhook":
+            d = self.corpo()
+            for entrada in d.get("entry", []):
+                for ch in entrada.get("changes", []):
+                    valor = ch.get("value", {}) or {}
+                    for st in valor.get("statuses", []):
+                        ev = {"id": st.get("id"), "status": st.get("status"),
+                              "dest": st.get("recipient_id"), "erro": st.get("errors"),
+                              "ts": st.get("timestamp")}
+                        print("WA status:", ev, flush=True)
+                        DB["wa_eventos"].append(ev)
+                        DB["wa_eventos"] = DB["wa_eventos"][-100:]
+                        salvar(DB)
+                    for msg in valor.get("messages", []):
+                        print("WA mensagem recebida:", msg.get("from"), flush=True)
+            return self.json({"ok": True})
         if p == "/api/login":
             d = self.corpo()
             nome = primeiro_nome((d.get("nome") or "").strip())
