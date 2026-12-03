@@ -48,6 +48,30 @@ use o Graph API Explorer (`developers.facebook.com/tools/explorer`) com o mesmo 
 e as duas permissões acima; se o painel não listar o número de teste, registrar via
 `POST /v25.0/{PHONE_NUMBER_ID}/register` com `{"messaging_product":"whatsapp","pin":"123456"}`.
 
+### Webhook de status (03/12/2026)
+`GET/POST /api/whatsapp/webhook` — verificação com `WA_VERIFY`
+(padrão `ore-wa-verify-330216`). A Meta chama essa URL e envia os status de entrega;
+os últimos 100 eventos ficam em `DB["wa_eventos"]` (visíveis no `/api/admin`).
+Configurado em `Etapa 2. Configuração de produção → Configurar webhooks`.
+
+### Limitação atual da Meta
+A API aceita as mensagens (HTTP 200 com `wamid`), mas o webhook reporta falha:
+- `131047` — "Re-engagement message": texto simples só pode ser enviado até
+  24 h depois de o destinatário ter respondido ao número.
+- `130497` — "Business account is restricted from messaging users in this country":
+  a Meta restringe mensagens para o Brasil a partir de contas novas/não verificadas
+  (cross-country messaging restriction). Não há solução por código: é preciso
+  verificação da empresa ou intervenção do suporte da Meta.
+
+Enquanto isso, os avisos por **e-mail (Brevo)** continuam funcionando normalmente.
+O envio de WhatsApp já está pronto e passará a entregar assim que a Meta liberar
+a conta. Detalhes técnicos em `https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/`.
+
+### Página do Facebook
+Criada em 02/12/2026: `Ore e Deus Responderá` (categoria Igreja Cristã),
+para permitir o acesso ao Meta Business Suite e futuremente divulgar vídeos,
+pedidos e testemunhos.
+
 O aviso é enviado quando a pessoa pede oração. O lembrete diário
 (`.github/workflows/lembretes.yml`, 12h) vai somente para quem recebeu um
 pedido e ainda não marcou que orou — nunca cobra testemunho. A mensagem é
