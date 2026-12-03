@@ -31,7 +31,8 @@ Ativado em 02/12/2026 com o **número de teste da Meta** (nenhum número pessoal
 - App Meta: `Ore e Deus Respondera` (ID `926780870430032`)
 - Portfólio empresarial: `Ore e Deus Respondera`
 - Número de teste: `+1 555-159-5765` — Phone Number ID `1494439730415797`
-- WABA (teste): `1686852583107001`
+- WABA (teste): `1621442299277143`
+- Conta de mensagens: `1686852583107001` (aparece como "Identificação da conta de mensagens" no painel)
 
 Variáveis no Render (nunca commitar o token neste repositório):
 - `WA_TOKEN` — token de usuário gerado no Graph API Explorer com as permissões
@@ -62,6 +63,18 @@ A API aceita as mensagens (HTTP 200 com `wamid`), mas o webhook reporta falha:
   a Meta restringe mensagens para o Brasil a partir de contas novas/não verificadas
   (cross-country messaging restriction). Não há solução por código: é preciso
   verificação da empresa ou intervenção do suporte da Meta.
+
+Chamado aberto em 03/12/2026 no **Suporte Direto** (`business.facebook.com/direct-support/`),
+tipo `Dev: Cloud API` → `Messages API and Webhook`, pedindo a remoção da restrição
+de país. A Meta costuma responder em poucos dias; quando liberar, o envio passa
+a funcionar sem mudanças no código.
+
+**Atenção ao token:** o token gerado no Graph API Explorer expira em cerca de 24 h
+(erro 190 / `Session has expired`). Para renovar: abra
+`developers.facebook.com/tools/explorer`, selecione o app, as duas permissões,
+clique em `Generate Access Token`, autorize e atualize `WA_TOKEN` no Render.
+O webhook (`/api/whatsapp/webhook`) continua ativo e registra os status em
+`DB["wa_eventos"]`.
 
 Enquanto isso, os avisos por **e-mail (Brevo)** continuam funcionando normalmente.
 O envio de WhatsApp já está pronto e passará a entregar assim que a Meta liberar
