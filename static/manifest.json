@@ -1,0 +1,14 @@
+{
+  "name": "Ore e Deus Responderá",
+  "short_name": "Ore e Deus",
+  "description": "Corrente de oração gratuita: pedidos, orações e testemunhos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#0e2c23",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/favicon-pt.png", "sizes": "128x128", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

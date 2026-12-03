@@ -268,6 +268,7 @@ document.addEventListener("idioma", () => {
   }
   carregarTestemunhos().catch(()=>{});
   carregarMe().catch(()=>{});
+  atualizarBotaoPush().catch(()=>{});
 });
 
 (async () => {
@@ -289,4 +290,69 @@ document.addEventListener("idioma", () => {
     carregarTestemunhos().catch(()=>{});
     await carregarMe();
   } catch(ex) { console.error(ex); }
+})();
+
+// ---- Avisos no dispositivo (Web Push): sem app, sem telefone, sem cobrança ----
+function chaveParaUint8(chave) {
+  const padding = "=".repeat((4 - chave.length % 4) % 4);
+  const base64 = (chave + padding).replace(/-/g, "+").replace(/_/g, "/");
+  return new Uint8Array(Array.from(atob(base64), c => c.charCodeAt(0)));
+}
+
+async function atualizarBotaoPush() {
+  const btn = $("push-btn"), nota = $("push-nota");
+  if (!btn || !nota) return;
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !window.Notification) {
+    btn.disabled = true;
+    btn.textContent = t("avisos_indisponivel");
+    return;
+  }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    btn.textContent = sub ? t("avisos_desativar") : t("avisos_ativar");
+    btn.dataset.estado = sub ? "on" : "off";
+    nota.textContent = sub ? t("avisos_ativo") : t("avisos_nota");
+  } catch (e) { /* navegador sem suporte */ }
+}
+
+async function alternarPush() {
+  const btn = $("push-btn"), nota = $("push-nota");
+  if (!btn) return;
+  btn.disabled = true;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (sub) {
+      await api("/api/push/desinscrever", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ endpoint: sub.endpoint })
+      });
+      await sub.unsubscribe();
+    } else {
+      const cfg = await (await fetch("/api/push/chave")).json();
+      if (!cfg.ativo || !cfg.chave) throw new Error(t("avisos_indisponivel"));
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: chaveParaUint8(cfg.chave),
+      });
+      const j = sub.toJSON();
+      await api("/api/push/inscrever", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ endpoint: j.endpoint, keys: j.keys, token: TOKEN, lang: window.IDIOMA })
+      });
+    }
+    await atualizarBotaoPush();
+  } catch (ex) {
+    if (nota) nota.textContent = String(ex && ex.message || ex).slice(0, 160);
+  } finally { btn.disabled = false; }
+}
+
+(async () => {
+  if (!("serviceWorker" in navigator)) return;
+  try {
+    await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    $("push-btn")?.addEventListener("click", alternarPush);
+    await atualizarBotaoPush();
+  } catch (e) { console.error("Service worker:", e); }
 })();

@@ -92,6 +92,26 @@ motivacional e voluntária, com link para a aba "Orar por alguém".
 Cadastre o segredo `CRON_SECRET` no GitHub com o mesmo valor da variável
 `CRON_SECRET` do Render.
 
+## Avisos no dispositivo (Web Push)
+No rodapé há um botão **"Ativar avisos neste dispositivo"**. Depois que a pessoa
+aceita a permissão do navegador, o site registra a inscrição em `DB["push"]` e
+pode enviar dois tipos de notificação, **sem app, sem telefone e sem custo**:
+- **Pedido confiado** — quando alguém recebe um pedido para orar: convite gentil
+  para orar quando quiser e marcar a caixa "Orei". Sem obrigação.
+- **Palavra para hoje** — uma mensagem bíblica curta por dia, para todos os
+  inscritos, só para fortalecer no dia a dia.
+- **Lembrete diário** — só para quem recebeu um pedido e não marcou que orou;
+  texto voluntário, sem cobrança.
+
+As mensagens são separadas por `tag` (`pedido`, `lembrete`, `biblica`).
+A pessoa pode desativar com o botão no rodapé ou nas configurações do navegador.
+
+Arquivos: `static/sw.js` (recebe e exibe), `static/manifest.json` (PWA),
+`static/app.js` (inscrição), `/api/push/chave`, `/api/push/inscrever`,
+`/api/push/desinscrever`. Chaves no Render: `VAPID_PUBLIC_KEY`,
+`VAPID_PRIVATE_KEY` e `VAPID_SUBJECT`. O envio usa a biblioteca `pywebpush`
+(instalada no Dockerfile). No iPhone é preciso adicionar o site à tela inicial.
+
 ## Idiomas
 Português (padrão), inglês e espanhol. Escolha no canto superior direito.
 O navegador detecta o idioma na primeira visita e a escolha fica salva.

@@ -12,6 +12,7 @@ import threading
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
+from pywebpush import webpush, WebPushException
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(BASE, "data", "store.json")
@@ -40,6 +41,10 @@ WA_VERSION = os.environ.get("WA_VERSION", "v21.0")
 WA_TEMPLATE = os.environ.get("WA_TEMPLATE", "")
 WA_VERIFY = os.environ.get("WA_VERIFY", "ore-wa-verify-330216")
 CRON_SECRET = os.environ.get("CRON_SECRET", "")
+# Notificações no dispositivo (Web Push) — gratuitas, sem app nem telefone.
+VAPID_PUBLIC_KEY = os.environ.get("VAPID_PUBLIC_KEY", "")
+VAPID_PRIVATE_KEY = os.environ.get("VAPID_PRIVATE_KEY", "")
+VAPID_SUBJECT = os.environ.get("VAPID_SUBJECT", "mailto:oreedeusrespondera@gmail.com")
 
 NOTICE = "Aviso: seu e-mail e WhatsApp nunca são divulgados. Apenas seu primeiro nome aparece para quem ora."
 
@@ -81,6 +86,62 @@ WA_LEMBRETE = {
            "Si sientes en el corazón, también puedes orar por alguien más. "
            "Tu participación es siempre voluntaria. {link}"),
 }
+# Notificações no dispositivo: apenas lembranças do que foi confiado à pessoa
+# e da caixa "Orei" — nunca cobrança, nunca obrigação de orar.
+PUSH_PEDIDO = {
+    "pt": ("Um pedido foi confiado à corrente. Se quiser, ore quando puder e "
+           "marque a caixa \"Orei\" no pedido correspondente. Sem obrigação."),
+    "en": ("A request was entrusted to the chain. If you wish, pray when you can "
+           "and mark \"I prayed\" on the corresponding request. No obligation."),
+    "es": ("Una petición fue confiada a la cadena. Si quieres, ora cuando puedas "
+           "y marca la casilla \"Oré\" en la petición correspondiente. Sin obligación."),
+}
+PUSH_LEMBRETE = {
+    "pt": ("Você tem um pedido esperando. Se já orou, marque a caixa \"Orei\". "
+           "Se ainda não orou, tudo bem — pode orar quando quiser."),
+    "en": ("You have a request waiting. If you already prayed, mark \"I prayed\". "
+           "If not, that's fine — pray whenever you feel ready."),
+    "es": ("Tienes una petición esperando. Si ya oraste, marca la casilla \"Oré\". "
+           "Si aún no, está bien — ora cuando quieras."),
+}
+PUSH_TITULO_PEDIDO = {"pt": "Pedido para oração", "en": "Prayer request", "es": "Petición de oración"}
+PUSH_TITULO_LEMBRETE = {"pt": "Lembrete carinhoso", "en": "Gentle reminder", "es": "Recordatorio cariñoso"}
+PUSH_TITULO_BIBLICA = {"pt": "Palavra para hoje", "en": "Word for today", "es": "Palabra para hoy"}
+MENSAGENS_BIBLICAS = [
+    {"pt": "O Senhor é o meu pastor; nada me faltará. — Salmo 23:1",
+     "en": "The Lord is my shepherd; I shall not want. — Psalm 23:1",
+     "es": "El Señor es mi pastor; nada me falta. — Salmo 23:1"},
+    {"pt": "Tudo posso naquele que me fortalece. — Filipenses 4:13",
+     "en": "I can do all things through Christ who strengthens me. — Philippians 4:13",
+     "es": "Todo lo puedo en Cristo que me fortalece. — Filipenses 4:13"},
+    {"pt": "Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus. — Isaías 41:10",
+     "en": "Do not fear, for I am with you; do not be dismayed, for I am your God. — Isaiah 41:10",
+     "es": "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios. — Isaías 41:10"},
+    {"pt": "Entregai toda a vossa ansiedade a Deus, porque ele cuida de vós. — 1 Pedro 5:7",
+     "en": "Cast all your anxiety on Him, because He cares for you. — 1 Peter 5:7",
+     "es": "Echen toda su ansiedad en Él, porque Él cuida de ustedes. — 1 Pedro 5:7"},
+    {"pt": "O Senhor é bom, um refúgio em tempo de angústia. — Naum 1:7",
+     "en": "The Lord is good, a refuge in times of trouble. — Nahum 1:7",
+     "es": "El Señor es bueno, un refugio en tiempo de angustia. — Nahúm 1:7"},
+    {"pt": "Deus é amor, e quem permanece no amor permanece em Deus. — 1 João 4:16",
+     "en": "God is love, and whoever abides in love abides in God. — 1 John 4:16",
+     "es": "Dios es amor, y quien permanece en el amor permanece en Dios. — 1 Juan 4:16"},
+    {"pt": "A oração eficaz do justo pode muito em seus efeitos. — Tiago 5:16",
+     "en": "The effective prayer of a righteous person can accomplish much. — James 5:16",
+     "es": "La oración eficaz del justo puede mucho. — Santiago 5:16"},
+    {"pt": "Bem-aventurados os misericordiosos, porque alcançarão misericórdia. — Mateus 5:7",
+     "en": "Blessed are the merciful, for they shall obtain mercy. — Matthew 5:7",
+     "es": "Bienaventurados los misericordiosos, porque alcanzarán misericordia. — Mateo 5:7"},
+    {"pt": "A palavra de Deus é viva e eficaz e mais penetrante que qualquer espada. — Hebreus 4:12",
+     "en": "The word of God is living and active, sharper than any two-edged sword. — Hebrews 4:12",
+     "es": "La palabra de Dios es viva y eficaz, y más cortante que cualquier espada. — Hebreos 4:12"},
+    {"pt": "O Senhor guarda todos os que o amam. — Salmo 145:20",
+     "en": "The Lord preserves all who love Him. — Psalm 145:20",
+     "es": "El Señor guarda a todos los que le aman. — Salmo 145:20"},
+    {"pt": "A graça do nosso Senhor Jesus Cristo esteja com todos. Amém. — 1 Coríntios 16:23-24",
+     "en": "The grace of our Lord Jesus Christ be with you all. Amen. — 1 Corinthians 16:23-24",
+     "es": "La gracia de nuestro Señor Jesucristo esté con todos. Amén. — 1 Corintios 16:23-24"},
+]
 EMAIL_TITULO = {
     "pt": "Seu acesso à corrente de oração",
     "en": "Your access to the prayer chain",
@@ -346,6 +407,7 @@ def salvar(d):
 DB = carregar()
 DB.setdefault("oracoes_confirmadas", [])
 DB.setdefault("wa_eventos", [])
+DB.setdefault("push", [])
 
 
 def semear_oracoes():
@@ -456,6 +518,60 @@ def enviar_whatsapp(telefone, mensagem, lang="pt"):
         return False
 
 
+def enviar_push(sub, titulo, corpo, url=None, tag="geral"):
+    """Envia uma notificação ao navegador inscrito. Remove inscrições inválidas."""
+    if not (VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY):
+        return False
+    dados = json.dumps({"title": titulo, "body": corpo, "tag": tag,
+                        "icon": "/favicon-pt.png", "badge": "/favicon-pt.png",
+                        "data": {"url": url or "/"}})
+    try:
+        webpush(
+            subscription_info={"endpoint": sub["endpoint"],
+                               "keys": {"p256dh": sub["p256dh"], "auth": sub["auth"]}},
+            data=dados,
+            vapid_private_key=VAPID_PRIVATE_KEY,
+            vapid_claims={"sub": VAPID_SUBJECT},
+            timeout=15,
+            ttl=86400,
+        )
+        return True
+    except WebPushException as e:
+        print("Push não enviado:", str(e)[:200], flush=True)
+        if e.response is not None and getattr(e.response, "status_code", 0) in (404, 410):
+            DB["push"] = [x for x in DB["push"] if x["id"] != sub["id"]]
+        return False
+    except Exception as e:
+        print("Push erro:", str(e)[:200], flush=True)
+        return False
+
+
+def push_para_pessoa(pessoa_id, titulo, corpo, url=None, tag="geral"):
+    """Envia a mesma notificação a todos os dispositivos da pessoa (se houver)."""
+    subs = [s for s in DB["push"] if s.get("pessoa") == pessoa_id]
+    if not subs:
+        return 0
+    return sum(1 for s in subs if enviar_push(s, titulo, corpo, url, tag))
+
+
+def push_biblica_diaria(hoje):
+    """Uma palavra bíblica curta por dia para cada dispositivo inscrito."""
+    enviados = 0
+    for sub in DB["push"]:
+        if sub.get("ultima_biblica") == hoje:
+            continue
+        lang = sub.get("lang", "pt")
+        # escolha estável e variada: muda com o dia e com o dispositivo
+        semente = int(sub["id"][:4], 16) if re.fullmatch(r"[0-9a-f]+", sub["id"][:4]) else 0
+        mensagem = MENSAGENS_BIBLICAS[
+            (datetime.date.today().toordinal() + semente % 7) % len(MENSAGENS_BIBLICAS)
+        ].get(lang, MENSAGENS_BIBLICAS[0]["pt"])
+        if enviar_push(sub, PUSH_TITULO_BIBLICA.get(lang, PUSH_TITULO_BIBLICA["pt"]), mensagem, "/", "biblica"):
+            sub["ultima_biblica"] = hoje
+            enviados += 1
+    return enviados
+
+
 def texto_pedido(pedido, lang="pt", para_autor=False):
     i18n = pedido.get("texto_i18n") or {}
     if pedido.get("geral"):
@@ -518,7 +634,7 @@ def travado(fn):
 
 TIPOS_MIME = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
               ".js": "application/javascript; charset=utf-8", ".png": "image/png",
-              ".ico": "image/x-icon"}
+              ".ico": "image/x-icon", ".json": "application/manifest+json; charset=utf-8"}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -599,13 +715,15 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(desafio.encode())
                 return
             return self.json({"erro": "Token inválido."}, 403)
+        if p == "/api/push/chave":
+            return self.json({"chave": VAPID_PUBLIC_KEY, "ativo": bool(VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY)})
         if p == "/robots.txt":
             return self.arquivo_base("robots.txt", "text/plain; charset=utf-8")
         if p == "/sitemap.xml":
             return self.arquivo_base("sitemap.xml", "application/xml; charset=utf-8")
         if p == ADMIN_PATH:
             return self.arquivo("admin.html", {"X-Robots-Tag": "noindex, nofollow"})
-        PUBLICOS = ("/style.css", "/app.js", "/i18n.js",
+        PUBLICOS = ("/style.css", "/app.js", "/i18n.js", "/sw.js", "/manifest.json",
                     "/faixa.png", "/faixa-pt.png", "/faixa-en.png", "/faixa-es.png",
                     "/logo-pt.png", "/logo-en.png", "/logo-es.png",
                     "/favicon-pt.png", "/favicon-en.png", "/favicon-es.png",
@@ -690,11 +808,16 @@ class Handler(BaseHTTPRequestHandler):
                 if not pendente:
                     continue
                 link = SITE_URL + "/entrar?token=" + pessoa["token"] + "&aba=orar"
-                if enviar_whatsapp(pessoa["zap"], WA_LEMBRETE["pt"].format(link=link), "pt"):
+                n = push_para_pessoa(pessoa["id"],
+                                     PUSH_TITULO_LEMBRETE["pt"], PUSH_LEMBRETE["pt"], link, "lembrete")
+                zap_ok = enviar_whatsapp(pessoa["zap"], WA_LEMBRETE["pt"].format(link=link), "pt")
+                if n or zap_ok:
                     pessoa["ultimo_lembrete"] = hoje
                     enviados += 1
+            # Palavra bíblica curta, uma por dia, para todos os inscritos.
+            biblicas = push_biblica_diaria(hoje)
             salvar(DB)
-            return self.json({"enviados": enviados})
+            return self.json({"enviados": enviados, "biblicas": biblicas})
         if p == "/api/admin":
             if (q.get("token") or [""])[0] != os.environ.get("ADMIN", "330216"):
                 return self.json({"erro": "Não autorizado."}, 401)
@@ -704,6 +827,37 @@ class Handler(BaseHTTPRequestHandler):
     @travado
     def do_POST(self):
         p = urlparse(self.path).path
+        if p == "/api/push/inscrever":
+            d = self.corpo()
+            endpoint = (d.get("endpoint") or "").strip()
+            keys = d.get("keys") or {}
+            if not endpoint or not keys.get("p256dh") or not keys.get("auth"):
+                return self.json({"erro": "Dados de notificação incompletos."}, 400)
+            cookies = self.headers.get("Cookie", "")
+            m = re.search(r"ore_token=([^;]+)", cookies)
+            token = m.group(1) if m else (d.get("token") or "")
+            pessoa = next((x for x in DB["pessoas"] if x["token"] == token), None)
+            existente = next((s for s in DB["push"] if s["endpoint"] == endpoint), None)
+            if existente:
+                existente["pessoa"] = pessoa["id"] if pessoa else ""
+                existente["lang"] = d.get("lang", "pt")
+                existente["ultima_biblica"] = None
+            else:
+                DB["push"].append({"id": secrets.token_hex(6), "endpoint": endpoint,
+                                   "p256dh": keys["p256dh"], "auth": keys["auth"],
+                                   "pessoa": pessoa["id"] if pessoa else "",
+                                   "lang": d.get("lang", "pt"), "ultima_biblica": None,
+                                   "data": datetime.datetime.now(datetime.timezone.utc).isoformat()})
+            salvar(DB)
+            return self.json({"ok": True})
+        if p == "/api/push/desinscrever":
+            d = self.corpo()
+            endpoint = (d.get("endpoint") or "").strip()
+            antes = len(DB["push"])
+            DB["push"] = [s for s in DB["push"] if s["endpoint"] != endpoint]
+            if len(DB["push"]) != antes:
+                salvar(DB)
+            return self.json({"ok": True})
         if p == "/api/whatsapp/webhook":
             d = self.corpo()
             for entrada in d.get("entry", []):
@@ -830,6 +984,10 @@ class Handler(BaseHTTPRequestHandler):
             proximo = escolher_pedido(pessoa["id"])
             if proximo:
                 entregar(proximo["id"], pessoa["id"], "site")
+                push_para_pessoa(pessoa["id"],
+                                 PUSH_TITULO_PEDIDO.get(lang, PUSH_TITULO_PEDIDO["pt"]),
+                                 PUSH_PEDIDO.get(lang, PUSH_PEDIDO["pt"]),
+                                 SITE_URL + "/?aba=orar", "pedido")
             # Já recebeu um pedido agora: não entregar outro pela rotina semanal.
             pessoa["semana"] = semana()
             salvar(DB)
