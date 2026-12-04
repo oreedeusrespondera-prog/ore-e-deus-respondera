@@ -300,10 +300,13 @@ let LEITURA = null;
 async function carregarLeitura() {
   try {
     LEITURA = await api("/api/biblia/dia?lang=" + encodeURIComponent(window.IDIOMA));
-    $("leitura-ref").textContent = LEITURA.titulo || LEITURA.ref || "—";
-    $("leitura-tema").textContent = LEITURA.tema || "";
+    if ($("leitura-ref")) $("leitura-ref").textContent = LEITURA.titulo || LEITURA.ref || "—";
+    if ($("leitura-trecho")) $("leitura-trecho").textContent =
+      LEITURA.texto ? LEITURA.texto.replace(/\s+/g, " ").slice(0, 190) + "…" : (LEITURA.tema || "");
+    if ($("devocional-tema")) $("devocional-tema").textContent = LEITURA.tema || "—";
+    if ($("devocional-trecho")) $("devocional-trecho").textContent = (LEITURA.devocional || "").slice(0, 190) + "…";
   } catch (e) {
-    $("leitura-ref").textContent = "—";
+    if ($("leitura-ref")) $("leitura-ref").textContent = "—";
   }
 }
 function abrirLeitura(devocional) {
@@ -332,24 +335,35 @@ $("modal-leitura")?.addEventListener("click", (e) => {
 });
 
 // ---- Música ambiente para oração (desligada por padrão) ----
+function musicaAtiva() {
+  return localStorage.getItem("musica") !== "off";
+}
 function aplicarMusica() {
   const btn = $("music-btn"), audio = $("musica");
   if (!btn || !audio) return;
-  const ativo = localStorage.getItem("musica") === "on";
+  const ativo = musicaAtiva();
   btn.classList.toggle("ativo", ativo);
   btn.title = ativo ? t("musica_ativa") : t("musica_inativa");
-  if (ativo) {
-    audio.volume = 0.32;
-    audio.play().catch(() => {});
-  } else audio.pause();
+  audio.volume = 0.5;
+  if (ativo) audio.play().catch(() => {}); else audio.pause();
 }
 function iniciarMusica() {
+  const audio = $("musica");
   $("music-btn")?.addEventListener("click", () => {
-    const ativo = localStorage.getItem("musica") !== "on";
-    localStorage.setItem("musica", ativo ? "on" : "off");
+    localStorage.setItem("musica", musicaAtiva() ? "off" : "on");
     aplicarMusica();
   });
   aplicarMusica();
+  // Navegadores só permitem áudio com som após um gesto do usuário.
+  if (musicaAtiva() && audio) {
+    const tocar = () => {
+      audio.play().catch(() => {});
+      document.removeEventListener("pointerdown", tocar);
+      document.removeEventListener("keydown", tocar);
+    };
+    document.addEventListener("pointerdown", tocar);
+    document.addEventListener("keydown", tocar);
+  }
 }
 
 

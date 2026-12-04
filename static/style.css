@@ -163,74 +163,79 @@ footer p{margin:0 0 8px}
 footer .pequeno{color:var(--dourado-300)}
 footer a{color:var(--dourado-300);text-decoration:none}
 footer a:hover{text-decoration:underline}
-.avisos{margin:18px auto 0;max-width:100%;background:var(--papel-quente);
-  border:1px solid var(--linha);border-radius:14px;padding:14px 18px;
-  display:flex;align-items:center;gap:20px;justify-content:space-between;
-  box-shadow:0 6px 24px rgba(7,27,21,.08)}
-.avisos-texto{flex:1;min-width:0}
-.avisos h2{margin:0 0 6px;font-size:1.08rem;color:var(--verde-800);text-align:left}
-.avisos p{margin:0;font-size:.86rem;color:var(--tinta);line-height:1.5;text-align:left}
-.avisos button{flex:0 0 auto;background:var(--verde-800);border:0;color:#fff;
-  border-radius:999px;padding:12px 20px;font:700 .9rem "Source Sans 3",sans-serif;
-  cursor:pointer;transition:background .2s,transform .2s;white-space:nowrap}
-.avisos button:hover{background:var(--verde-700);transform:translateY(-1px)}
-.avisos button:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.avisos button[data-estado="on"]{background:var(--sucesso)}
-@media(max-width:600px){
-  .avisos{flex-direction:column;align-items:stretch;text-align:center;gap:14px;padding:18px}
-  .avisos button{width:100%}
+/* ---------- Cartões de tradição cristã ---------- */
+.site .cartao-tradicional{position:relative;margin:18px auto 0;background:var(--papel-quente);
+  border:1px solid var(--dourado-500);border-radius:2px 2px 16px 16px;
+  padding:24px 26px 20px;box-shadow:0 3px 0 rgba(201,166,78,.16),0 12px 30px rgba(7,27,21,.07);
+  display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.site .cartao-tradicional::before,.site .cartao-tradicional::after{
+  content:"";position:absolute;left:16px;right:16px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--dourado-500),transparent)}
+.site .cartao-tradicional::before{top:8px}
+.site .cartao-tradicional::after{bottom:8px}
+.site .ornamento{color:var(--dourado-700);font-size:.8rem;letter-spacing:.35em;line-height:1;margin-bottom:10px}
+.site .etiqueta{display:block;font:600 .66rem "Cinzel",serif;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--dourado-700);margin-bottom:8px}
+.site .cartao-tradicional h3{font:600 1.1rem "Cinzel",serif;color:var(--verde-800);margin:0 0 8px}
+.site .cartao-tradicional .trecho{font:.88rem/1.7 "Libre Baskerville",serif;color:var(--tinta);
+  margin:0 0 18px;max-width:56ch;flex:1}
+.site .cartao-tradicional button{background:var(--verde-800);border:1px solid var(--dourado-700);
+  color:var(--dourado-100);border-radius:2px;padding:10px 22px;
+  font:600 .78rem "Cinzel",serif;letter-spacing:.08em;cursor:pointer;transition:background .2s,color .2s}
+.site .cartao-tradicional button:hover{background:var(--dourado-500);color:var(--verde-900)}
+.site .cartao-tradicional button:disabled{opacity:.55;cursor:not-allowed}
+.site .cartao-tradicional.largo{max-width:100%;display:flex;flex-direction:row;align-items:center;
+  gap:26px;text-align:left;padding:20px 26px}
+.site .cartao-tradicional.largo .avisos-texto{flex:1;min-width:0}
+.site .cartao-tradicional.largo h2{font:600 1.05rem "Cinzel",serif;color:var(--verde-800);
+  margin:0 0 6px;text-align:left}
+.site .cartao-tradicional.largo p{font:.86rem/1.55 "Source Sans 3",sans-serif;color:var(--tinta);
+  margin:0;text-align:left}
+.site .cartoes-diarios{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:100%;margin:0 auto}
+.site .cartoes-diarios .cartao-tradicional{margin:18px 0 0;min-height:220px}
+@media(max-width:760px){
+  .site .cartoes-diarios{grid-template-columns:1fr}
+  .site .cartao-tradicional.largo{flex-direction:column;text-align:center;gap:14px}
+  .site .cartao-tradicional.largo h2,.site .cartao-tradicional.largo p{text-align:center}
+  .site .cartao-tradicional.largo button{width:100%}
 }
 
-/* ---------- Convite para notificações ---------- */
-.modal-avisos{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
-  padding:20px;background:rgba(7,27,21,.62);backdrop-filter:blur(3px)}
-.modal-avisos.hidden{display:none}
-.modal-cartao{position:relative;background:var(--creme);border:2px solid var(--dourado-500);
-  border-radius:18px;padding:30px 28px 24px;max-width:480px;width:100%;
-  box-shadow:0 24px 70px rgba(0,0,0,.35);animation:modalEntra .25s ease-out}
+/* ---------- Janelas de leitura ---------- */
+.modal-avisos,.modal-leitura{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(7,27,21,.72);backdrop-filter:blur(4px)}
+.modal-avisos.hidden,.modal-leitura.hidden{display:none}
+.modal-cartao{position:relative;background:var(--papel-quente);border:1px solid var(--dourado-500);
+  border-radius:2px 2px 16px 16px;padding:34px 30px 26px;max-width:560px;width:100%;
+  box-shadow:0 26px 70px rgba(0,0,0,.45);animation:modalEntra .25s ease-out}
+.modal-cartao::before{content:"✦";position:absolute;top:12px;left:0;right:0;text-align:center;
+  color:var(--dourado-700);font-size:.8rem;letter-spacing:.35em}
 @keyframes modalEntra{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-.modal-cartao h2{margin:0 0 14px;color:var(--verde-800);font-size:1.3rem;padding-right:28px}
-.modal-cartao p{margin:0 0 12px;color:var(--tinta);line-height:1.55;font-size:.94rem}
+.modal-cartao h2{margin:0 0 16px;color:var(--verde-800);font:600 1.25rem "Cinzel",serif;
+  padding-right:28px;text-align:center}
+.modal-cartao p{margin:0 0 14px;color:var(--tinta);line-height:1.65;font-size:.92rem}
 .modal-cartao .pequeno{font-size:.8rem;color:var(--muted)}
-.modal-cartao>button:not(.modal-fechar){display:block;width:100%;margin-top:16px;
-  background:var(--verde-800);border:0;color:#fff;border-radius:999px;padding:13px 18px;
-  font:700 .95rem "Source Sans 3",sans-serif;cursor:pointer;transition:background .2s}
-.modal-cartao>button:not(.modal-fechar):hover{background:var(--verde-700)}
-.modal-fechar{position:absolute;top:12px;right:14px;background:transparent;border:0;
+.modal-cartao>button:not(.modal-fechar){display:block;width:100%;margin-top:18px;
+  background:var(--verde-800);border:1px solid var(--dourado-700);color:var(--dourado-100);
+  border-radius:2px;padding:13px 18px;font:600 .85rem "Cinzel",serif;letter-spacing:.08em;
+  cursor:pointer;transition:background .2s}
+.modal-cartao>button:not(.modal-fechar):hover{background:var(--dourado-500);color:var(--verde-900)}
+.modal-fechar{position:absolute;top:10px;right:14px;background:transparent;border:0;
   color:var(--muted);font-size:1.7rem;line-height:1;cursor:pointer;padding:2px 8px}
 .modal-fechar:hover{color:var(--tinta)}
 .modal-agora-nao{background:transparent!important;color:var(--muted)!important;
-  font-weight:600!important;font-size:.85rem!important;padding:8px!important;margin-top:8px!important}
+  font-weight:600!important;font-size:.82rem!important;padding:8px!important;margin-top:8px!important}
 .modal-agora-nao:hover{color:var(--tinta)!important;background:transparent!important}
+.modal-leitura .modal-cartao{max-height:82vh;overflow:auto}
+.modal-leitura #leitura-modal-ref{text-align:center;color:var(--dourado-700);font:.72rem "Cinzel",serif;
+  letter-spacing:.12em;text-transform:uppercase}
+.modal-leitura #leitura-modal-texto{font:400 .97rem/1.85 "Libre Baskerville",serif;color:var(--tinta)}
+.modal-leitura #leitura-modal-devocional p{font:400 .95rem/1.85 "Libre Baskerville",serif;color:var(--tinta)}
 
-/* ---------- Leitura diária e música ---------- */
+/* ---------- Música ---------- */
 .music-btn{background:transparent;border:1px solid rgba(240,211,141,.28);color:var(--dourado-100);
-  width:28px;height:28px;border-radius:50%;padding:0;font-size:1rem;line-height:1;cursor:pointer;
+  width:30px;height:30px;border-radius:50%;padding:0;font-size:1.05rem;line-height:1;cursor:pointer;
   margin-left:6px;transition:background .2s,color .2s}
 .music-btn:hover,.music-btn.ativo{background:var(--dourado-500);color:var(--verde-900)}
-.leitura{margin:12px auto 0;max-width:100%;background:var(--papel-quente);
-  border:1px solid var(--linha);border-radius:14px;padding:14px 18px;
-  display:flex;align-items:center;gap:16px;justify-content:space-between}
-.leitura-texto{display:flex;flex-direction:column;gap:2px;min-width:0}
-.leitura-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dourado-700);font-weight:700;text-align:left}
-.leitura-texto strong{font-size:1rem;color:var(--verde-800);text-align:left}
-.leitura-texto .pequeno{font-size:.8rem;color:var(--muted);text-align:left}
-.leitura-acoes{display:flex;gap:8px;flex:0 0 auto}
-.leitura-acoes button{background:var(--verde-800);border:0;color:#fff;border-radius:999px;
-  padding:8px 16px;font:600 .8rem "Source Sans 3",sans-serif;cursor:pointer;transition:background .2s}
-.leitura-acoes button:hover{background:var(--verde-700)}
-@media(max-width:600px){
-  .leitura{flex-direction:column;align-items:stretch;text-align:center;gap:12px}
-  .leitura-acoes button{flex:1}
-}
-.modal-leitura{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;
-  padding:20px;background:rgba(7,27,21,.62);backdrop-filter:blur(3px)}
-.modal-leitura.hidden{display:none}
-.modal-leitura .modal-cartao{max-height:80vh;overflow:auto}
-.modal-leitura h2{font-size:1.25rem}
-.modal-leitura p{white-space:pre-wrap}
-.modal-leitura #leitura-modal-texto{font-size:.96rem;line-height:1.7;color:var(--tinta)}
-.modal-leitura #leitura-modal-devocional p{font-size:.95rem;line-height:1.7;color:var(--tinta)}
 
 /* ---------- Páginas internas ---------- */
 .links{text-align:center;margin-top:34px}
