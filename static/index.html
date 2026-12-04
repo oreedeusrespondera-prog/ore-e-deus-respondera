@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0b2b20">
-<link rel="stylesheet" href="/style.css?v=14">
+<link rel="stylesheet" href="/style.css?v=15">
 </head>
 <body class="site">
 <div class="abertura" id="abertura" aria-hidden="true">
@@ -56,17 +56,13 @@
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="es">ES</button>
       <button type="button" class="music-btn" id="music-btn" aria-label="Música para oração" title="Música para oração">♪</button>
+      <button type="button" class="notif-btn" id="notif-btn" aria-label="Ativar ou desativar avisos" title="Ativar ou desativar avisos">◌</button>
     </div>
     <audio id="musica" src="/ambiente.mp3" loop preload="none"></audio>
   </nav>
   <img src="/faixa-pt.png" data-banner alt="Ore e Deus Responderá — corrente de oração" class="faixa">
   <h1 class="sr-only" data-i18n="nome_completo">Ore e Deus Responderá</h1>
 </header>
-
-<div class="aviso">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-  <span id="aviso"></span>
-</div>
 
 <div class="login-painel hidden" id="login-painel">
   <form id="login-form">
@@ -95,6 +91,8 @@
       <h3 id="leitura-ref">—</h3>
       <p class="trecho" id="leitura-trecho"></p>
       <button type="button" id="ler-biblia" data-i18n="leitura_ler">Ler a leitura</button>
+      <button type="button" id="marcar-leitura" class="marcar" data-i18n="leitura_marcar">Marquei a leitura</button>
+      <span class="progresso" id="progresso-leitura"></span>
     </section>
     <section class="cartao-tradicional" id="cartao-devocional">
       <div class="ornamento" aria-hidden="true">✦</div>
@@ -117,6 +115,10 @@
   <section id="aba-pedir">
     <div id="inicio">
       <h2 data-i18n="hero">Alguém está esperando sua oração — e alguém está orando por você.</h2>
+      <div class="aviso" id="aviso-pedido">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+        <span id="aviso"></span>
+      </div>
       <form id="form">
         <label><span data-i18n="primeiro_nome">Primeiro nome</span><input name="nome" required></label>
         <label><span data-i18n="email">E-mail</span><input name="email" type="email" required></label>
@@ -210,6 +212,7 @@
     <a href="/contato" data-i18n="contato">Contato</a>
   </p>
 </footer>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-leitura hidden" id="modal-leitura" role="dialog" aria-modal="true" aria-labelledby="leitura-modal-titulo">
   <div class="modal-cartao">
     <button type="button" class="modal-fechar" id="leitura-fechar" aria-label="Fechar">×</button>
@@ -230,7 +233,7 @@
     <button type="button" class="modal-agora-nao" id="modal-agora-nao" data-i18n="modal_agora_nao">Agora não</button>
   </div>
 </div>
-<script src="/i18n.js?v=12"></script>
-<script src="/app.js?v=13"></script>
+<script src="/i18n.js?v=13"></script>
+<script src="/app.js?v=14"></script>
 </body>
 </html>

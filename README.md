@@ -128,10 +128,20 @@ As mensagens por **notificação** chegam hoje; as de **WhatsApp** ficam sujeita
 à liberação da restrição de país pela Meta (chamado aberto no Suporte Direto).
 
 ## Leitura bíblica diária, devocional e música
-Ao entrar no site aparece um cartão discreto **"Leitura do dia"** com o capítulo
-sugerido. Os botões **Ler** e **Devocional** abrem a leitura na hora, sem sair do site.
-O plano cobre **365 dias** (`static/plano.json`), com um capítulo por dia e um
-devocional breve original no estilo de leituras diárias (título, reflexão e oração).
+Ao entrar no site aparecem dois cartões separados: **"Leitura do dia"** e
+**"Devocional de hoje"**, cada um com seu botão para ler sem sair do site. No cartão
+da leitura há **"Marquei a leitura"**: guarda os dias lidos no navegador e mostra o
+progresso (n de 365).
+
+O plano é o **Plano de Leitura da Bíblia em 1 ano da Bíbliaon**
+(`https://www.bibliaon.com/plano_de_leitura_da_biblia_em_1_ano/`): 365 dias com três
+capítulos na ordem dos livros mais Salmos ou Provérbios. A Bíblia inteira é concluída
+em um ano, com Salmos e Provérbios revisitados. Cada dia tem um devocional breve
+original (reflexão + oração) nos três idiomas.
+
+O aviso de privacidade (e-mail e WhatsApp nunca divulgados) aparece apenas na aba
+**"Pedir oração"**. No cabeçalho há um botão discreto **◌** para ativar/desativar os
+avisos; a confirmação aparece em uma mensagem que some sozinha após alguns segundos.
 
 O texto bíblico vem da API gratuita **bible-api.com** (sem chave, CORS liberado,
 limite de 15 requisições/30 s). A tradução acompanha o idioma do site e foi

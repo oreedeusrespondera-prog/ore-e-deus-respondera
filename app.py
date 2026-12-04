@@ -784,18 +784,22 @@ class Handler(BaseHTTPRequestHandler):
             item = PLANO_BIBLIA[dia-1] if len(PLANO_BIBLIA) >= dia else {}
             chave = (dia, lang)
             texto, versao = BIBLIA_CACHE.get(chave, ("", TRADUCOES_BIBLIA[lang][1]))
-            if not texto and item.get("ref"):
+            if not texto and item.get("capitulos"):
                 trad, versao = TRADUCOES_BIBLIA[lang]
-                partes = item["ref"].rsplit(" ", 1)
-                livro = BOOK_IDS.get(partes[0])
-                cap = partes[1] if len(partes) == 2 else "1"
-                if livro:
+                pedacos = []
+                for entrada in item["capitulos"]:
+                    livro, cap = entrada.split(":", 1)
                     try:
                         url = "https://bible-api.com/data/%s/%s/%s" % (trad, livro, cap)
                         dados = json.load(urllib.request.urlopen(url, timeout=12))
-                        texto = " ".join(v["text"].strip() for v in dados.get("verses", []))
+                        pedacos.extend(v["text"].strip() for v in dados.get("verses", []))
+                        import time as _t
+                        _t.sleep(0.35)  # respeita o limite da API gratuita
                     except Exception as e:
                         print("Bíblia indisponível:", str(e)[:120], flush=True)
+                        if not pedacos:
+                            break
+                texto = "\n".join(pedacos)
                 BIBLIA_CACHE[chave] = (texto, versao)
             return self.json({
                 "dia": dia, "lang": lang, "ref": item.get("ref", ""),

@@ -1,11 +1,22 @@
 [
  {
   "dia": 1,
-  "ref": "Genesis 1",
+  "capitulos": [
+   "GEN:1",
+   "GEN:2",
+   "GEN:3",
+   "PSA:1"
+  ],
   "titulo": {
-   "pt": "Gênesis 1",
-   "en": "Genesis 1",
-   "es": "Génesis 1"
+   "pt": "Gênesis 1-3",
+   "en": "Genesis 1-3",
+   "es": "Génesis 1-3"
+  },
+  "ref": "Gênesis 1-3",
+  "extra": {
+   "pt": "Salmos 1",
+   "en": "Psalms 1",
+   "es": "Salmos 1"
   },
   "tema": {
    "pt": "Obediência",
@@ -20,11 +31,23 @@
  },
  {
   "dia": 2,
-  "ref": "Genesis 4",
+  "capitulos": [
+   "GEN:4",
+   "GEN:5",
+   "GEN:6",
+   "GEN:7",
+   "PSA:2"
+  ],
   "titulo": {
-   "pt": "Gênesis 4",
-   "en": "Genesis 4",
-   "es": "Génesis 4"
+   "pt": "Gênesis 4-7",
+   "en": "Genesis 4-7",
+   "es": "Génesis 4-7"
+  },
+  "ref": "Gênesis 4-7",
+  "extra": {
+   "pt": "Salmos 2",
+   "en": "Psalms 2",
+   "es": "Salmos 2"
   },
   "tema": {
    "pt": "Providência",
@@ -39,11 +62,23 @@
  },
  {
   "dia": 3,
-  "ref": "Genesis 7",
+  "capitulos": [
+   "GEN:8",
+   "GEN:9",
+   "GEN:10",
+   "GEN:11",
+   "PSA:3"
+  ],
   "titulo": {
-   "pt": "Gênesis 7",
-   "en": "Genesis 7",
-   "es": "Génesis 7"
+   "pt": "Gênesis 8-11",
+   "en": "Genesis 8-11",
+   "es": "Génesis 8-11"
+  },
+  "ref": "Gênesis 8-11",
+  "extra": {
+   "pt": "Salmos 3",
+   "en": "Psalms 3",
+   "es": "Salmos 3"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -58,11 +93,23 @@
  },
  {
   "dia": 4,
-  "ref": "Genesis 10",
+  "capitulos": [
+   "GEN:12",
+   "GEN:13",
+   "GEN:14",
+   "GEN:15",
+   "PSA:4"
+  ],
   "titulo": {
-   "pt": "Gênesis 10",
-   "en": "Genesis 10",
-   "es": "Génesis 10"
+   "pt": "Gênesis 12-15",
+   "en": "Genesis 12-15",
+   "es": "Génesis 12-15"
+  },
+  "ref": "Gênesis 12-15",
+  "extra": {
+   "pt": "Salmos 4",
+   "en": "Psalms 4",
+   "es": "Salmos 4"
   },
   "tema": {
    "pt": "Paciência",
@@ -77,11 +124,23 @@
  },
  {
   "dia": 5,
-  "ref": "Genesis 14",
+  "capitulos": [
+   "GEN:16",
+   "GEN:17",
+   "GEN:18",
+   "GEN:19",
+   "PSA:5"
+  ],
   "titulo": {
-   "pt": "Gênesis 14",
-   "en": "Genesis 14",
-   "es": "Génesis 14"
+   "pt": "Gênesis 16-19",
+   "en": "Genesis 16-19",
+   "es": "Génesis 16-19"
+  },
+  "ref": "Gênesis 16-19",
+  "extra": {
+   "pt": "Salmos 5",
+   "en": "Psalms 5",
+   "es": "Salmos 5"
   },
   "tema": {
    "pt": "Graça",
@@ -96,11 +155,23 @@
  },
  {
   "dia": 6,
-  "ref": "Genesis 17",
+  "capitulos": [
+   "GEN:20",
+   "GEN:21",
+   "GEN:22",
+   "GEN:23",
+   "PSA:6"
+  ],
   "titulo": {
-   "pt": "Gênesis 17",
-   "en": "Genesis 17",
-   "es": "Génesis 17"
+   "pt": "Gênesis 20-23",
+   "en": "Genesis 20-23",
+   "es": "Génesis 20-23"
+  },
+  "ref": "Gênesis 20-23",
+  "extra": {
+   "pt": "Salmos 6",
+   "en": "Psalms 6",
+   "es": "Salmos 6"
   },
   "tema": {
    "pt": "Justiça",
@@ -115,11 +186,23 @@
  },
  {
   "dia": 7,
-  "ref": "Genesis 20",
+  "capitulos": [
+   "GEN:24",
+   "GEN:25",
+   "GEN:26",
+   "GEN:27",
+   "PSA:7"
+  ],
   "titulo": {
-   "pt": "Gênesis 20",
-   "en": "Genesis 20",
-   "es": "Génesis 20"
+   "pt": "Gênesis 24-27",
+   "en": "Genesis 24-27",
+   "es": "Génesis 24-27"
+  },
+  "ref": "Gênesis 24-27",
+  "extra": {
+   "pt": "Salmos 7",
+   "en": "Psalms 7",
+   "es": "Salmos 7"
   },
   "tema": {
    "pt": "Humildade",
@@ -134,11 +217,23 @@
  },
  {
   "dia": 8,
-  "ref": "Genesis 23",
+  "capitulos": [
+   "GEN:28",
+   "GEN:29",
+   "GEN:30",
+   "GEN:31",
+   "PSA:8"
+  ],
   "titulo": {
-   "pt": "Gênesis 23",
-   "en": "Genesis 23",
-   "es": "Génesis 23"
+   "pt": "Gênesis 28-31",
+   "en": "Genesis 28-31",
+   "es": "Génesis 28-31"
+  },
+  "ref": "Gênesis 28-31",
+  "extra": {
+   "pt": "Salmos 8",
+   "en": "Psalms 8",
+   "es": "Salmos 8"
   },
   "tema": {
    "pt": "Obediência",
@@ -153,11 +248,23 @@
  },
  {
   "dia": 9,
-  "ref": "Genesis 27",
+  "capitulos": [
+   "GEN:32",
+   "GEN:33",
+   "GEN:34",
+   "GEN:35",
+   "PSA:9"
+  ],
   "titulo": {
-   "pt": "Gênesis 27",
-   "en": "Genesis 27",
-   "es": "Génesis 27"
+   "pt": "Gênesis 32-35",
+   "en": "Genesis 32-35",
+   "es": "Génesis 32-35"
+  },
+  "ref": "Gênesis 32-35",
+  "extra": {
+   "pt": "Salmos 9",
+   "en": "Psalms 9",
+   "es": "Salmos 9"
   },
   "tema": {
    "pt": "Humildade",
@@ -172,11 +279,23 @@
  },
  {
   "dia": 10,
-  "ref": "Genesis 30",
+  "capitulos": [
+   "GEN:36",
+   "GEN:37",
+   "GEN:38",
+   "GEN:39",
+   "PSA:10"
+  ],
   "titulo": {
-   "pt": "Gênesis 30",
-   "en": "Genesis 30",
-   "es": "Génesis 30"
+   "pt": "Gênesis 36-39",
+   "en": "Genesis 36-39",
+   "es": "Génesis 36-39"
+  },
+  "ref": "Gênesis 36-39",
+  "extra": {
+   "pt": "Salmos 10",
+   "en": "Psalms 10",
+   "es": "Salmos 10"
   },
   "tema": {
    "pt": "Oração",
@@ -191,11 +310,23 @@
  },
  {
   "dia": 11,
-  "ref": "Genesis 33",
+  "capitulos": [
+   "GEN:40",
+   "GEN:41",
+   "GEN:42",
+   "GEN:43",
+   "PSA:11"
+  ],
   "titulo": {
-   "pt": "Gênesis 33",
-   "en": "Genesis 33",
-   "es": "Génesis 33"
+   "pt": "Gênesis 40-43",
+   "en": "Genesis 40-43",
+   "es": "Génesis 40-43"
+  },
+  "ref": "Gênesis 40-43",
+  "extra": {
+   "pt": "Salmos 11",
+   "en": "Psalms 11",
+   "es": "Salmos 11"
   },
   "tema": {
    "pt": "Louvor",
@@ -210,11 +341,23 @@
  },
  {
   "dia": 12,
-  "ref": "Genesis 36",
+  "capitulos": [
+   "GEN:44",
+   "GEN:45",
+   "GEN:46",
+   "GEN:47",
+   "PSA:12"
+  ],
   "titulo": {
-   "pt": "Gênesis 36",
-   "en": "Genesis 36",
-   "es": "Génesis 36"
+   "pt": "Gênesis 44-47",
+   "en": "Genesis 44-47",
+   "es": "Génesis 44-47"
+  },
+  "ref": "Gênesis 44-47",
+  "extra": {
+   "pt": "Salmos 12",
+   "en": "Psalms 12",
+   "es": "Salmos 12"
   },
   "tema": {
    "pt": "Louvor",
@@ -229,11 +372,22 @@
  },
  {
   "dia": 13,
-  "ref": "Genesis 40",
+  "capitulos": [
+   "GEN:48",
+   "GEN:49",
+   "GEN:50",
+   "PSA:13"
+  ],
   "titulo": {
-   "pt": "Gênesis 40",
-   "en": "Genesis 40",
-   "es": "Génesis 40"
+   "pt": "Gênesis 48-50",
+   "en": "Genesis 48-50",
+   "es": "Génesis 48-50"
+  },
+  "ref": "Gênesis 48-50",
+  "extra": {
+   "pt": "Salmos 13",
+   "en": "Psalms 13",
+   "es": "Salmos 13"
   },
   "tema": {
    "pt": "Aliança",
@@ -248,11 +402,22 @@
  },
  {
   "dia": 14,
-  "ref": "Genesis 43",
+  "capitulos": [
+   "EXO:1",
+   "EXO:2",
+   "EXO:3",
+   "PSA:14"
+  ],
   "titulo": {
-   "pt": "Gênesis 43",
-   "en": "Genesis 43",
-   "es": "Génesis 43"
+   "pt": "Êxodo 1-3",
+   "en": "Exodus 1-3",
+   "es": "Éxodo 1-3"
+  },
+  "ref": "Êxodo 1-3",
+  "extra": {
+   "pt": "Salmos 14",
+   "en": "Psalms 14",
+   "es": "Salmos 14"
   },
   "tema": {
    "pt": "Poder",
@@ -267,11 +432,23 @@
  },
  {
   "dia": 15,
-  "ref": "Genesis 46",
+  "capitulos": [
+   "EXO:4",
+   "EXO:5",
+   "EXO:6",
+   "EXO:7",
+   "PSA:15"
+  ],
   "titulo": {
-   "pt": "Gênesis 46",
-   "en": "Genesis 46",
-   "es": "Génesis 46"
+   "pt": "Êxodo 4-7",
+   "en": "Exodus 4-7",
+   "es": "Éxodo 4-7"
+  },
+  "ref": "Êxodo 4-7",
+  "extra": {
+   "pt": "Salmos 15",
+   "en": "Psalms 15",
+   "es": "Salmos 15"
   },
   "tema": {
    "pt": "Fé",
@@ -286,11 +463,22 @@
  },
  {
   "dia": 16,
-  "ref": "Genesis 49",
+  "capitulos": [
+   "EXO:8",
+   "EXO:9",
+   "EXO:10",
+   "PSA:16"
+  ],
   "titulo": {
-   "pt": "Gênesis 49",
-   "en": "Genesis 49",
-   "es": "Génesis 49"
+   "pt": "Êxodo 8-10",
+   "en": "Exodus 8-10",
+   "es": "Éxodo 8-10"
+  },
+  "ref": "Êxodo 8-10",
+  "extra": {
+   "pt": "Salmos 16",
+   "en": "Psalms 16",
+   "es": "Salmos 16"
   },
   "tema": {
    "pt": "Louvor",
@@ -305,11 +493,22 @@
  },
  {
   "dia": 17,
-  "ref": "Exodus 3",
+  "capitulos": [
+   "EXO:11",
+   "EXO:12",
+   "EXO:13",
+   "PSA:17"
+  ],
   "titulo": {
-   "pt": "Êxodo 3",
-   "en": "Exodus 3",
-   "es": "Éxodo 3"
+   "pt": "Êxodo 11-13",
+   "en": "Exodus 11-13",
+   "es": "Éxodo 11-13"
+  },
+  "ref": "Êxodo 11-13",
+  "extra": {
+   "pt": "Salmos 17",
+   "en": "Psalms 17",
+   "es": "Salmos 17"
   },
   "tema": {
    "pt": "Justiça",
@@ -324,11 +523,22 @@
  },
  {
   "dia": 18,
-  "ref": "Exodus 6",
+  "capitulos": [
+   "EXO:14",
+   "EXO:15",
+   "EXO:16",
+   "PSA:18"
+  ],
   "titulo": {
-   "pt": "Êxodo 6",
-   "en": "Exodus 6",
-   "es": "Éxodo 6"
+   "pt": "Êxodo 14-16",
+   "en": "Exodus 14-16",
+   "es": "Éxodo 14-16"
+  },
+  "ref": "Êxodo 14-16",
+  "extra": {
+   "pt": "Salmos 18",
+   "en": "Psalms 18",
+   "es": "Salmos 18"
   },
   "tema": {
    "pt": "Fé",
@@ -343,11 +553,23 @@
  },
  {
   "dia": 19,
-  "ref": "Exodus 9",
+  "capitulos": [
+   "EXO:17",
+   "EXO:18",
+   "EXO:19",
+   "EXO:20",
+   "PSA:19"
+  ],
   "titulo": {
-   "pt": "Êxodo 9",
-   "en": "Exodus 9",
-   "es": "Éxodo 9"
+   "pt": "Êxodo 17-20",
+   "en": "Exodus 17-20",
+   "es": "Éxodo 17-20"
+  },
+  "ref": "Êxodo 17-20",
+  "extra": {
+   "pt": "Salmos 19",
+   "en": "Psalms 19",
+   "es": "Salmos 19"
   },
   "tema": {
    "pt": "Poder",
@@ -362,11 +584,23 @@
  },
  {
   "dia": 20,
-  "ref": "Exodus 12",
+  "capitulos": [
+   "EXO:21",
+   "EXO:22",
+   "EXO:23",
+   "EXO:24",
+   "PSA:20"
+  ],
   "titulo": {
-   "pt": "Êxodo 12",
-   "en": "Exodus 12",
-   "es": "Éxodo 12"
+   "pt": "Êxodo 21-24",
+   "en": "Exodus 21-24",
+   "es": "Éxodo 21-24"
+  },
+  "ref": "Êxodo 21-24",
+  "extra": {
+   "pt": "Salmos 20",
+   "en": "Psalms 20",
+   "es": "Salmos 20"
   },
   "tema": {
    "pt": "Poder",
@@ -381,11 +615,22 @@
  },
  {
   "dia": 21,
-  "ref": "Exodus 16",
+  "capitulos": [
+   "EXO:25",
+   "EXO:26",
+   "EXO:27",
+   "PSA:21"
+  ],
   "titulo": {
-   "pt": "Êxodo 16",
-   "en": "Exodus 16",
-   "es": "Éxodo 16"
+   "pt": "Êxodo 25-27",
+   "en": "Exodus 25-27",
+   "es": "Éxodo 25-27"
+  },
+  "ref": "Êxodo 25-27",
+  "extra": {
+   "pt": "Salmos 21",
+   "en": "Psalms 21",
+   "es": "Salmos 21"
   },
   "tema": {
    "pt": "Perdão",
@@ -400,11 +645,23 @@
  },
  {
   "dia": 22,
-  "ref": "Exodus 19",
+  "capitulos": [
+   "EXO:28",
+   "EXO:29",
+   "EXO:30",
+   "EXO:31",
+   "PSA:22"
+  ],
   "titulo": {
-   "pt": "Êxodo 19",
-   "en": "Exodus 19",
-   "es": "Éxodo 19"
+   "pt": "Êxodo 28-31",
+   "en": "Exodus 28-31",
+   "es": "Éxodo 28-31"
+  },
+  "ref": "Êxodo 28-31",
+  "extra": {
+   "pt": "Salmos 22",
+   "en": "Psalms 22",
+   "es": "Salmos 22"
   },
   "tema": {
    "pt": "Graça",
@@ -419,11 +676,22 @@
  },
  {
   "dia": 23,
-  "ref": "Exodus 22",
+  "capitulos": [
+   "EXO:32",
+   "EXO:33",
+   "EXO:34",
+   "PSA:23"
+  ],
   "titulo": {
-   "pt": "Êxodo 22",
-   "en": "Exodus 22",
-   "es": "Éxodo 22"
+   "pt": "Êxodo 32-34",
+   "en": "Exodus 32-34",
+   "es": "Éxodo 32-34"
+  },
+  "ref": "Êxodo 32-34",
+  "extra": {
+   "pt": "Salmos 23",
+   "en": "Psalms 23",
+   "es": "Salmos 23"
   },
   "tema": {
    "pt": "Obediência",
@@ -438,11 +706,22 @@
  },
  {
   "dia": 24,
-  "ref": "Exodus 25",
+  "capitulos": [
+   "EXO:35",
+   "EXO:36",
+   "EXO:37",
+   "PSA:24"
+  ],
   "titulo": {
-   "pt": "Êxodo 25",
-   "en": "Exodus 25",
-   "es": "Éxodo 25"
+   "pt": "Êxodo 35-37",
+   "en": "Exodus 35-37",
+   "es": "Éxodo 35-37"
+  },
+  "ref": "Êxodo 35-37",
+  "extra": {
+   "pt": "Salmos 24",
+   "en": "Psalms 24",
+   "es": "Salmos 24"
   },
   "tema": {
    "pt": "Fé",
@@ -457,11 +736,22 @@
  },
  {
   "dia": 25,
-  "ref": "Exodus 29",
+  "capitulos": [
+   "EXO:38",
+   "EXO:39",
+   "EXO:40",
+   "PSA:25"
+  ],
   "titulo": {
-   "pt": "Êxodo 29",
-   "en": "Exodus 29",
-   "es": "Éxodo 29"
+   "pt": "Êxodo 38-40",
+   "en": "Exodus 38-40",
+   "es": "Éxodo 38-40"
+  },
+  "ref": "Êxodo 38-40",
+  "extra": {
+   "pt": "Salmos 25",
+   "en": "Psalms 25",
+   "es": "Salmos 25"
   },
   "tema": {
    "pt": "Justiça",
@@ -476,11 +766,23 @@
  },
  {
   "dia": 26,
-  "ref": "Exodus 32",
+  "capitulos": [
+   "LEV:1",
+   "LEV:2",
+   "LEV:3",
+   "LEV:4",
+   "PSA:26"
+  ],
   "titulo": {
-   "pt": "Êxodo 32",
-   "en": "Exodus 32",
-   "es": "Éxodo 32"
+   "pt": "Levítico 1-4",
+   "en": "Leviticus 1-4",
+   "es": "Levítico 1-4"
+  },
+  "ref": "Levítico 1-4",
+  "extra": {
+   "pt": "Salmos 26",
+   "en": "Psalms 26",
+   "es": "Salmos 26"
   },
   "tema": {
    "pt": "Providência",
@@ -495,11 +797,22 @@
  },
  {
   "dia": 27,
-  "ref": "Exodus 35",
+  "capitulos": [
+   "LEV:5",
+   "LEV:6",
+   "LEV:7",
+   "PSA:27"
+  ],
   "titulo": {
-   "pt": "Êxodo 35",
-   "en": "Exodus 35",
-   "es": "Éxodo 35"
+   "pt": "Levítico 5-7",
+   "en": "Leviticus 5-7",
+   "es": "Levítico 5-7"
+  },
+  "ref": "Levítico 5-7",
+  "extra": {
+   "pt": "Salmos 27",
+   "en": "Psalms 27",
+   "es": "Salmos 27"
   },
   "tema": {
    "pt": "Vida",
@@ -514,11 +827,22 @@
  },
  {
   "dia": 28,
-  "ref": "Exodus 38",
+  "capitulos": [
+   "LEV:8",
+   "LEV:9",
+   "LEV:10",
+   "PSA:28"
+  ],
   "titulo": {
-   "pt": "Êxodo 38",
-   "en": "Exodus 38",
-   "es": "Éxodo 38"
+   "pt": "Levítico 8-10",
+   "en": "Leviticus 8-10",
+   "es": "Levítico 8-10"
+  },
+  "ref": "Levítico 8-10",
+  "extra": {
+   "pt": "Salmos 28",
+   "en": "Psalms 28",
+   "es": "Salmos 28"
   },
   "tema": {
    "pt": "Vida",
@@ -533,11 +857,22 @@
  },
  {
   "dia": 29,
-  "ref": "Leviticus 2",
+  "capitulos": [
+   "LEV:11",
+   "LEV:12",
+   "LEV:13",
+   "PSA:29"
+  ],
   "titulo": {
-   "pt": "Levítico 2",
-   "en": "Leviticus 2",
-   "es": "Levítico 2"
+   "pt": "Levítico 11-13",
+   "en": "Leviticus 11-13",
+   "es": "Levítico 11-13"
+  },
+  "ref": "Levítico 11-13",
+  "extra": {
+   "pt": "Salmos 29",
+   "en": "Psalms 29",
+   "es": "Salmos 29"
   },
   "tema": {
    "pt": "Aliança",
@@ -552,11 +887,21 @@
  },
  {
   "dia": 30,
-  "ref": "Leviticus 5",
+  "capitulos": [
+   "LEV:14",
+   "LEV:15",
+   "PSA:30"
+  ],
   "titulo": {
-   "pt": "Levítico 5",
-   "en": "Leviticus 5",
-   "es": "Levítico 5"
+   "pt": "Levítico 14-15",
+   "en": "Leviticus 14-15",
+   "es": "Levítico 14-15"
+  },
+  "ref": "Levítico 14-15",
+  "extra": {
+   "pt": "Salmos 30",
+   "en": "Psalms 30",
+   "es": "Salmos 30"
   },
   "tema": {
    "pt": "Amor",
@@ -571,11 +916,22 @@
  },
  {
   "dia": 31,
-  "ref": "Leviticus 8",
+  "capitulos": [
+   "LEV:16",
+   "LEV:17",
+   "LEV:18",
+   "PSA:31"
+  ],
   "titulo": {
-   "pt": "Levítico 8",
-   "en": "Leviticus 8",
-   "es": "Levítico 8"
+   "pt": "Levítico 16-18",
+   "en": "Leviticus 16-18",
+   "es": "Levítico 16-18"
+  },
+  "ref": "Levítico 16-18",
+  "extra": {
+   "pt": "Salmos 31",
+   "en": "Psalms 31",
+   "es": "Salmos 31"
   },
   "tema": {
    "pt": "Aliança",
@@ -590,11 +946,22 @@
  },
  {
   "dia": 32,
-  "ref": "Leviticus 11",
+  "capitulos": [
+   "LEV:19",
+   "LEV:20",
+   "LEV:21",
+   "PSA:32"
+  ],
   "titulo": {
-   "pt": "Levítico 11",
-   "en": "Leviticus 11",
-   "es": "Levítico 11"
+   "pt": "Levítico 19-21",
+   "en": "Leviticus 19-21",
+   "es": "Levítico 19-21"
+  },
+  "ref": "Levítico 19-21",
+  "extra": {
+   "pt": "Salmos 32",
+   "en": "Psalms 32",
+   "es": "Salmos 32"
   },
   "tema": {
    "pt": "Perdão",
@@ -609,11 +976,22 @@
  },
  {
   "dia": 33,
-  "ref": "Leviticus 15",
+  "capitulos": [
+   "LEV:22",
+   "LEV:23",
+   "LEV:24",
+   "PSA:33"
+  ],
   "titulo": {
-   "pt": "Levítico 15",
-   "en": "Leviticus 15",
-   "es": "Levítico 15"
+   "pt": "Levítico 22-24",
+   "en": "Leviticus 22-24",
+   "es": "Levítico 22-24"
+  },
+  "ref": "Levítico 22-24",
+  "extra": {
+   "pt": "Salmos 33",
+   "en": "Psalms 33",
+   "es": "Salmos 33"
   },
   "tema": {
    "pt": "Graça",
@@ -628,11 +1006,22 @@
  },
  {
   "dia": 34,
-  "ref": "Leviticus 18",
+  "capitulos": [
+   "LEV:25",
+   "LEV:26",
+   "LEV:27",
+   "PSA:34"
+  ],
   "titulo": {
-   "pt": "Levítico 18",
-   "en": "Leviticus 18",
-   "es": "Levítico 18"
+   "pt": "Levítico 25-27",
+   "en": "Leviticus 25-27",
+   "es": "Levítico 25-27"
+  },
+  "ref": "Levítico 25-27",
+  "extra": {
+   "pt": "Salmos 34",
+   "en": "Psalms 34",
+   "es": "Salmos 34"
   },
   "tema": {
    "pt": "Criação",
@@ -647,11 +1036,22 @@
  },
  {
   "dia": 35,
-  "ref": "Leviticus 21",
+  "capitulos": [
+   "NUM:1",
+   "NUM:2",
+   "NUM:3",
+   "PSA:35"
+  ],
   "titulo": {
-   "pt": "Levítico 21",
-   "en": "Leviticus 21",
-   "es": "Levítico 21"
+   "pt": "Números 1-3",
+   "en": "Numbers 1-3",
+   "es": "Números 1-3"
+  },
+  "ref": "Números 1-3",
+  "extra": {
+   "pt": "Salmos 35",
+   "en": "Psalms 35",
+   "es": "Salmos 35"
   },
   "tema": {
    "pt": "Presença",
@@ -666,11 +1066,22 @@
  },
  {
   "dia": 36,
-  "ref": "Leviticus 25",
+  "capitulos": [
+   "NUM:4",
+   "NUM:5",
+   "NUM:6",
+   "PSA:36"
+  ],
   "titulo": {
-   "pt": "Levítico 25",
-   "en": "Leviticus 25",
-   "es": "Levítico 25"
+   "pt": "Números 4-6",
+   "en": "Numbers 4-6",
+   "es": "Números 4-6"
+  },
+  "ref": "Números 4-6",
+  "extra": {
+   "pt": "Salmos 36",
+   "en": "Psalms 36",
+   "es": "Salmos 36"
   },
   "tema": {
    "pt": "Criação",
@@ -685,11 +1096,22 @@
  },
  {
   "dia": 37,
-  "ref": "Numbers 1",
+  "capitulos": [
+   "NUM:7",
+   "NUM:8",
+   "NUM:9",
+   "PSA:37"
+  ],
   "titulo": {
-   "pt": "Números 1",
-   "en": "Numbers 1",
-   "es": "Números 1"
+   "pt": "Números 7-9",
+   "en": "Numbers 7-9",
+   "es": "Números 7-9"
+  },
+  "ref": "Números 7-9",
+  "extra": {
+   "pt": "Salmos 37",
+   "en": "Psalms 37",
+   "es": "Salmos 37"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -704,11 +1126,22 @@
  },
  {
   "dia": 38,
-  "ref": "Numbers 4",
+  "capitulos": [
+   "NUM:10",
+   "NUM:11",
+   "NUM:12",
+   "PSA:38"
+  ],
   "titulo": {
-   "pt": "Números 4",
-   "en": "Numbers 4",
-   "es": "Números 4"
+   "pt": "Números 10-12",
+   "en": "Numbers 10-12",
+   "es": "Números 10-12"
+  },
+  "ref": "Números 10-12",
+  "extra": {
+   "pt": "Salmos 38",
+   "en": "Psalms 38",
+   "es": "Salmos 38"
   },
   "tema": {
    "pt": "Perdão",
@@ -723,11 +1156,22 @@
  },
  {
   "dia": 39,
-  "ref": "Numbers 7",
+  "capitulos": [
+   "NUM:13",
+   "NUM:14",
+   "NUM:15",
+   "PSA:39"
+  ],
   "titulo": {
-   "pt": "Números 7",
-   "en": "Numbers 7",
-   "es": "Números 7"
+   "pt": "Números 13-15",
+   "en": "Numbers 13-15",
+   "es": "Números 13-15"
+  },
+  "ref": "Números 13-15",
+  "extra": {
+   "pt": "Salmos 39",
+   "en": "Psalms 39",
+   "es": "Salmos 39"
   },
   "tema": {
    "pt": "Vida",
@@ -742,11 +1186,22 @@
  },
  {
   "dia": 40,
-  "ref": "Numbers 11",
+  "capitulos": [
+   "NUM:16",
+   "NUM:17",
+   "NUM:18",
+   "PSA:40"
+  ],
   "titulo": {
-   "pt": "Números 11",
-   "en": "Numbers 11",
-   "es": "Números 11"
+   "pt": "Números 16-18",
+   "en": "Numbers 16-18",
+   "es": "Números 16-18"
+  },
+  "ref": "Números 16-18",
+  "extra": {
+   "pt": "Salmos 40",
+   "en": "Psalms 40",
+   "es": "Salmos 40"
   },
   "tema": {
    "pt": "Fé",
@@ -761,11 +1216,22 @@
  },
  {
   "dia": 41,
-  "ref": "Numbers 14",
+  "capitulos": [
+   "NUM:19",
+   "NUM:20",
+   "NUM:21",
+   "PSA:41"
+  ],
   "titulo": {
-   "pt": "Números 14",
-   "en": "Numbers 14",
-   "es": "Números 14"
+   "pt": "Números 19-21",
+   "en": "Numbers 19-21",
+   "es": "Números 19-21"
+  },
+  "ref": "Números 19-21",
+  "extra": {
+   "pt": "Salmos 41",
+   "en": "Psalms 41",
+   "es": "Salmos 41"
   },
   "tema": {
    "pt": "Poder",
@@ -780,11 +1246,22 @@
  },
  {
   "dia": 42,
-  "ref": "Numbers 17",
+  "capitulos": [
+   "NUM:22",
+   "NUM:23",
+   "NUM:24",
+   "PSA:42"
+  ],
   "titulo": {
-   "pt": "Números 17",
-   "en": "Numbers 17",
-   "es": "Números 17"
+   "pt": "Números 22-24",
+   "en": "Numbers 22-24",
+   "es": "Números 22-24"
+  },
+  "ref": "Números 22-24",
+  "extra": {
+   "pt": "Salmos 42",
+   "en": "Psalms 42",
+   "es": "Salmos 42"
   },
   "tema": {
    "pt": "Vida",
@@ -799,11 +1276,22 @@
  },
  {
   "dia": 43,
-  "ref": "Numbers 20",
+  "capitulos": [
+   "NUM:25",
+   "NUM:26",
+   "NUM:27",
+   "PSA:43"
+  ],
   "titulo": {
-   "pt": "Números 20",
-   "en": "Numbers 20",
-   "es": "Números 20"
+   "pt": "Números 25-27",
+   "en": "Numbers 25-27",
+   "es": "Números 25-27"
+  },
+  "ref": "Números 25-27",
+  "extra": {
+   "pt": "Salmos 43",
+   "en": "Psalms 43",
+   "es": "Salmos 43"
   },
   "tema": {
    "pt": "Louvor",
@@ -818,11 +1306,22 @@
  },
  {
   "dia": 44,
-  "ref": "Numbers 24",
+  "capitulos": [
+   "NUM:28",
+   "NUM:29",
+   "NUM:30",
+   "PSA:44"
+  ],
   "titulo": {
-   "pt": "Números 24",
-   "en": "Numbers 24",
-   "es": "Números 24"
+   "pt": "Números 28-30",
+   "en": "Numbers 28-30",
+   "es": "Números 28-30"
+  },
+  "ref": "Números 28-30",
+  "extra": {
+   "pt": "Salmos 44",
+   "en": "Psalms 44",
+   "es": "Salmos 44"
   },
   "tema": {
    "pt": "Obediência",
@@ -837,11 +1336,21 @@
  },
  {
   "dia": 45,
-  "ref": "Numbers 27",
+  "capitulos": [
+   "NUM:31",
+   "NUM:32",
+   "PSA:45"
+  ],
   "titulo": {
-   "pt": "Números 27",
-   "en": "Numbers 27",
-   "es": "Números 27"
+   "pt": "Números 31-32",
+   "en": "Numbers 31-32",
+   "es": "Números 31-32"
+  },
+  "ref": "Números 31-32",
+  "extra": {
+   "pt": "Salmos 45",
+   "en": "Psalms 45",
+   "es": "Salmos 45"
   },
   "tema": {
    "pt": "Esperança",
@@ -856,11 +1365,23 @@
  },
  {
   "dia": 46,
-  "ref": "Numbers 30",
+  "capitulos": [
+   "NUM:33",
+   "NUM:34",
+   "NUM:35",
+   "NUM:36",
+   "PSA:46"
+  ],
   "titulo": {
-   "pt": "Números 30",
-   "en": "Numbers 30",
-   "es": "Números 30"
+   "pt": "Números 33-36",
+   "en": "Numbers 33-36",
+   "es": "Números 33-36"
+  },
+  "ref": "Números 33-36",
+  "extra": {
+   "pt": "Salmos 46",
+   "en": "Psalms 46",
+   "es": "Salmos 46"
   },
   "tema": {
    "pt": "Louvor",
@@ -875,11 +1396,22 @@
  },
  {
   "dia": 47,
-  "ref": "Numbers 33",
+  "capitulos": [
+   "DEU:1",
+   "DEU:2",
+   "DEU:3",
+   "PSA:47"
+  ],
   "titulo": {
-   "pt": "Números 33",
-   "en": "Numbers 33",
-   "es": "Números 33"
+   "pt": "Deuteronômio 1-3",
+   "en": "Deuteronomy 1-3",
+   "es": "Deuteronomio 1-3"
+  },
+  "ref": "Deuteronômio 1-3",
+  "extra": {
+   "pt": "Salmos 47",
+   "en": "Psalms 47",
+   "es": "Salmos 47"
   },
   "tema": {
    "pt": "Humildade",
@@ -894,11 +1426,22 @@
  },
  {
   "dia": 48,
-  "ref": "Deuteronomy 1",
+  "capitulos": [
+   "DEU:4",
+   "DEU:5",
+   "DEU:6",
+   "PSA:48"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 1",
-   "en": "Deuteronomy 1",
-   "es": "Deuteronomio 1"
+   "pt": "Deuteronômio 4-6",
+   "en": "Deuteronomy 4-6",
+   "es": "Deuteronomio 4-6"
+  },
+  "ref": "Deuteronômio 4-6",
+  "extra": {
+   "pt": "Salmos 48",
+   "en": "Psalms 48",
+   "es": "Salmos 48"
   },
   "tema": {
    "pt": "Esperança",
@@ -913,11 +1456,22 @@
  },
  {
   "dia": 49,
-  "ref": "Deuteronomy 4",
+  "capitulos": [
+   "DEU:7",
+   "DEU:8",
+   "DEU:9",
+   "PSA:49"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 4",
-   "en": "Deuteronomy 4",
-   "es": "Deuteronomio 4"
+   "pt": "Deuteronômio 7-9",
+   "en": "Deuteronomy 7-9",
+   "es": "Deuteronomio 7-9"
+  },
+  "ref": "Deuteronômio 7-9",
+  "extra": {
+   "pt": "Salmos 49",
+   "en": "Psalms 49",
+   "es": "Salmos 49"
   },
   "tema": {
    "pt": "Vida",
@@ -932,11 +1486,22 @@
  },
  {
   "dia": 50,
-  "ref": "Deuteronomy 7",
+  "capitulos": [
+   "DEU:10",
+   "DEU:11",
+   "DEU:12",
+   "PSA:50"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 7",
-   "en": "Deuteronomy 7",
-   "es": "Deuteronomio 7"
+   "pt": "Deuteronômio 10-12",
+   "en": "Deuteronomy 10-12",
+   "es": "Deuteronomio 10-12"
+  },
+  "ref": "Deuteronômio 10-12",
+  "extra": {
+   "pt": "Salmos 50",
+   "en": "Psalms 50",
+   "es": "Salmos 50"
   },
   "tema": {
    "pt": "Oração",
@@ -951,11 +1516,22 @@
  },
  {
   "dia": 51,
-  "ref": "Deuteronomy 10",
+  "capitulos": [
+   "DEU:13",
+   "DEU:14",
+   "DEU:15",
+   "PSA:51"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 10",
-   "en": "Deuteronomy 10",
-   "es": "Deuteronomio 10"
+   "pt": "Deuteronômio 13-15",
+   "en": "Deuteronomy 13-15",
+   "es": "Deuteronomio 13-15"
+  },
+  "ref": "Deuteronômio 13-15",
+  "extra": {
+   "pt": "Salmos 51",
+   "en": "Psalms 51",
+   "es": "Salmos 51"
   },
   "tema": {
    "pt": "Perdão",
@@ -970,11 +1546,23 @@
  },
  {
   "dia": 52,
-  "ref": "Deuteronomy 14",
+  "capitulos": [
+   "DEU:16",
+   "DEU:17",
+   "DEU:18",
+   "PSA:52",
+   "PSA:53"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 14",
-   "en": "Deuteronomy 14",
-   "es": "Deuteronomio 14"
+   "pt": "Deuteronômio 16-18",
+   "en": "Deuteronomy 16-18",
+   "es": "Deuteronomio 16-18"
+  },
+  "ref": "Deuteronômio 16-18",
+  "extra": {
+   "pt": "Salmos 52-53",
+   "en": "Psalms 52-53",
+   "es": "Salmos 52-53"
   },
   "tema": {
    "pt": "Paz",
@@ -989,11 +1577,22 @@
  },
  {
   "dia": 53,
-  "ref": "Deuteronomy 17",
+  "capitulos": [
+   "DEU:19",
+   "DEU:20",
+   "DEU:21",
+   "PSA:54"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 17",
-   "en": "Deuteronomy 17",
-   "es": "Deuteronomio 17"
+   "pt": "Deuteronômio 19-21",
+   "en": "Deuteronomy 19-21",
+   "es": "Deuteronomio 19-21"
+  },
+  "ref": "Deuteronômio 19-21",
+  "extra": {
+   "pt": "Salmos 54",
+   "en": "Psalms 54",
+   "es": "Salmos 54"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -1008,11 +1607,22 @@
  },
  {
   "dia": 54,
-  "ref": "Deuteronomy 20",
+  "capitulos": [
+   "DEU:22",
+   "DEU:23",
+   "DEU:24",
+   "PSA:55"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 20",
-   "en": "Deuteronomy 20",
-   "es": "Deuteronomio 20"
+   "pt": "Deuteronômio 22-24",
+   "en": "Deuteronomy 22-24",
+   "es": "Deuteronomio 22-24"
+  },
+  "ref": "Deuteronômio 22-24",
+  "extra": {
+   "pt": "Salmos 55",
+   "en": "Psalms 55",
+   "es": "Salmos 55"
   },
   "tema": {
    "pt": "Criação",
@@ -1027,11 +1637,22 @@
  },
  {
   "dia": 55,
-  "ref": "Deuteronomy 23",
+  "capitulos": [
+   "DEU:25",
+   "DEU:26",
+   "DEU:27",
+   "PSA:56"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 23",
-   "en": "Deuteronomy 23",
-   "es": "Deuteronomio 23"
+   "pt": "Deuteronômio 25-27",
+   "en": "Deuteronomy 25-27",
+   "es": "Deuteronomio 25-27"
+  },
+  "ref": "Deuteronômio 25-27",
+  "extra": {
+   "pt": "Salmos 56",
+   "en": "Psalms 56",
+   "es": "Salmos 56"
   },
   "tema": {
    "pt": "Graça",
@@ -1046,11 +1667,22 @@
  },
  {
   "dia": 56,
-  "ref": "Deuteronomy 27",
+  "capitulos": [
+   "DEU:28",
+   "DEU:29",
+   "DEU:30",
+   "PSA:57"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 27",
-   "en": "Deuteronomy 27",
-   "es": "Deuteronomio 27"
+   "pt": "Deuteronômio 28-30",
+   "en": "Deuteronomy 28-30",
+   "es": "Deuteronomio 28-30"
+  },
+  "ref": "Deuteronômio 28-30",
+  "extra": {
+   "pt": "Salmos 57",
+   "en": "Psalms 57",
+   "es": "Salmos 57"
   },
   "tema": {
    "pt": "Paciência",
@@ -1065,11 +1697,23 @@
  },
  {
   "dia": 57,
-  "ref": "Deuteronomy 30",
+  "capitulos": [
+   "DEU:31",
+   "DEU:32",
+   "DEU:33",
+   "DEU:34",
+   "PSA:58"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 30",
-   "en": "Deuteronomy 30",
-   "es": "Deuteronomio 30"
+   "pt": "Deuteronômio 31-34",
+   "en": "Deuteronomy 31-34",
+   "es": "Deuteronomio 31-34"
+  },
+  "ref": "Deuteronômio 31-34",
+  "extra": {
+   "pt": "Salmos 58",
+   "en": "Psalms 58",
+   "es": "Salmos 58"
   },
   "tema": {
    "pt": "Obediência",
@@ -1084,11 +1728,23 @@
  },
  {
   "dia": 58,
-  "ref": "Deuteronomy 33",
+  "capitulos": [
+   "JOS:1",
+   "JOS:2",
+   "JOS:3",
+   "JOS:4",
+   "PSA:59"
+  ],
   "titulo": {
-   "pt": "Deuteronômio 33",
-   "en": "Deuteronomy 33",
-   "es": "Deuteronomio 33"
+   "pt": "Josué 1-4",
+   "en": "Joshua 1-4",
+   "es": "Josué 1-4"
+  },
+  "ref": "Josué 1-4",
+  "extra": {
+   "pt": "Salmos 59",
+   "en": "Psalms 59",
+   "es": "Salmos 59"
   },
   "tema": {
    "pt": "Presença",
@@ -1103,11 +1759,29 @@
  },
  {
   "dia": 59,
-  "ref": "Joshua 2",
+  "capitulos": [
+   "JOS:5",
+   "JOS:6",
+   "JOS:7",
+   "JOS:8",
+   "JOS:9",
+   "JOS:10",
+   "JOS:11",
+   "JOS:12",
+   "JOS:13",
+   "PSA:60",
+   "PSA:61"
+  ],
   "titulo": {
-   "pt": "Josué 2",
-   "en": "Joshua 2",
-   "es": "Josué 2"
+   "pt": "Josué 5-13",
+   "en": "Joshua 5-13",
+   "es": "Josué 5-13"
+  },
+  "ref": "Josué 5-13",
+  "extra": {
+   "pt": "Salmos 60-61",
+   "en": "Psalms 60-61",
+   "es": "Salmos 60-61"
   },
   "tema": {
    "pt": "Esperança",
@@ -1122,11 +1796,23 @@
  },
  {
   "dia": 60,
-  "ref": "Joshua 6",
+  "capitulos": [
+   "JOS:14",
+   "JOS:15",
+   "JOS:16",
+   "JOS:17",
+   "PSA:62"
+  ],
   "titulo": {
-   "pt": "Josué 6",
-   "en": "Joshua 6",
-   "es": "Josué 6"
+   "pt": "Josué 14-17",
+   "en": "Joshua 14-17",
+   "es": "Josué 14-17"
+  },
+  "ref": "Josué 14-17",
+  "extra": {
+   "pt": "Salmos 62",
+   "en": "Psalms 62",
+   "es": "Salmos 62"
   },
   "tema": {
    "pt": "Providência",
@@ -1141,11 +1827,22 @@
  },
  {
   "dia": 61,
-  "ref": "Joshua 9",
+  "capitulos": [
+   "JOS:18",
+   "JOS:19",
+   "JOS:20",
+   "PSA:63"
+  ],
   "titulo": {
-   "pt": "Josué 9",
-   "en": "Joshua 9",
-   "es": "Josué 9"
+   "pt": "Josué 18-20",
+   "en": "Joshua 18-20",
+   "es": "Josué 18-20"
+  },
+  "ref": "Josué 18-20",
+  "extra": {
+   "pt": "Salmos 63",
+   "en": "Psalms 63",
+   "es": "Salmos 63"
   },
   "tema": {
    "pt": "Amor",
@@ -1160,11 +1857,23 @@
  },
  {
   "dia": 62,
-  "ref": "Joshua 12",
+  "capitulos": [
+   "JOS:21",
+   "JOS:22",
+   "JOS:23",
+   "JOS:24",
+   "PSA:64"
+  ],
   "titulo": {
-   "pt": "Josué 12",
-   "en": "Joshua 12",
-   "es": "Josué 12"
+   "pt": "Josué 21-24",
+   "en": "Joshua 21-24",
+   "es": "Josué 21-24"
+  },
+  "ref": "Josué 21-24",
+  "extra": {
+   "pt": "Salmos 64",
+   "en": "Psalms 64",
+   "es": "Salmos 64"
   },
   "tema": {
    "pt": "Humildade",
@@ -1179,11 +1888,22 @@
  },
  {
   "dia": 63,
-  "ref": "Joshua 15",
+  "capitulos": [
+   "JDG:1",
+   "JDG:2",
+   "JDG:3",
+   "PSA:65"
+  ],
   "titulo": {
-   "pt": "Josué 15",
-   "en": "Joshua 15",
-   "es": "Josué 15"
+   "pt": "Juízes 1-3",
+   "en": "Judges 1-3",
+   "es": "Jueces 1-3"
+  },
+  "ref": "Juízes 1-3",
+  "extra": {
+   "pt": "Salmos 65",
+   "en": "Psalms 65",
+   "es": "Salmos 65"
   },
   "tema": {
    "pt": "Fé",
@@ -1198,11 +1918,22 @@
  },
  {
   "dia": 64,
-  "ref": "Joshua 19",
+  "capitulos": [
+   "JDG:4",
+   "JDG:5",
+   "JDG:6",
+   "PSA:66"
+  ],
   "titulo": {
-   "pt": "Josué 19",
-   "en": "Joshua 19",
-   "es": "Josué 19"
+   "pt": "Juízes 4-6",
+   "en": "Judges 4-6",
+   "es": "Jueces 4-6"
+  },
+  "ref": "Juízes 4-6",
+  "extra": {
+   "pt": "Salmos 66",
+   "en": "Psalms 66",
+   "es": "Salmos 66"
   },
   "tema": {
    "pt": "Humildade",
@@ -1217,11 +1948,22 @@
  },
  {
   "dia": 65,
-  "ref": "Joshua 22",
+  "capitulos": [
+   "JDG:7",
+   "JDG:8",
+   "JDG:9",
+   "PSA:67"
+  ],
   "titulo": {
-   "pt": "Josué 22",
-   "en": "Joshua 22",
-   "es": "Josué 22"
+   "pt": "Juízes 7-9",
+   "en": "Judges 7-9",
+   "es": "Jueces 7-9"
+  },
+  "ref": "Juízes 7-9",
+  "extra": {
+   "pt": "Salmos 67",
+   "en": "Psalms 67",
+   "es": "Salmos 67"
   },
   "tema": {
    "pt": "Providência",
@@ -1236,11 +1978,22 @@
  },
  {
   "dia": 66,
-  "ref": "Judges 1",
+  "capitulos": [
+   "JDG:10",
+   "JDG:11",
+   "JDG:12",
+   "PSA:68"
+  ],
   "titulo": {
-   "pt": "Juízes 1",
-   "en": "Judges 1",
-   "es": "Jueces 1"
+   "pt": "Juízes 10-12",
+   "en": "Judges 10-12",
+   "es": "Jueces 10-12"
+  },
+  "ref": "Juízes 10-12",
+  "extra": {
+   "pt": "Salmos 68",
+   "en": "Psalms 68",
+   "es": "Salmos 68"
   },
   "tema": {
    "pt": "Providência",
@@ -1255,11 +2008,22 @@
  },
  {
   "dia": 67,
-  "ref": "Judges 4",
+  "capitulos": [
+   "JDG:13",
+   "JDG:14",
+   "JDG:15",
+   "PSA:69"
+  ],
   "titulo": {
-   "pt": "Juízes 4",
-   "en": "Judges 4",
-   "es": "Jueces 4"
+   "pt": "Juízes 13-15",
+   "en": "Judges 13-15",
+   "es": "Jueces 13-15"
+  },
+  "ref": "Juízes 13-15",
+  "extra": {
+   "pt": "Salmos 69",
+   "en": "Psalms 69",
+   "es": "Salmos 69"
   },
   "tema": {
    "pt": "Perdão",
@@ -1274,11 +2038,22 @@
  },
  {
   "dia": 68,
-  "ref": "Judges 8",
+  "capitulos": [
+   "JDG:16",
+   "JDG:17",
+   "JDG:18",
+   "PSA:70"
+  ],
   "titulo": {
-   "pt": "Juízes 8",
-   "en": "Judges 8",
-   "es": "Jueces 8"
+   "pt": "Juízes 16-18",
+   "en": "Judges 16-18",
+   "es": "Jueces 16-18"
+  },
+  "ref": "Juízes 16-18",
+  "extra": {
+   "pt": "Salmos 70",
+   "en": "Psalms 70",
+   "es": "Salmos 70"
   },
   "tema": {
    "pt": "Perdão",
@@ -1293,11 +2068,22 @@
  },
  {
   "dia": 69,
-  "ref": "Judges 11",
+  "capitulos": [
+   "JDG:19",
+   "JDG:20",
+   "JDG:21",
+   "PSA:71"
+  ],
   "titulo": {
-   "pt": "Juízes 11",
-   "en": "Judges 11",
-   "es": "Jueces 11"
+   "pt": "Juízes 19-21",
+   "en": "Judges 19-21",
+   "es": "Jueces 19-21"
+  },
+  "ref": "Juízes 19-21",
+  "extra": {
+   "pt": "Salmos 71",
+   "en": "Psalms 71",
+   "es": "Salmos 71"
   },
   "tema": {
    "pt": "Vida",
@@ -1312,11 +2098,23 @@
  },
  {
   "dia": 70,
-  "ref": "Judges 14",
+  "capitulos": [
+   "RUT:1",
+   "RUT:2",
+   "RUT:3",
+   "RUT:4",
+   "PSA:72"
+  ],
   "titulo": {
-   "pt": "Juízes 14",
-   "en": "Judges 14",
-   "es": "Jueces 14"
+   "pt": "Rute 1-4",
+   "en": "Ruth 1-4",
+   "es": "Rut 1-4"
+  },
+  "ref": "Rute 1-4",
+  "extra": {
+   "pt": "Salmos 72",
+   "en": "Psalms 72",
+   "es": "Salmos 72"
   },
   "tema": {
    "pt": "Amor",
@@ -1331,11 +2129,22 @@
  },
  {
   "dia": 71,
-  "ref": "Judges 18",
+  "capitulos": [
+   "1SA:1",
+   "1SA:2",
+   "1SA:3",
+   "PSA:73"
+  ],
   "titulo": {
-   "pt": "Juízes 18",
-   "en": "Judges 18",
-   "es": "Jueces 18"
+   "pt": "1 Samuel 1-3",
+   "en": "1 Samuel 1-3",
+   "es": "1 Samuel 1-3"
+  },
+  "ref": "1 Samuel 1-3",
+  "extra": {
+   "pt": "Salmos 73",
+   "en": "Psalms 73",
+   "es": "Salmos 73"
   },
   "tema": {
    "pt": "Poder",
@@ -1350,11 +2159,22 @@
  },
  {
   "dia": 72,
-  "ref": "Judges 21",
+  "capitulos": [
+   "1SA:4",
+   "1SA:5",
+   "1SA:6",
+   "PSA:74"
+  ],
   "titulo": {
-   "pt": "Juízes 21",
-   "en": "Judges 21",
-   "es": "Jueces 21"
+   "pt": "1 Samuel 4-6",
+   "en": "1 Samuel 4-6",
+   "es": "1 Samuel 4-6"
+  },
+  "ref": "1 Samuel 4-6",
+  "extra": {
+   "pt": "Salmos 74",
+   "en": "Psalms 74",
+   "es": "Salmos 74"
   },
   "tema": {
    "pt": "Amor",
@@ -1369,11 +2189,22 @@
  },
  {
   "dia": 73,
-  "ref": "Ruth 3",
+  "capitulos": [
+   "1SA:7",
+   "1SA:8",
+   "1SA:9",
+   "PSA:75"
+  ],
   "titulo": {
-   "pt": "Rute 3",
-   "en": "Ruth 3",
-   "es": "Rut 3"
+   "pt": "1 Samuel 7-9",
+   "en": "1 Samuel 7-9",
+   "es": "1 Samuel 7-9"
+  },
+  "ref": "1 Samuel 7-9",
+  "extra": {
+   "pt": "Salmos 75",
+   "en": "Psalms 75",
+   "es": "Salmos 75"
   },
   "tema": {
    "pt": "Paz",
@@ -1388,11 +2219,22 @@
  },
  {
   "dia": 74,
-  "ref": "1 Samuel 2",
+  "capitulos": [
+   "1SA:10",
+   "1SA:11",
+   "1SA:12",
+   "PSA:76"
+  ],
   "titulo": {
-   "pt": "1 Samuel 2",
-   "en": "1 Samuel 2",
-   "es": "1 Samuel 2"
+   "pt": "1 Samuel 10-12",
+   "en": "1 Samuel 10-12",
+   "es": "1 Samuel 10-12"
+  },
+  "ref": "1 Samuel 10-12",
+  "extra": {
+   "pt": "Salmos 76",
+   "en": "Psalms 76",
+   "es": "Salmos 76"
   },
   "tema": {
    "pt": "Oração",
@@ -1407,11 +2249,22 @@
  },
  {
   "dia": 75,
-  "ref": "1 Samuel 6",
+  "capitulos": [
+   "1SA:13",
+   "1SA:14",
+   "1SA:15",
+   "PSA:77"
+  ],
   "titulo": {
-   "pt": "1 Samuel 6",
-   "en": "1 Samuel 6",
-   "es": "1 Samuel 6"
+   "pt": "1 Samuel 13-15",
+   "en": "1 Samuel 13-15",
+   "es": "1 Samuel 13-15"
+  },
+  "ref": "1 Samuel 13-15",
+  "extra": {
+   "pt": "Salmos 77",
+   "en": "Psalms 77",
+   "es": "Salmos 77"
   },
   "tema": {
    "pt": "Paz",
@@ -1426,11 +2279,22 @@
  },
  {
   "dia": 76,
-  "ref": "1 Samuel 9",
+  "capitulos": [
+   "1SA:16",
+   "1SA:17",
+   "1SA:18",
+   "PSA:78"
+  ],
   "titulo": {
-   "pt": "1 Samuel 9",
-   "en": "1 Samuel 9",
-   "es": "1 Samuel 9"
+   "pt": "1 Samuel 16-18",
+   "en": "1 Samuel 16-18",
+   "es": "1 Samuel 16-18"
+  },
+  "ref": "1 Samuel 16-18",
+  "extra": {
+   "pt": "Salmos 78",
+   "en": "Psalms 78",
+   "es": "Salmos 78"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -1445,11 +2309,22 @@
  },
  {
   "dia": 77,
-  "ref": "1 Samuel 12",
+  "capitulos": [
+   "1SA:19",
+   "1SA:20",
+   "1SA:21",
+   "PSA:78"
+  ],
   "titulo": {
-   "pt": "1 Samuel 12",
-   "en": "1 Samuel 12",
-   "es": "1 Samuel 12"
+   "pt": "1 Samuel 19-21",
+   "en": "1 Samuel 19-21",
+   "es": "1 Samuel 19-21"
+  },
+  "ref": "1 Samuel 19-21",
+  "extra": {
+   "pt": "Salmos 78",
+   "en": "Psalms 78",
+   "es": "Salmos 78"
   },
   "tema": {
    "pt": "Poder",
@@ -1464,11 +2339,22 @@
  },
  {
   "dia": 78,
-  "ref": "1 Samuel 15",
+  "capitulos": [
+   "1SA:22",
+   "1SA:23",
+   "1SA:24",
+   "PSA:79"
+  ],
   "titulo": {
-   "pt": "1 Samuel 15",
-   "en": "1 Samuel 15",
-   "es": "1 Samuel 15"
+   "pt": "1 Samuel 22-24",
+   "en": "1 Samuel 22-24",
+   "es": "1 Samuel 22-24"
+  },
+  "ref": "1 Samuel 22-24",
+  "extra": {
+   "pt": "Salmos 79",
+   "en": "Psalms 79",
+   "es": "Salmos 79"
   },
   "tema": {
    "pt": "Oração",
@@ -1483,11 +2369,22 @@
  },
  {
   "dia": 79,
-  "ref": "1 Samuel 19",
+  "capitulos": [
+   "1SA:25",
+   "1SA:26",
+   "1SA:27",
+   "PSA:80"
+  ],
   "titulo": {
-   "pt": "1 Samuel 19",
-   "en": "1 Samuel 19",
-   "es": "1 Samuel 19"
+   "pt": "1 Samuel 25-27",
+   "en": "1 Samuel 25-27",
+   "es": "1 Samuel 25-27"
+  },
+  "ref": "1 Samuel 25-27",
+  "extra": {
+   "pt": "Salmo 80",
+   "en": "Psalms 80",
+   "es": "Salmos 80"
   },
   "tema": {
    "pt": "Presença",
@@ -1502,11 +2399,23 @@
  },
  {
   "dia": 80,
-  "ref": "1 Samuel 22",
+  "capitulos": [
+   "1SA:28",
+   "1SA:29",
+   "1SA:30",
+   "1SA:31",
+   "PSA:81"
+  ],
   "titulo": {
-   "pt": "1 Samuel 22",
-   "en": "1 Samuel 22",
-   "es": "1 Samuel 22"
+   "pt": "1 Samuel 28-31",
+   "en": "1 Samuel 28-31",
+   "es": "1 Samuel 28-31"
+  },
+  "ref": "1 Samuel 28-31",
+  "extra": {
+   "pt": "Salmo 81",
+   "en": "Psalms 81",
+   "es": "Salmos 81"
   },
   "tema": {
    "pt": "Esperança",
@@ -1521,11 +2430,22 @@
  },
  {
   "dia": 81,
-  "ref": "1 Samuel 25",
+  "capitulos": [
+   "2SA:1",
+   "2SA:2",
+   "2SA:3",
+   "PSA:82"
+  ],
   "titulo": {
-   "pt": "1 Samuel 25",
-   "en": "1 Samuel 25",
-   "es": "1 Samuel 25"
+   "pt": "2 Samuel 1-3",
+   "en": "2 Samuel 1-3",
+   "es": "2 Samuel 1-3"
+  },
+  "ref": "2 Samuel 1-3",
+  "extra": {
+   "pt": "Salmo 82",
+   "en": "Psalms 82",
+   "es": "Salmos 82"
   },
   "tema": {
    "pt": "Oração",
@@ -1540,11 +2460,22 @@
  },
  {
   "dia": 82,
-  "ref": "1 Samuel 28",
+  "capitulos": [
+   "2SA:4",
+   "2SA:5",
+   "2SA:6",
+   "PSA:83"
+  ],
   "titulo": {
-   "pt": "1 Samuel 28",
-   "en": "1 Samuel 28",
-   "es": "1 Samuel 28"
+   "pt": "2 Samuel 4-6",
+   "en": "2 Samuel 4-6",
+   "es": "2 Samuel 4-6"
+  },
+  "ref": "2 Samuel 4-6",
+  "extra": {
+   "pt": "Salmo 83",
+   "en": "Psalms 83",
+   "es": "Salmos 83"
   },
   "tema": {
    "pt": "Presença",
@@ -1559,11 +2490,22 @@
  },
  {
   "dia": 83,
-  "ref": "2 Samuel 1",
+  "capitulos": [
+   "2SA:7",
+   "2SA:8",
+   "2SA:9",
+   "PSA:84"
+  ],
   "titulo": {
-   "pt": "2 Samuel 1",
-   "en": "2 Samuel 1",
-   "es": "2 Samuel 1"
+   "pt": "2 Samuel 7-9",
+   "en": "2 Samuel 7-9",
+   "es": "2 Samuel 7-9"
+  },
+  "ref": "2 Samuel 7-9",
+  "extra": {
+   "pt": "Salmo 84",
+   "en": "Psalms 84",
+   "es": "Salmos 84"
   },
   "tema": {
    "pt": "Perdão",
@@ -1578,11 +2520,22 @@
  },
  {
   "dia": 84,
-  "ref": "2 Samuel 4",
+  "capitulos": [
+   "2SA:10",
+   "2SA:11",
+   "2SA:12",
+   "PSA:85"
+  ],
   "titulo": {
-   "pt": "2 Samuel 4",
-   "en": "2 Samuel 4",
-   "es": "2 Samuel 4"
+   "pt": "2 Samuel 10-12",
+   "en": "2 Samuel 10-12",
+   "es": "2 Samuel 10-12"
+  },
+  "ref": "2 Samuel 10-12",
+  "extra": {
+   "pt": "Salmo 85",
+   "en": "Psalms 85",
+   "es": "Salmos 85"
   },
   "tema": {
    "pt": "Aliança",
@@ -1597,11 +2550,22 @@
  },
  {
   "dia": 85,
-  "ref": "2 Samuel 7",
+  "capitulos": [
+   "2SA:13",
+   "2SA:14",
+   "2SA:15",
+   "PSA:86"
+  ],
   "titulo": {
-   "pt": "2 Samuel 7",
-   "en": "2 Samuel 7",
-   "es": "2 Samuel 7"
+   "pt": "2 Samuel 13-15",
+   "en": "2 Samuel 13-15",
+   "es": "2 Samuel 13-15"
+  },
+  "ref": "2 Samuel 13-15",
+  "extra": {
+   "pt": "Salmo 86",
+   "en": "Psalms 86",
+   "es": "Salmos 86"
   },
   "tema": {
    "pt": "Louvor",
@@ -1616,11 +2580,22 @@
  },
  {
   "dia": 86,
-  "ref": "2 Samuel 10",
+  "capitulos": [
+   "2SA:16",
+   "2SA:17",
+   "2SA:18",
+   "PSA:87"
+  ],
   "titulo": {
-   "pt": "2 Samuel 10",
-   "en": "2 Samuel 10",
-   "es": "2 Samuel 10"
+   "pt": "2 Samuel 16-18",
+   "en": "2 Samuel 16-18",
+   "es": "2 Samuel 16-18"
+  },
+  "ref": "2 Samuel 16-18",
+  "extra": {
+   "pt": "Salmo 87",
+   "en": "Psalms 87",
+   "es": "Salmos 87"
   },
   "tema": {
    "pt": "Paciência",
@@ -1635,11 +2610,22 @@
  },
  {
   "dia": 87,
-  "ref": "2 Samuel 14",
+  "capitulos": [
+   "2SA:19",
+   "2SA:20",
+   "2SA:21",
+   "PSA:88"
+  ],
   "titulo": {
-   "pt": "2 Samuel 14",
-   "en": "2 Samuel 14",
-   "es": "2 Samuel 14"
+   "pt": "2 Samuel 19-21",
+   "en": "2 Samuel 19-21",
+   "es": "2 Samuel 19-21"
+  },
+  "ref": "2 Samuel 19-21",
+  "extra": {
+   "pt": "Salmo 88",
+   "en": "Psalms 88",
+   "es": "Salmos 88"
   },
   "tema": {
    "pt": "Perdão",
@@ -1654,11 +2640,22 @@
  },
  {
   "dia": 88,
-  "ref": "2 Samuel 17",
+  "capitulos": [
+   "2SA:22",
+   "2SA:23",
+   "2SA:24",
+   "PSA:89"
+  ],
   "titulo": {
-   "pt": "2 Samuel 17",
-   "en": "2 Samuel 17",
-   "es": "2 Samuel 17"
+   "pt": "2 Samuel 22-24",
+   "en": "2 Samuel 22-24",
+   "es": "2 Samuel 22-24"
+  },
+  "ref": "2 Samuel 22-24",
+  "extra": {
+   "pt": "Salmo 89",
+   "en": "Psalms 89",
+   "es": "Salmos 89"
   },
   "tema": {
    "pt": "Criação",
@@ -1673,11 +2670,22 @@
  },
  {
   "dia": 89,
-  "ref": "2 Samuel 20",
+  "capitulos": [
+   "1KI:1",
+   "1KI:2",
+   "1KI:3",
+   "PSA:90"
+  ],
   "titulo": {
-   "pt": "2 Samuel 20",
-   "en": "2 Samuel 20",
-   "es": "2 Samuel 20"
+   "pt": "1 Reis 1-3",
+   "en": "1 Kings 1-3",
+   "es": "1 Reyes 1-3"
+  },
+  "ref": "1 Reis 1-3",
+  "extra": {
+   "pt": "Salmo 90",
+   "en": "Psalms 90",
+   "es": "Salmos 90"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -1692,11 +2700,22 @@
  },
  {
   "dia": 90,
-  "ref": "2 Samuel 23",
+  "capitulos": [
+   "1KI:4",
+   "1KI:5",
+   "1KI:6",
+   "PSA:91"
+  ],
   "titulo": {
-   "pt": "2 Samuel 23",
-   "en": "2 Samuel 23",
-   "es": "2 Samuel 23"
+   "pt": "1 Reis 4-6",
+   "en": "1 Kings 4-6",
+   "es": "1 Reyes 4-6"
+  },
+  "ref": "1 Reis 4-6",
+  "extra": {
+   "pt": "Salmo 91",
+   "en": "Psalms 91",
+   "es": "Salmos 91"
   },
   "tema": {
    "pt": "Humildade",
@@ -1711,11 +2730,22 @@
  },
  {
   "dia": 91,
-  "ref": "1 Kings 3",
+  "capitulos": [
+   "1KI:7",
+   "1KI:8",
+   "1KI:9",
+   "PSA:92"
+  ],
   "titulo": {
-   "pt": "1 Reis 3",
-   "en": "1 Kings 3",
-   "es": "1 Reyes 3"
+   "pt": "1 Reis 7-9",
+   "en": "1 Kings 7-9",
+   "es": "1 Reyes 7-9"
+  },
+  "ref": "1 Reis 7-9",
+  "extra": {
+   "pt": "Salmos 92",
+   "en": "Psalms 92",
+   "es": "Salmos 92"
   },
   "tema": {
    "pt": "Paciência",
@@ -1730,11 +2760,22 @@
  },
  {
   "dia": 92,
-  "ref": "1 Kings 6",
+  "capitulos": [
+   "1KI:10",
+   "1KI:11",
+   "1KI:12",
+   "PSA:93"
+  ],
   "titulo": {
-   "pt": "1 Reis 6",
-   "en": "1 Kings 6",
-   "es": "1 Reyes 6"
+   "pt": "1 Reis 10-12",
+   "en": "1 Kings 10-12",
+   "es": "1 Reyes 10-12"
+  },
+  "ref": "1 Reis 10-12",
+  "extra": {
+   "pt": "Salmos 93",
+   "en": "Psalms 93",
+   "es": "Salmos 93"
   },
   "tema": {
    "pt": "Justiça",
@@ -1749,11 +2790,22 @@
  },
  {
   "dia": 93,
-  "ref": "1 Kings 9",
+  "capitulos": [
+   "1KI:13",
+   "1KI:14",
+   "1KI:15",
+   "PSA:94"
+  ],
   "titulo": {
-   "pt": "1 Reis 9",
-   "en": "1 Kings 9",
-   "es": "1 Reyes 9"
+   "pt": "1 Reis 13-15",
+   "en": "1 Kings 13-15",
+   "es": "1 Reyes 13-15"
+  },
+  "ref": "1 Reis 13-15",
+  "extra": {
+   "pt": "Salmos 94",
+   "en": "Psalms 94",
+   "es": "Salmos 94"
   },
   "tema": {
    "pt": "Perdão",
@@ -1768,11 +2820,22 @@
  },
  {
   "dia": 94,
-  "ref": "1 Kings 12",
+  "capitulos": [
+   "1KI:16",
+   "1KI:17",
+   "1KI:18",
+   "PSA:95"
+  ],
   "titulo": {
-   "pt": "1 Reis 12",
-   "en": "1 Kings 12",
-   "es": "1 Reyes 12"
+   "pt": "1 Reis 16-18",
+   "en": "1 Kings 16-18",
+   "es": "1 Reyes 16-18"
+  },
+  "ref": "1 Reis 16-18",
+  "extra": {
+   "pt": "Salmos 95",
+   "en": "Psalms 95",
+   "es": "Salmos 95"
   },
   "tema": {
    "pt": "Justiça",
@@ -1787,11 +2850,22 @@
  },
  {
   "dia": 95,
-  "ref": "1 Kings 16",
+  "capitulos": [
+   "1KI:19",
+   "1KI:20",
+   "1KI:21",
+   "PSA:96"
+  ],
   "titulo": {
-   "pt": "1 Reis 16",
-   "en": "1 Kings 16",
-   "es": "1 Reyes 16"
+   "pt": "1 Reis 19-21",
+   "en": "1 Kings 19-21",
+   "es": "1 Reyes 19-21"
+  },
+  "ref": "1 Reis 19-21",
+  "extra": {
+   "pt": "Salmos 96",
+   "en": "Psalms 96",
+   "es": "Salmos 96"
   },
   "tema": {
    "pt": "Graça",
@@ -1806,11 +2880,21 @@
  },
  {
   "dia": 96,
-  "ref": "1 Kings 19",
+  "capitulos": [
+   "1KI:22",
+   "2KI:1",
+   "PSA:97"
+  ],
   "titulo": {
-   "pt": "1 Reis 19",
-   "en": "1 Kings 19",
-   "es": "1 Reyes 19"
+   "pt": "1 Reis 22 2 Reis 1",
+   "en": "1 Kings 22",
+   "es": "1 Reyes 22"
+  },
+  "ref": "1 Reis 22 2 Reis 1",
+  "extra": {
+   "pt": "Salmos 97",
+   "en": "Psalms 97",
+   "es": "Salmos 97"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -1825,11 +2909,22 @@
  },
  {
   "dia": 97,
-  "ref": "1 Kings 22",
+  "capitulos": [
+   "2KI:2",
+   "2KI:3",
+   "2KI:4",
+   "PSA:98"
+  ],
   "titulo": {
-   "pt": "1 Reis 22",
-   "en": "1 Kings 22",
-   "es": "1 Reyes 22"
+   "pt": "2 Reis 2-4",
+   "en": "2 Kings 2-4",
+   "es": "2 Reyes 2-4"
+  },
+  "ref": "2 Reis 2-4",
+  "extra": {
+   "pt": "Salmos 98",
+   "en": "Psalms 98",
+   "es": "Salmos 98"
   },
   "tema": {
    "pt": "Graça",
@@ -1844,11 +2939,22 @@
  },
  {
   "dia": 98,
-  "ref": "2 Kings 3",
+  "capitulos": [
+   "2KI:5",
+   "2KI:6",
+   "2KI:7",
+   "PSA:99"
+  ],
   "titulo": {
-   "pt": "2 Reis 3",
-   "en": "2 Kings 3",
-   "es": "2 Reyes 3"
+   "pt": "2 Reis 5-7",
+   "en": "2 Kings 5-7",
+   "es": "2 Reyes 5-7"
+  },
+  "ref": "2 Reis 5-7",
+  "extra": {
+   "pt": "Salmos 99",
+   "en": "Psalms 99",
+   "es": "Salmos 99"
   },
   "tema": {
    "pt": "Louvor",
@@ -1863,11 +2969,22 @@
  },
  {
   "dia": 99,
-  "ref": "2 Kings 7",
+  "capitulos": [
+   "2KI:8",
+   "2KI:9",
+   "2KI:10",
+   "PSA:100"
+  ],
   "titulo": {
-   "pt": "2 Reis 7",
-   "en": "2 Kings 7",
-   "es": "2 Reyes 7"
+   "pt": "2 Reis 8-10",
+   "en": "2 Kings 8-10",
+   "es": "2 Reyes 8-10"
+  },
+  "ref": "2 Reis 8-10",
+  "extra": {
+   "pt": "Salmos 100",
+   "en": "Psalms 100",
+   "es": "Salmos 100"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -1882,11 +2999,22 @@
  },
  {
   "dia": 100,
-  "ref": "2 Kings 10",
+  "capitulos": [
+   "2KI:11",
+   "2KI:12",
+   "2KI:13",
+   "PSA:101"
+  ],
   "titulo": {
-   "pt": "2 Reis 10",
-   "en": "2 Kings 10",
-   "es": "2 Reyes 10"
+   "pt": "2 Reis 11-13",
+   "en": "2 Kings 11-13",
+   "es": "2 Reyes 11-13"
+  },
+  "ref": "2 Reis 11-13",
+  "extra": {
+   "pt": "Salmos 101",
+   "en": "Psalms 101",
+   "es": "Salmos 101"
   },
   "tema": {
    "pt": "Louvor",
@@ -1901,11 +3029,22 @@
  },
  {
   "dia": 101,
-  "ref": "2 Kings 13",
+  "capitulos": [
+   "2KI:14",
+   "2KI:15",
+   "2KI:16",
+   "PSA:102"
+  ],
   "titulo": {
-   "pt": "2 Reis 13",
-   "en": "2 Kings 13",
-   "es": "2 Reyes 13"
+   "pt": "2 Reis 14-16",
+   "en": "2 Kings 14-16",
+   "es": "2 Reyes 14-16"
+  },
+  "ref": "2 Reis 14-16",
+  "extra": {
+   "pt": "Salmos 102",
+   "en": "Psalms 102",
+   "es": "Salmos 102"
   },
   "tema": {
    "pt": "Humildade",
@@ -1920,11 +3059,22 @@
  },
  {
   "dia": 102,
-  "ref": "2 Kings 17",
+  "capitulos": [
+   "2KI:17",
+   "2KI:18",
+   "2KI:19",
+   "PSA:103"
+  ],
   "titulo": {
-   "pt": "2 Reis 17",
-   "en": "2 Kings 17",
-   "es": "2 Reyes 17"
+   "pt": "2 Reis 17-19",
+   "en": "2 Kings 17-19",
+   "es": "2 Reyes 17-19"
+  },
+  "ref": "2 Reis 17-19",
+  "extra": {
+   "pt": "Salmos 103",
+   "en": "Psalms 103",
+   "es": "Salmos 103"
   },
   "tema": {
    "pt": "Fé",
@@ -1939,11 +3089,22 @@
  },
  {
   "dia": 103,
-  "ref": "2 Kings 20",
+  "capitulos": [
+   "2KI:20",
+   "2KI:21",
+   "2KI:22",
+   "PSA:104"
+  ],
   "titulo": {
-   "pt": "2 Reis 20",
-   "en": "2 Kings 20",
-   "es": "2 Reyes 20"
+   "pt": "2 Reis 20-22",
+   "en": "2 Kings 20-22",
+   "es": "2 Reyes 20-22"
+  },
+  "ref": "2 Reis 20-22",
+  "extra": {
+   "pt": "Salmos 104",
+   "en": "Psalms 104",
+   "es": "Salmos 104"
   },
   "tema": {
    "pt": "Poder",
@@ -1958,11 +3119,22 @@
  },
  {
   "dia": 104,
-  "ref": "2 Kings 23",
+  "capitulos": [
+   "2KI:23",
+   "2KI:24",
+   "2KI:25",
+   "PSA:105"
+  ],
   "titulo": {
-   "pt": "2 Reis 23",
-   "en": "2 Kings 23",
-   "es": "2 Reyes 23"
+   "pt": "2 Reis 23-25",
+   "en": "2 Kings 23-25",
+   "es": "2 Reyes 23-25"
+  },
+  "ref": "2 Reis 23-25",
+  "extra": {
+   "pt": "Salmos 105",
+   "en": "Psalms 105",
+   "es": "Salmos 105"
   },
   "tema": {
    "pt": "Paz",
@@ -1977,11 +3149,22 @@
  },
  {
   "dia": 105,
-  "ref": "1 Chronicles 1",
+  "capitulos": [
+   "1CH:1",
+   "1CH:2",
+   "1CH:3",
+   "PSA:106"
+  ],
   "titulo": {
-   "pt": "1 Crônicas 1",
-   "en": "1 Chronicles 1",
-   "es": "1 Crónicas 1"
+   "pt": "1 Crônicas 1-3",
+   "en": "1 Chronicles 1-3",
+   "es": "1 Crónicas 1-3"
+  },
+  "ref": "1 Crônicas 1-3",
+  "extra": {
+   "pt": "Salmos 106",
+   "en": "Psalms 106",
+   "es": "Salmos 106"
   },
   "tema": {
    "pt": "Esperança",
@@ -1996,11 +3179,22 @@
  },
  {
   "dia": 106,
-  "ref": "1 Chronicles 5",
+  "capitulos": [
+   "1CH:4",
+   "1CH:5",
+   "1CH:6",
+   "PSA:107"
+  ],
   "titulo": {
-   "pt": "1 Crônicas 5",
-   "en": "1 Chronicles 5",
-   "es": "1 Crónicas 5"
+   "pt": "1 Crônicas 4-6",
+   "en": "1 Chronicles 4-6",
+   "es": "1 Crónicas 4-6"
+  },
+  "ref": "1 Crônicas 4-6",
+  "extra": {
+   "pt": "Salmos 107",
+   "en": "Psalms 107",
+   "es": "Salmos 107"
   },
   "tema": {
    "pt": "Perdão",
@@ -2015,11 +3209,22 @@
  },
  {
   "dia": 107,
-  "ref": "1 Chronicles 8",
+  "capitulos": [
+   "1CH:7",
+   "1CH:8",
+   "1CH:9",
+   "PSA:108"
+  ],
   "titulo": {
-   "pt": "1 Crônicas 8",
-   "en": "1 Chronicles 8",
-   "es": "1 Crónicas 8"
+   "pt": "1 Crônicas 7-9",
+   "en": "1 Chronicles 7-9",
+   "es": "1 Crónicas 7-9"
+  },
+  "ref": "1 Crônicas 7-9",
+  "extra": {
+   "pt": "Salmos 108",
+   "en": "Psalms 108",
+   "es": "Salmos 108"
   },
   "tema": {
    "pt": "Vida",
@@ -2034,11 +3239,22 @@
  },
  {
   "dia": 108,
-  "ref": "1 Chronicles 11",
+  "capitulos": [
+   "1CH:10",
+   "1CH:11",
+   "1CH:12",
+   "PSA:109"
+  ],
   "titulo": {
-   "pt": "1 Crônicas 11",
-   "en": "1 Chronicles 11",
-   "es": "1 Crónicas 11"
+   "pt": "1 Crônicas 10-12",
+   "en": "1 Chronicles 10-12",
+   "es": "1 Crónicas 10-12"
+  },
+  "ref": "1 Crônicas 10-12",
+  "extra": {
+   "pt": "Salmos 109",
+   "en": "Psalms 109",
+   "es": "Salmos 109"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -2053,11 +3269,22 @@
  },
  {
   "dia": 109,
-  "ref": "1 Chronicles 14",
+  "capitulos": [
+   "1CH:13",
+   "1CH:14",
+   "1CH:15",
+   "PSA:110"
+  ],
   "titulo": {
-   "pt": "1 Crônicas 14",
-   "en": "1 Chronicles 14",
-   "es": "1 Crónicas 14"
+   "pt": "1 Crônicas 13-15",
+   "en": "1 Chronicles 13-15",
+   "es": "1 Crónicas 13-15"
+  },
+  "ref": "1 Crônicas 13-15",
+  "extra": {
+   "pt": "Salmos 110",
+   "en": "Psalms 110",
+   "es": "Salmos 110"
   },
   "tema": {
    "pt": "Esperança",
@@ -2072,11 +3299,22 @@
  },
  {
   "dia": 110,
-  "ref": "1 Chronicles 18",
+  "capitulos": [
+   "1CH:16",
+   "1CH:17",
+   "1CH:18",
+   "PSA:111"
+  ],
   "titulo": {
-   "pt": "1 Crônicas 18",
-   "en": "1 Chronicles 18",
-   "es": "1 Crónicas 18"
+   "pt": "1 Crônicas 16-18",
+   "en": "1 Chronicles 16-18",
+   "es": "1 Crónicas 16-18"
+  },
+  "ref": "1 Crônicas 16-18",
+  "extra": {
+   "pt": "Salmos 111",
+   "en": "Psalms 111",
+   "es": "Salmos 111"
   },
   "tema": {
    "pt": "Aliança",
@@ -2091,11 +3329,22 @@
  },
  {
   "dia": 111,
-  "ref": "1 Chronicles 21",
+  "capitulos": [
+   "1CH:19",
+   "1CH:20",
+   "1CH:21",
+   "PSA:112"
+  ],
   "titulo": {
-   "pt": "1 Crônicas 21",
-   "en": "1 Chronicles 21",
-   "es": "1 Crónicas 21"
+   "pt": "1 Crônicas 19-21",
+   "en": "1 Chronicles 19-21",
+   "es": "1 Crónicas 19-21"
+  },
+  "ref": "1 Crônicas 19-21",
+  "extra": {
+   "pt": "Salmos 112",
+   "en": "Psalms 112",
+   "es": "Salmos 112"
   },
   "tema": {
    "pt": "Louvor",
@@ -2110,11 +3359,22 @@
  },
  {
   "dia": 112,
-  "ref": "1 Chronicles 24",
+  "capitulos": [
+   "1CH:22",
+   "1CH:23",
+   "1CH:24",
+   "PSA:113"
+  ],
   "titulo": {
-   "pt": "1 Crônicas 24",
-   "en": "1 Chronicles 24",
-   "es": "1 Crónicas 24"
+   "pt": "1 Crônicas 22-24",
+   "en": "1 Chronicles 22-24",
+   "es": "1 Crónicas 22-24"
+  },
+  "ref": "1 Crônicas 22-24",
+  "extra": {
+   "pt": "Salmos 113",
+   "en": "Psalms 113",
+   "es": "Salmos 113"
   },
   "tema": {
    "pt": "Louvor",
@@ -2129,11 +3389,22 @@
  },
  {
   "dia": 113,
-  "ref": "1 Chronicles 27",
+  "capitulos": [
+   "1CH:25",
+   "1CH:26",
+   "1CH:27",
+   "PSA:114"
+  ],
   "titulo": {
-   "pt": "1 Crônicas 27",
-   "en": "1 Chronicles 27",
-   "es": "1 Crónicas 27"
+   "pt": "1 Crônicas 25-27",
+   "en": "1 Chronicles 25-27",
+   "es": "1 Crónicas 25-27"
+  },
+  "ref": "1 Crônicas 25-27",
+  "extra": {
+   "pt": "Salmos 114",
+   "en": "Psalms 114",
+   "es": "Salmos 114"
   },
   "tema": {
    "pt": "Humildade",
@@ -2148,11 +3419,21 @@
  },
  {
   "dia": 114,
-  "ref": "2 Chronicles 2",
+  "capitulos": [
+   "1CH:28",
+   "1CH:29",
+   "PSA:115"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 2",
-   "en": "2 Chronicles 2",
-   "es": "2 Crónicas 2"
+   "pt": "1 Crônicas 28-29",
+   "en": "1 Chronicles 28-29",
+   "es": "1 Crónicas 28-29"
+  },
+  "ref": "1 Crônicas 28-29",
+  "extra": {
+   "pt": "Salmos 115",
+   "en": "Psalms 115",
+   "es": "Salmos 115"
   },
   "tema": {
    "pt": "Obediência",
@@ -2167,11 +3448,22 @@
  },
  {
   "dia": 115,
-  "ref": "2 Chronicles 5",
+  "capitulos": [
+   "2CH:1",
+   "2CH:2",
+   "2CH:3",
+   "PSA:116"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 5",
-   "en": "2 Chronicles 5",
-   "es": "2 Crónicas 5"
+   "pt": "2 Crônicas 1-3",
+   "en": "2 Chronicles 1-3",
+   "es": "2 Crónicas 1-3"
+  },
+  "ref": "2 Crônicas 1-3",
+  "extra": {
+   "pt": "Salmos 116",
+   "en": "Psalms 116",
+   "es": "Salmos 116"
   },
   "tema": {
    "pt": "Paz",
@@ -2186,11 +3478,22 @@
  },
  {
   "dia": 116,
-  "ref": "2 Chronicles 8",
+  "capitulos": [
+   "2CH:4",
+   "2CH:5",
+   "2CH:6",
+   "PSA:117"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 8",
-   "en": "2 Chronicles 8",
-   "es": "2 Crónicas 8"
+   "pt": "2 Crônicas 4-6",
+   "en": "2 Chronicles 4-6",
+   "es": "2 Crónicas 4-6"
+  },
+  "ref": "2 Crônicas 4-6",
+  "extra": {
+   "pt": "Salmos 117",
+   "en": "Psalms 117",
+   "es": "Salmos 117"
   },
   "tema": {
    "pt": "Amor",
@@ -2205,11 +3508,22 @@
  },
  {
   "dia": 117,
-  "ref": "2 Chronicles 11",
+  "capitulos": [
+   "2CH:7",
+   "2CH:8",
+   "2CH:9",
+   "PSA:118"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 11",
-   "en": "2 Chronicles 11",
-   "es": "2 Crónicas 11"
+   "pt": "2 Crônicas 7-9",
+   "en": "2 Chronicles 7-9",
+   "es": "2 Crónicas 7-9"
+  },
+  "ref": "2 Crônicas 7-9",
+  "extra": {
+   "pt": "Salmos 118",
+   "en": "Psalms 118",
+   "es": "Salmos 118"
   },
   "tema": {
    "pt": "Justiça",
@@ -2224,11 +3538,22 @@
  },
  {
   "dia": 118,
-  "ref": "2 Chronicles 15",
+  "capitulos": [
+   "2CH:10",
+   "2CH:11",
+   "2CH:12",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 15",
-   "en": "2 Chronicles 15",
-   "es": "2 Crónicas 15"
+   "pt": "2 Crônicas 10-12",
+   "en": "2 Chronicles 10-12",
+   "es": "2 Crónicas 10-12"
+  },
+  "ref": "2 Crônicas 10-12",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Justiça",
@@ -2243,11 +3568,22 @@
  },
  {
   "dia": 119,
-  "ref": "2 Chronicles 18",
+  "capitulos": [
+   "2CH:13",
+   "2CH:14",
+   "2CH:15",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 18",
-   "en": "2 Chronicles 18",
-   "es": "2 Crónicas 18"
+   "pt": "2 Crônicas 13-15",
+   "en": "2 Chronicles 13-15",
+   "es": "2 Crónicas 13-15"
+  },
+  "ref": "2 Crônicas 13-15",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Graça",
@@ -2262,11 +3598,22 @@
  },
  {
   "dia": 120,
-  "ref": "2 Chronicles 21",
+  "capitulos": [
+   "2CH:16",
+   "2CH:17",
+   "2CH:18",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 21",
-   "en": "2 Chronicles 21",
-   "es": "2 Crónicas 21"
+   "pt": "2 Crônicas 16-18",
+   "en": "2 Chronicles 16-18",
+   "es": "2 Crónicas 16-18"
+  },
+  "ref": "2 Crônicas 16-18",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Presença",
@@ -2281,11 +3628,22 @@
  },
  {
   "dia": 121,
-  "ref": "2 Chronicles 24",
+  "capitulos": [
+   "2CH:19",
+   "2CH:20",
+   "2CH:21",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 24",
-   "en": "2 Chronicles 24",
-   "es": "2 Crónicas 24"
+   "pt": "2 Crônicas 19-21",
+   "en": "2 Chronicles 19-21",
+   "es": "2 Crónicas 19-21"
+  },
+  "ref": "2 Crônicas 19-21",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Oração",
@@ -2300,11 +3658,22 @@
  },
  {
   "dia": 122,
-  "ref": "2 Chronicles 28",
+  "capitulos": [
+   "2CH:22",
+   "2CH:23",
+   "2CH:24",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 28",
-   "en": "2 Chronicles 28",
-   "es": "2 Crónicas 28"
+   "pt": "2 Crônicas 22-24",
+   "en": "2 Chronicles 22-24",
+   "es": "2 Crónicas 22-24"
+  },
+  "ref": "2 Crônicas 22-24",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Louvor",
@@ -2319,11 +3688,22 @@
  },
  {
   "dia": 123,
-  "ref": "2 Chronicles 31",
+  "capitulos": [
+   "2CH:25",
+   "2CH:26",
+   "2CH:27",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 31",
-   "en": "2 Chronicles 31",
-   "es": "2 Crónicas 31"
+   "pt": "2 Crônicas 25-27",
+   "en": "2 Chronicles 25-27",
+   "es": "2 Crónicas 25-27"
+  },
+  "ref": "2 Crônicas 25-27",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Oração",
@@ -2338,11 +3718,22 @@
  },
  {
   "dia": 124,
-  "ref": "2 Chronicles 34",
+  "capitulos": [
+   "2CH:28",
+   "2CH:29",
+   "2CH:30",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "2 Crônicas 34",
-   "en": "2 Chronicles 34",
-   "es": "2 Crónicas 34"
+   "pt": "2 Crônicas 28-30",
+   "en": "2 Chronicles 28-30",
+   "es": "2 Crónicas 28-30"
+  },
+  "ref": "2 Crônicas 28-30",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Poder",
@@ -2357,11 +3748,22 @@
  },
  {
   "dia": 125,
-  "ref": "Ezra 1",
+  "capitulos": [
+   "2CH:31",
+   "2CH:32",
+   "2CH:33",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "Esdras 1",
-   "en": "Ezra 1",
-   "es": "Esdras 1"
+   "pt": "2 Crônicas 31-33",
+   "en": "2 Chronicles 31-33",
+   "es": "2 Crónicas 31-33"
+  },
+  "ref": "2 Crônicas 31-33",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -2376,11 +3778,22 @@
  },
  {
   "dia": 126,
-  "ref": "Ezra 5",
+  "capitulos": [
+   "2CH:34",
+   "2CH:35",
+   "2CH:36",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "Esdras 5",
-   "en": "Ezra 5",
-   "es": "Esdras 5"
+   "pt": "2 Crônicas 34-36",
+   "en": "2 Chronicles 34-36",
+   "es": "2 Crónicas 34-36"
+  },
+  "ref": "2 Crônicas 34-36",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Obediência",
@@ -2395,11 +3808,22 @@
  },
  {
   "dia": 127,
-  "ref": "Ezra 8",
+  "capitulos": [
+   "EZR:1",
+   "EZR:2",
+   "EZR:3",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "Esdras 8",
-   "en": "Ezra 8",
-   "es": "Esdras 8"
+   "pt": "Esdras 1-3",
+   "en": "Ezra 1-3",
+   "es": "Esdras 1-3"
+  },
+  "ref": "Esdras 1-3",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Vida",
@@ -2414,11 +3838,22 @@
  },
  {
   "dia": 128,
-  "ref": "Nehemiah 1",
+  "capitulos": [
+   "EZR:4",
+   "EZR:5",
+   "EZR:6",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "Neemias 1",
-   "en": "Nehemiah 1",
-   "es": "Nehemías 1"
+   "pt": "Esdras 4-6",
+   "en": "Ezra 4-6",
+   "es": "Esdras 4-6"
+  },
+  "ref": "Esdras 4-6",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Justiça",
@@ -2433,11 +3868,21 @@
  },
  {
   "dia": 129,
-  "ref": "Nehemiah 4",
+  "capitulos": [
+   "EZR:7",
+   "EZR:8",
+   "PSA:120"
+  ],
   "titulo": {
-   "pt": "Neemias 4",
-   "en": "Nehemiah 4",
-   "es": "Nehemías 4"
+   "pt": "Esdras 7-8",
+   "en": "Ezra 7-8",
+   "es": "Esdras 7-8"
+  },
+  "ref": "Esdras 7-8",
+  "extra": {
+   "pt": "Salmos 120",
+   "en": "Psalms 120",
+   "es": "Salmos 120"
   },
   "tema": {
    "pt": "Providência",
@@ -2452,11 +3897,21 @@
  },
  {
   "dia": 130,
-  "ref": "Nehemiah 8",
+  "capitulos": [
+   "EZR:9",
+   "EZR:10",
+   "PSA:121"
+  ],
   "titulo": {
-   "pt": "Neemias 8",
-   "en": "Nehemiah 8",
-   "es": "Nehemías 8"
+   "pt": "Esdras 9-10",
+   "en": "Ezra 9-10",
+   "es": "Esdras 9-10"
+  },
+  "ref": "Esdras 9-10",
+  "extra": {
+   "pt": "Salmos 121",
+   "en": "Psalms 121",
+   "es": "Salmos 121"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -2471,11 +3926,22 @@
  },
  {
   "dia": 131,
-  "ref": "Nehemiah 11",
+  "capitulos": [
+   "NEH:1",
+   "NEH:2",
+   "NEH:3",
+   "PSA:122"
+  ],
   "titulo": {
-   "pt": "Neemias 11",
-   "en": "Nehemiah 11",
-   "es": "Nehemías 11"
+   "pt": "Neemias 1-3",
+   "en": "Nehemiah 1-3",
+   "es": "Nehemías 1-3"
+  },
+  "ref": "Neemias 1-3",
+  "extra": {
+   "pt": "Salmos 122",
+   "en": "Psalms 122",
+   "es": "Salmos 122"
   },
   "tema": {
    "pt": "Oração",
@@ -2490,11 +3956,22 @@
  },
  {
   "dia": 132,
-  "ref": "Esther 1",
+  "capitulos": [
+   "NEH:4",
+   "NEH:5",
+   "NEH:6",
+   "PSA:123"
+  ],
   "titulo": {
-   "pt": "Ester 1",
-   "en": "Esther 1",
-   "es": "Ester 1"
+   "pt": "Neemias 4-6",
+   "en": "Nehemiah 4-6",
+   "es": "Nehemías 4-6"
+  },
+  "ref": "Neemias 4-6",
+  "extra": {
+   "pt": "Salmos 123",
+   "en": "Psalms 123",
+   "es": "Salmos 123"
   },
   "tema": {
    "pt": "Oração",
@@ -2509,11 +3986,22 @@
  },
  {
   "dia": 133,
-  "ref": "Esther 4",
+  "capitulos": [
+   "NEH:7",
+   "NEH:8",
+   "NEH:9",
+   "PSA:124"
+  ],
   "titulo": {
-   "pt": "Ester 4",
-   "en": "Esther 4",
-   "es": "Ester 4"
+   "pt": "Neemias 7-9",
+   "en": "Nehemiah 7-9",
+   "es": "Nehemías 7-9"
+  },
+  "ref": "Neemias 7-9",
+  "extra": {
+   "pt": "Salmos 124",
+   "en": "Psalms 124",
+   "es": "Salmos 124"
   },
   "tema": {
    "pt": "Poder",
@@ -2528,11 +4016,23 @@
  },
  {
   "dia": 134,
-  "ref": "Esther 8",
+  "capitulos": [
+   "NEH:10",
+   "NEH:11",
+   "NEH:12",
+   "NEH:13",
+   "PSA:125"
+  ],
   "titulo": {
-   "pt": "Ester 8",
-   "en": "Esther 8",
-   "es": "Ester 8"
+   "pt": "Neemias 10-13",
+   "en": "Nehemiah 10-13",
+   "es": "Nehemías 10-13"
+  },
+  "ref": "Neemias 10-13",
+  "extra": {
+   "pt": "Salmos 125",
+   "en": "Psalms 125",
+   "es": "Salmos 125"
   },
   "tema": {
    "pt": "Justiça",
@@ -2547,11 +4047,22 @@
  },
  {
   "dia": 135,
-  "ref": "Job 1",
+  "capitulos": [
+   "EST:1",
+   "EST:2",
+   "EST:3",
+   "PSA:126"
+  ],
   "titulo": {
-   "pt": "Jó 1",
-   "en": "Job 1",
-   "es": "Job 1"
+   "pt": "Ester 1-3",
+   "en": "Esther 1-3",
+   "es": "Ester 1-3"
+  },
+  "ref": "Ester 1-3",
+  "extra": {
+   "pt": "Salmos 126",
+   "en": "Psalms 126",
+   "es": "Salmos 126"
   },
   "tema": {
    "pt": "Perdão",
@@ -2566,11 +4077,22 @@
  },
  {
   "dia": 136,
-  "ref": "Job 4",
+  "capitulos": [
+   "EST:4",
+   "EST:5",
+   "EST:6",
+   "PSA:127"
+  ],
   "titulo": {
-   "pt": "Jó 4",
-   "en": "Job 4",
-   "es": "Job 4"
+   "pt": "Ester 4-6",
+   "en": "Esther 4-6",
+   "es": "Ester 4-6"
+  },
+  "ref": "Ester 4-6",
+  "extra": {
+   "pt": "Salmos 127",
+   "en": "Psalms 127",
+   "es": "Salmos 127"
   },
   "tema": {
    "pt": "Louvor",
@@ -2585,11 +4107,23 @@
  },
  {
   "dia": 137,
-  "ref": "Job 8",
+  "capitulos": [
+   "EST:7",
+   "EST:8",
+   "EST:9",
+   "EST:10",
+   "PSA:128"
+  ],
   "titulo": {
-   "pt": "Jó 8",
-   "en": "Job 8",
-   "es": "Job 8"
+   "pt": "Ester 7-10",
+   "en": "Esther 7-10",
+   "es": "Ester 7-10"
+  },
+  "ref": "Ester 7-10",
+  "extra": {
+   "pt": "Salmos 128",
+   "en": "Psalms 128",
+   "es": "Salmos 128"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -2604,11 +4138,22 @@
  },
  {
   "dia": 138,
-  "ref": "Job 11",
+  "capitulos": [
+   "JOB:1",
+   "JOB:2",
+   "JOB:3",
+   "PSA:129"
+  ],
   "titulo": {
-   "pt": "Jó 11",
-   "en": "Job 11",
-   "es": "Job 11"
+   "pt": "Jó 1-3",
+   "en": "Job 1-3",
+   "es": "Job 1-3"
+  },
+  "ref": "Jó 1-3",
+  "extra": {
+   "pt": "Salmos 129",
+   "en": "Psalms 129",
+   "es": "Salmos 129"
   },
   "tema": {
    "pt": "Justiça",
@@ -2623,11 +4168,22 @@
  },
  {
   "dia": 139,
-  "ref": "Job 14",
+  "capitulos": [
+   "JOB:4",
+   "JOB:5",
+   "JOB:6",
+   "PSA:130"
+  ],
   "titulo": {
-   "pt": "Jó 14",
-   "en": "Job 14",
-   "es": "Job 14"
+   "pt": "Jó 4-6",
+   "en": "Job 4-6",
+   "es": "Job 4-6"
+  },
+  "ref": "Jó 4-6",
+  "extra": {
+   "pt": "Salmos 130",
+   "en": "Psalms 130",
+   "es": "Salmos 130"
   },
   "tema": {
    "pt": "Louvor",
@@ -2642,11 +4198,22 @@
  },
  {
   "dia": 140,
-  "ref": "Job 17",
+  "capitulos": [
+   "JOB:7",
+   "JOB:8",
+   "JOB:9",
+   "PSA:131"
+  ],
   "titulo": {
-   "pt": "Jó 17",
-   "en": "Job 17",
-   "es": "Job 17"
+   "pt": "Jó 7-9",
+   "en": "Job 7-9",
+   "es": "Job 7-9"
+  },
+  "ref": "Jó 7-9",
+  "extra": {
+   "pt": "Salmos 131",
+   "en": "Psalms 131",
+   "es": "Salmos 131"
   },
   "tema": {
    "pt": "Vida",
@@ -2661,11 +4228,22 @@
  },
  {
   "dia": 141,
-  "ref": "Job 21",
+  "capitulos": [
+   "JOB:10",
+   "JOB:11",
+   "JOB:12",
+   "PSA:132"
+  ],
   "titulo": {
-   "pt": "Jó 21",
-   "en": "Job 21",
-   "es": "Job 21"
+   "pt": "Jó 10-12",
+   "en": "Job 10-12",
+   "es": "Job 10-12"
+  },
+  "ref": "Jó 10-12",
+  "extra": {
+   "pt": "Salmos 132",
+   "en": "Psalms 132",
+   "es": "Salmos 132"
   },
   "tema": {
    "pt": "Vida",
@@ -2680,11 +4258,22 @@
  },
  {
   "dia": 142,
-  "ref": "Job 24",
+  "capitulos": [
+   "JOB:13",
+   "JOB:14",
+   "JOB:15",
+   "PSA:133"
+  ],
   "titulo": {
-   "pt": "Jó 24",
-   "en": "Job 24",
-   "es": "Job 24"
+   "pt": "Jó 13-15",
+   "en": "Job 13-15",
+   "es": "Job 13-15"
+  },
+  "ref": "Jó 13-15",
+  "extra": {
+   "pt": "Salmos 133",
+   "en": "Psalms 133",
+   "es": "Salmos 133"
   },
   "tema": {
    "pt": "Justiça",
@@ -2699,11 +4288,22 @@
  },
  {
   "dia": 143,
-  "ref": "Job 27",
+  "capitulos": [
+   "JOB:16",
+   "JOB:17",
+   "JOB:18",
+   "PSA:134"
+  ],
   "titulo": {
-   "pt": "Jó 27",
-   "en": "Job 27",
-   "es": "Job 27"
+   "pt": "Jó 16-18",
+   "en": "Job 16-18",
+   "es": "Job 16-18"
+  },
+  "ref": "Jó 16-18",
+  "extra": {
+   "pt": "Salmos 134",
+   "en": "Psalms 134",
+   "es": "Salmos 134"
   },
   "tema": {
    "pt": "Perdão",
@@ -2718,11 +4318,22 @@
  },
  {
   "dia": 144,
-  "ref": "Job 30",
+  "capitulos": [
+   "JOB:19",
+   "JOB:20",
+   "JOB:21",
+   "PSA:135"
+  ],
   "titulo": {
-   "pt": "Jó 30",
-   "en": "Job 30",
-   "es": "Job 30"
+   "pt": "Jó 19-21",
+   "en": "Job 19-21",
+   "es": "Job 19-21"
+  },
+  "ref": "Jó 19-21",
+  "extra": {
+   "pt": "Salmos 135",
+   "en": "Psalms 135",
+   "es": "Salmos 135"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -2737,11 +4348,22 @@
  },
  {
   "dia": 145,
-  "ref": "Job 34",
+  "capitulos": [
+   "JOB:22",
+   "JOB:23",
+   "JOB:24",
+   "PSA:136"
+  ],
   "titulo": {
-   "pt": "Jó 34",
-   "en": "Job 34",
-   "es": "Job 34"
+   "pt": "Jó 22-24",
+   "en": "Job 22-24",
+   "es": "Job 22-24"
+  },
+  "ref": "Jó 22-24",
+  "extra": {
+   "pt": "Salmos 136",
+   "en": "Psalms 136",
+   "es": "Salmos 136"
   },
   "tema": {
    "pt": "Obediência",
@@ -2756,11 +4378,22 @@
  },
  {
   "dia": 146,
-  "ref": "Job 37",
+  "capitulos": [
+   "JOB:25",
+   "JOB:26",
+   "JOB:27",
+   "PSA:137"
+  ],
   "titulo": {
-   "pt": "Jó 37",
-   "en": "Job 37",
-   "es": "Job 37"
+   "pt": "Jó 25-27",
+   "en": "Job 25-27",
+   "es": "Job 25-27"
+  },
+  "ref": "Jó 25-27",
+  "extra": {
+   "pt": "Salmos 137",
+   "en": "Psalms 137",
+   "es": "Salmos 137"
   },
   "tema": {
    "pt": "Providência",
@@ -2775,11 +4408,22 @@
  },
  {
   "dia": 147,
-  "ref": "Job 40",
+  "capitulos": [
+   "JOB:28",
+   "JOB:29",
+   "JOB:30",
+   "PSA:138"
+  ],
   "titulo": {
-   "pt": "Jó 40",
-   "en": "Job 40",
-   "es": "Job 40"
+   "pt": "Jó 28-30",
+   "en": "Job 28-30",
+   "es": "Job 28-30"
+  },
+  "ref": "Jó 28-30",
+  "extra": {
+   "pt": "Salmos 138",
+   "en": "Psalms 138",
+   "es": "Salmos 138"
   },
   "tema": {
    "pt": "Amor",
@@ -2794,11 +4438,22 @@
  },
  {
   "dia": 148,
-  "ref": "Psalms 1",
+  "capitulos": [
+   "JOB:31",
+   "JOB:32",
+   "JOB:33",
+   "PSA:139"
+  ],
   "titulo": {
-   "pt": "Salmos 1",
-   "en": "Psalms 1",
-   "es": "Salmos 1"
+   "pt": "Jó 31-33",
+   "en": "Job 31-33",
+   "es": "Job 31-33"
+  },
+  "ref": "Jó 31-33",
+  "extra": {
+   "pt": "Salmos 139",
+   "en": "Psalms 139",
+   "es": "Salmos 139"
   },
   "tema": {
    "pt": "Paz",
@@ -2813,11 +4468,22 @@
  },
  {
   "dia": 149,
-  "ref": "Psalms 5",
+  "capitulos": [
+   "JOB:34",
+   "JOB:35",
+   "JOB:36",
+   "PSA:140"
+  ],
   "titulo": {
-   "pt": "Salmos 5",
-   "en": "Psalms 5",
-   "es": "Salmos 5"
+   "pt": "Jó 34-36",
+   "en": "Job 34-36",
+   "es": "Job 34-36"
+  },
+  "ref": "Jó 34-36",
+  "extra": {
+   "pt": "Salmos 140",
+   "en": "Psalms 140",
+   "es": "Salmos 140"
   },
   "tema": {
    "pt": "Paz",
@@ -2832,11 +4498,22 @@
  },
  {
   "dia": 150,
-  "ref": "Psalms 8",
+  "capitulos": [
+   "JOB:37",
+   "JOB:38",
+   "JOB:39",
+   "PSA:141"
+  ],
   "titulo": {
-   "pt": "Salmos 8",
-   "en": "Psalms 8",
-   "es": "Salmos 8"
+   "pt": "Jó 37-39",
+   "en": "Job 37-39",
+   "es": "Job 37-39"
+  },
+  "ref": "Jó 37-39",
+  "extra": {
+   "pt": "Salmos 141",
+   "en": "Psalms 141",
+   "es": "Salmos 141"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -2851,11 +4528,22 @@
  },
  {
   "dia": 151,
-  "ref": "Psalms 11",
+  "capitulos": [
+   "JOB:40",
+   "JOB:41",
+   "JOB:42",
+   "PSA:142"
+  ],
   "titulo": {
-   "pt": "Salmos 11",
-   "en": "Psalms 11",
-   "es": "Salmos 11"
+   "pt": "Jó 40-42",
+   "en": "Job 40-42",
+   "es": "Job 40-42"
+  },
+  "ref": "Jó 40-42",
+  "extra": {
+   "pt": "Salmos 142",
+   "en": "Psalms 142",
+   "es": "Salmos 142"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -2870,11 +4558,22 @@
  },
  {
   "dia": 152,
-  "ref": "Psalms 14",
+  "capitulos": [
+   "ECC:1",
+   "ECC:2",
+   "ECC:3",
+   "PSA:143"
+  ],
   "titulo": {
-   "pt": "Salmos 14",
-   "en": "Psalms 14",
-   "es": "Salmos 14"
+   "pt": "Eclesiastes 1-3",
+   "en": "Ecclesiastes 1-3",
+   "es": "Eclesiastés 1-3"
+  },
+  "ref": "Eclesiastes 1-3",
+  "extra": {
+   "pt": "Salmos 143",
+   "en": "Psalms 143",
+   "es": "Salmos 143"
   },
   "tema": {
    "pt": "Graça",
@@ -2889,11 +4588,22 @@
  },
  {
   "dia": 153,
-  "ref": "Psalms 18",
+  "capitulos": [
+   "ECC:4",
+   "ECC:5",
+   "ECC:6",
+   "PSA:144"
+  ],
   "titulo": {
-   "pt": "Salmos 18",
-   "en": "Psalms 18",
-   "es": "Salmos 18"
+   "pt": "Eclesiastes 4-6",
+   "en": "Ecclesiastes 4-6",
+   "es": "Eclesiastés 4-6"
+  },
+  "ref": "Eclesiastes 4-6",
+  "extra": {
+   "pt": "Salmos 144",
+   "en": "Psalms 144",
+   "es": "Salmos 144"
   },
   "tema": {
    "pt": "Aliança",
@@ -2908,11 +4618,22 @@
  },
  {
   "dia": 154,
-  "ref": "Psalms 21",
+  "capitulos": [
+   "ECC:7",
+   "ECC:8",
+   "ECC:9",
+   "PSA:145"
+  ],
   "titulo": {
-   "pt": "Salmos 21",
-   "en": "Psalms 21",
-   "es": "Salmos 21"
+   "pt": "Eclesiastes 7-9",
+   "en": "Ecclesiastes 7-9",
+   "es": "Eclesiastés 7-9"
+  },
+  "ref": "Eclesiastes 7-9",
+  "extra": {
+   "pt": "Salmos 145",
+   "en": "Psalms 145",
+   "es": "Salmos 145"
   },
   "tema": {
    "pt": "Presença",
@@ -2927,11 +4648,22 @@
  },
  {
   "dia": 155,
-  "ref": "Psalms 24",
+  "capitulos": [
+   "ECC:10",
+   "ECC:11",
+   "ECC:12",
+   "PSA:146"
+  ],
   "titulo": {
-   "pt": "Salmos 24",
-   "en": "Psalms 24",
-   "es": "Salmos 24"
+   "pt": "Eclesiastes 10-12",
+   "en": "Ecclesiastes 10-12",
+   "es": "Eclesiastés 10-12"
+  },
+  "ref": "Eclesiastes 10-12",
+  "extra": {
+   "pt": "Salmos 146",
+   "en": "Psalms 146",
+   "es": "Salmos 146"
   },
   "tema": {
    "pt": "Paz",
@@ -2946,11 +4678,22 @@
  },
  {
   "dia": 156,
-  "ref": "Psalms 27",
+  "capitulos": [
+   "SNG:1",
+   "SNG:2",
+   "SNG:3",
+   "PSA:147"
+  ],
   "titulo": {
-   "pt": "Salmos 27",
-   "en": "Psalms 27",
-   "es": "Salmos 27"
+   "pt": "Cânticos 1-3",
+   "en": "Song of Solomon 1-3",
+   "es": "Cantar de los Cantares 1-3"
+  },
+  "ref": "Cânticos 1-3",
+  "extra": {
+   "pt": "Salmos 147",
+   "en": "Psalms 147",
+   "es": "Salmos 147"
   },
   "tema": {
    "pt": "Humildade",
@@ -2965,11 +4708,22 @@
  },
  {
   "dia": 157,
-  "ref": "Psalms 31",
+  "capitulos": [
+   "SNG:4",
+   "SNG:5",
+   "SNG:6",
+   "PSA:148"
+  ],
   "titulo": {
-   "pt": "Salmos 31",
-   "en": "Psalms 31",
-   "es": "Salmos 31"
+   "pt": "Cânticos 4-6",
+   "en": "Song of Solomon 4-6",
+   "es": "Cantar de los Cantares 4-6"
+  },
+  "ref": "Cânticos 4-6",
+  "extra": {
+   "pt": "Salmos 148",
+   "en": "Psalms 148",
+   "es": "Salmos 148"
   },
   "tema": {
    "pt": "Aliança",
@@ -2984,11 +4738,21 @@
  },
  {
   "dia": 158,
-  "ref": "Psalms 34",
+  "capitulos": [
+   "SNG:7",
+   "SNG:8",
+   "PSA:149"
+  ],
   "titulo": {
-   "pt": "Salmos 34",
-   "en": "Psalms 34",
-   "es": "Salmos 34"
+   "pt": "Cânticos 7-8",
+   "en": "Song of Solomon 7-8",
+   "es": "Cantar de los Cantares 7-8"
+  },
+  "ref": "Cânticos 7-8",
+  "extra": {
+   "pt": "Salmos 149",
+   "en": "Psalms 149",
+   "es": "Salmos 149"
   },
   "tema": {
    "pt": "Paz",
@@ -3003,11 +4767,22 @@
  },
  {
   "dia": 159,
-  "ref": "Psalms 37",
+  "capitulos": [
+   "ISA:1",
+   "ISA:2",
+   "ISA:3",
+   "PSA:150"
+  ],
   "titulo": {
-   "pt": "Salmos 37",
-   "en": "Psalms 37",
-   "es": "Salmos 37"
+   "pt": "Isaías 1-3",
+   "en": "Isaiah 1-3",
+   "es": "Isaías 1-3"
+  },
+  "ref": "Isaías 1-3",
+  "extra": {
+   "pt": "Salmos 150",
+   "en": "Psalms 150",
+   "es": "Salmos 150"
   },
   "tema": {
    "pt": "Oração",
@@ -3022,11 +4797,22 @@
  },
  {
   "dia": 160,
-  "ref": "Psalms 40",
+  "capitulos": [
+   "ISA:4",
+   "ISA:5",
+   "ISA:6",
+   "PRO:1"
+  ],
   "titulo": {
-   "pt": "Salmos 40",
-   "en": "Psalms 40",
-   "es": "Salmos 40"
+   "pt": "Isaías 4-6",
+   "en": "Isaiah 4-6",
+   "es": "Isaías 4-6"
+  },
+  "ref": "Isaías 4-6",
+  "extra": {
+   "pt": "Provérbios 1",
+   "en": "Proverbs 1",
+   "es": "Proverbios 1"
   },
   "tema": {
    "pt": "Humildade",
@@ -3041,11 +4827,22 @@
  },
  {
   "dia": 161,
-  "ref": "Psalms 44",
+  "capitulos": [
+   "ISA:7",
+   "ISA:8",
+   "ISA:9",
+   "PRO:2"
+  ],
   "titulo": {
-   "pt": "Salmos 44",
-   "en": "Psalms 44",
-   "es": "Salmos 44"
+   "pt": "Isaías 7-9",
+   "en": "Isaiah 7-9",
+   "es": "Isaías 7-9"
+  },
+  "ref": "Isaías 7-9",
+  "extra": {
+   "pt": "Provérbios 2",
+   "en": "Proverbs 2",
+   "es": "Proverbios 2"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -3060,11 +4857,22 @@
  },
  {
   "dia": 162,
-  "ref": "Psalms 47",
+  "capitulos": [
+   "ISA:10",
+   "ISA:11",
+   "ISA:12",
+   "PRO:3"
+  ],
   "titulo": {
-   "pt": "Salmos 47",
-   "en": "Psalms 47",
-   "es": "Salmos 47"
+   "pt": "Isaías 10-12",
+   "en": "Isaiah 10-12",
+   "es": "Isaías 10-12"
+  },
+  "ref": "Isaías 10-12",
+  "extra": {
+   "pt": "Provérbios 3",
+   "en": "Proverbs 3",
+   "es": "Proverbios 3"
   },
   "tema": {
    "pt": "Humildade",
@@ -3079,11 +4887,22 @@
  },
  {
   "dia": 163,
-  "ref": "Psalms 50",
+  "capitulos": [
+   "ISA:13",
+   "ISA:14",
+   "ISA:15",
+   "PRO:4"
+  ],
   "titulo": {
-   "pt": "Salmos 50",
-   "en": "Psalms 50",
-   "es": "Salmos 50"
+   "pt": "Isaías 13-15",
+   "en": "Isaiah 13-15",
+   "es": "Isaías 13-15"
+  },
+  "ref": "Isaías 13-15",
+  "extra": {
+   "pt": "Provérbios 4",
+   "en": "Proverbs 4",
+   "es": "Proverbios 4"
   },
   "tema": {
    "pt": "Paciência",
@@ -3098,11 +4917,22 @@
  },
  {
   "dia": 164,
-  "ref": "Psalms 53",
+  "capitulos": [
+   "ISA:16",
+   "ISA:17",
+   "ISA:18",
+   "PRO:5"
+  ],
   "titulo": {
-   "pt": "Salmos 53",
-   "en": "Psalms 53",
-   "es": "Salmos 53"
+   "pt": "Isaías 16-18",
+   "en": "Isaiah 16-18",
+   "es": "Isaías 16-18"
+  },
+  "ref": "Isaías 16-18",
+  "extra": {
+   "pt": "Provérbios 5",
+   "en": "Proverbs 5",
+   "es": "Proverbios 5"
   },
   "tema": {
    "pt": "Amor",
@@ -3117,11 +4947,22 @@
  },
  {
   "dia": 165,
-  "ref": "Psalms 57",
+  "capitulos": [
+   "ISA:19",
+   "ISA:20",
+   "ISA:21",
+   "PRO:6"
+  ],
   "titulo": {
-   "pt": "Salmos 57",
-   "en": "Psalms 57",
-   "es": "Salmos 57"
+   "pt": "Isaías 19-21",
+   "en": "Isaiah 19-21",
+   "es": "Isaías 19-21"
+  },
+  "ref": "Isaías 19-21",
+  "extra": {
+   "pt": "Provérbios 6",
+   "en": "Proverbs 6",
+   "es": "Proverbios 6"
   },
   "tema": {
    "pt": "Perdão",
@@ -3136,11 +4977,22 @@
  },
  {
   "dia": 166,
-  "ref": "Psalms 60",
+  "capitulos": [
+   "ISA:22",
+   "ISA:23",
+   "ISA:24",
+   "PRO:7"
+  ],
   "titulo": {
-   "pt": "Salmos 60",
-   "en": "Psalms 60",
-   "es": "Salmos 60"
+   "pt": "Isaías 22-24",
+   "en": "Isaiah 22-24",
+   "es": "Isaías 22-24"
+  },
+  "ref": "Isaías 22-24",
+  "extra": {
+   "pt": "Provérbios 7",
+   "en": "Proverbs 7",
+   "es": "Proverbios 7"
   },
   "tema": {
    "pt": "Louvor",
@@ -3155,11 +5007,22 @@
  },
  {
   "dia": 167,
-  "ref": "Psalms 63",
+  "capitulos": [
+   "ISA:25",
+   "ISA:26",
+   "ISA:27",
+   "PRO:8"
+  ],
   "titulo": {
-   "pt": "Salmos 63",
-   "en": "Psalms 63",
-   "es": "Salmos 63"
+   "pt": "Isaías 25-27",
+   "en": "Isaiah 25-27",
+   "es": "Isaías 25-27"
+  },
+  "ref": "Isaías 25-27",
+  "extra": {
+   "pt": "Provérbios 8",
+   "en": "Proverbs 8",
+   "es": "Proverbios 8"
   },
   "tema": {
    "pt": "Poder",
@@ -3174,11 +5037,22 @@
  },
  {
   "dia": 168,
-  "ref": "Psalms 67",
+  "capitulos": [
+   "ISA:28",
+   "ISA:29",
+   "ISA:30",
+   "PRO:9"
+  ],
   "titulo": {
-   "pt": "Salmos 67",
-   "en": "Psalms 67",
-   "es": "Salmos 67"
+   "pt": "Isaías 28-30",
+   "en": "Isaiah 28-30",
+   "es": "Isaías 28-30"
+  },
+  "ref": "Isaías 28-30",
+  "extra": {
+   "pt": "Provérbios 9",
+   "en": "Proverbs 9",
+   "es": "Proverbios 9"
   },
   "tema": {
    "pt": "Perdão",
@@ -3193,11 +5067,22 @@
  },
  {
   "dia": 169,
-  "ref": "Psalms 70",
+  "capitulos": [
+   "ISA:31",
+   "ISA:32",
+   "ISA:33",
+   "PRO:10"
+  ],
   "titulo": {
-   "pt": "Salmos 70",
-   "en": "Psalms 70",
-   "es": "Salmos 70"
+   "pt": "Isaías 31-33",
+   "en": "Isaiah 31-33",
+   "es": "Isaías 31-33"
+  },
+  "ref": "Isaías 31-33",
+  "extra": {
+   "pt": "Provérbios 10",
+   "en": "Proverbs 10",
+   "es": "Proverbios 10"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -3212,11 +5097,22 @@
  },
  {
   "dia": 170,
-  "ref": "Psalms 73",
+  "capitulos": [
+   "ISA:34",
+   "ISA:35",
+   "ISA:36",
+   "PRO:11"
+  ],
   "titulo": {
-   "pt": "Salmos 73",
-   "en": "Psalms 73",
-   "es": "Salmos 73"
+   "pt": "Isaías 34-36",
+   "en": "Isaiah 34-36",
+   "es": "Isaías 34-36"
+  },
+  "ref": "Isaías 34-36",
+  "extra": {
+   "pt": "Provérbios 11",
+   "en": "Proverbs 11",
+   "es": "Proverbios 11"
   },
   "tema": {
    "pt": "Obediência",
@@ -3231,11 +5127,22 @@
  },
  {
   "dia": 171,
-  "ref": "Psalms 76",
+  "capitulos": [
+   "ISA:37",
+   "ISA:38",
+   "ISA:39",
+   "PRO:12"
+  ],
   "titulo": {
-   "pt": "Salmos 76",
-   "en": "Psalms 76",
-   "es": "Salmos 76"
+   "pt": "Isaías 37-39",
+   "en": "Isaiah 37-39",
+   "es": "Isaías 37-39"
+  },
+  "ref": "Isaías 37-39",
+  "extra": {
+   "pt": "Provérbios 12",
+   "en": "Proverbs 12",
+   "es": "Proverbios 12"
   },
   "tema": {
    "pt": "Poder",
@@ -3250,11 +5157,22 @@
  },
  {
   "dia": 172,
-  "ref": "Psalms 80",
+  "capitulos": [
+   "ISA:40",
+   "ISA:41",
+   "ISA:42",
+   "PRO:13"
+  ],
   "titulo": {
-   "pt": "Salmos 80",
-   "en": "Psalms 80",
-   "es": "Salmos 80"
+   "pt": "Isaías 40-42",
+   "en": "Isaiah 40-42",
+   "es": "Isaías 40-42"
+  },
+  "ref": "Isaías 40-42",
+  "extra": {
+   "pt": "Provérbios 13",
+   "en": "Proverbs 13",
+   "es": "Proverbios 13"
   },
   "tema": {
    "pt": "Criação",
@@ -3269,11 +5187,22 @@
  },
  {
   "dia": 173,
-  "ref": "Psalms 83",
+  "capitulos": [
+   "ISA:43",
+   "ISA:44",
+   "ISA:45",
+   "PRO:14"
+  ],
   "titulo": {
-   "pt": "Salmos 83",
-   "en": "Psalms 83",
-   "es": "Salmos 83"
+   "pt": "Isaías 43-45",
+   "en": "Isaiah 43-45",
+   "es": "Isaías 43-45"
+  },
+  "ref": "Isaías 43-45",
+  "extra": {
+   "pt": "Provérbios 14",
+   "en": "Proverbs 14",
+   "es": "Proverbios 14"
   },
   "tema": {
    "pt": "Louvor",
@@ -3288,11 +5217,22 @@
  },
  {
   "dia": 174,
-  "ref": "Psalms 86",
+  "capitulos": [
+   "ISA:46",
+   "ISA:47",
+   "ISA:48",
+   "PRO:15"
+  ],
   "titulo": {
-   "pt": "Salmos 86",
-   "en": "Psalms 86",
-   "es": "Salmos 86"
+   "pt": "Isaías 46-48",
+   "en": "Isaiah 46-48",
+   "es": "Isaías 46-48"
+  },
+  "ref": "Isaías 46-48",
+  "extra": {
+   "pt": "Provérbios 15",
+   "en": "Proverbs 15",
+   "es": "Proverbios 15"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -3307,11 +5247,22 @@
  },
  {
   "dia": 175,
-  "ref": "Psalms 89",
+  "capitulos": [
+   "ISA:49",
+   "ISA:50",
+   "ISA:51",
+   "PRO:16"
+  ],
   "titulo": {
-   "pt": "Salmos 89",
-   "en": "Psalms 89",
-   "es": "Salmos 89"
+   "pt": "Isaías 49-51",
+   "en": "Isaiah 49-51",
+   "es": "Isaías 49-51"
+  },
+  "ref": "Isaías 49-51",
+  "extra": {
+   "pt": "Provérbios 16",
+   "en": "Proverbs 16",
+   "es": "Proverbios 16"
   },
   "tema": {
    "pt": "Obediência",
@@ -3326,11 +5277,22 @@
  },
  {
   "dia": 176,
-  "ref": "Psalms 93",
+  "capitulos": [
+   "ISA:52",
+   "ISA:53",
+   "ISA:54",
+   "PRO:17"
+  ],
   "titulo": {
-   "pt": "Salmos 93",
-   "en": "Psalms 93",
-   "es": "Salmos 93"
+   "pt": "Isaías 52-54",
+   "en": "Isaiah 52-54",
+   "es": "Isaías 52-54"
+  },
+  "ref": "Isaías 52-54",
+  "extra": {
+   "pt": "Provérbios 17",
+   "en": "Proverbs 17",
+   "es": "Proverbios 17"
   },
   "tema": {
    "pt": "Perdão",
@@ -3345,11 +5307,22 @@
  },
  {
   "dia": 177,
-  "ref": "Psalms 96",
+  "capitulos": [
+   "ISA:55",
+   "ISA:56",
+   "ISA:57",
+   "PRO:18"
+  ],
   "titulo": {
-   "pt": "Salmos 96",
-   "en": "Psalms 96",
-   "es": "Salmos 96"
+   "pt": "Isaías 55-57",
+   "en": "Isaiah 55-57",
+   "es": "Isaías 55-57"
+  },
+  "ref": "Isaías 55-57",
+  "extra": {
+   "pt": "Provérbios 18",
+   "en": "Proverbs 18",
+   "es": "Proverbios 18"
   },
   "tema": {
    "pt": "Presença",
@@ -3364,11 +5337,22 @@
  },
  {
   "dia": 178,
-  "ref": "Psalms 99",
+  "capitulos": [
+   "ISA:58",
+   "ISA:59",
+   "ISA:60",
+   "PRO:19"
+  ],
   "titulo": {
-   "pt": "Salmos 99",
-   "en": "Psalms 99",
-   "es": "Salmos 99"
+   "pt": "Isaías 58-60",
+   "en": "Isaiah 58-60",
+   "es": "Isaías 58-60"
+  },
+  "ref": "Isaías 58-60",
+  "extra": {
+   "pt": "Provérbios 19",
+   "en": "Proverbs 19",
+   "es": "Proverbios 19"
   },
   "tema": {
    "pt": "Justiça",
@@ -3383,11 +5367,22 @@
  },
  {
   "dia": 179,
-  "ref": "Psalms 102",
+  "capitulos": [
+   "ISA:61",
+   "ISA:62",
+   "ISA:63",
+   "PRO:20"
+  ],
   "titulo": {
-   "pt": "Salmos 102",
-   "en": "Psalms 102",
-   "es": "Salmos 102"
+   "pt": "Isaías 61-63",
+   "en": "Isaiah 61-63",
+   "es": "Isaías 61-63"
+  },
+  "ref": "Isaías 61-63",
+  "extra": {
+   "pt": "Provérbios 20",
+   "en": "Proverbs 20",
+   "es": "Proverbios 20"
   },
   "tema": {
    "pt": "Louvor",
@@ -3402,11 +5397,22 @@
  },
  {
   "dia": 180,
-  "ref": "Psalms 106",
+  "capitulos": [
+   "ISA:64",
+   "ISA:65",
+   "ISA:66",
+   "PRO:21"
+  ],
   "titulo": {
-   "pt": "Salmos 106",
-   "en": "Psalms 106",
-   "es": "Salmos 106"
+   "pt": "Isaías 64-66",
+   "en": "Isaiah 64-66",
+   "es": "Isaías 64-66"
+  },
+  "ref": "Isaías 64-66",
+  "extra": {
+   "pt": "Provérbios 21",
+   "en": "Proverbs 21",
+   "es": "Proverbios 21"
   },
   "tema": {
    "pt": "Vida",
@@ -3421,11 +5427,22 @@
  },
  {
   "dia": 181,
-  "ref": "Psalms 109",
+  "capitulos": [
+   "JER:1",
+   "JER:2",
+   "JER:3",
+   "PRO:22"
+  ],
   "titulo": {
-   "pt": "Salmos 109",
-   "en": "Psalms 109",
-   "es": "Salmos 109"
+   "pt": "Jeremias 1-3",
+   "en": "Jeremiah 1-3",
+   "es": "Jeremías 1-3"
+  },
+  "ref": "Jeremias 1-3",
+  "extra": {
+   "pt": "Provérbios 22",
+   "en": "Proverbs 22",
+   "es": "Proverbios 22"
   },
   "tema": {
    "pt": "Paciência",
@@ -3440,11 +5457,22 @@
  },
  {
   "dia": 182,
-  "ref": "Psalms 112",
+  "capitulos": [
+   "JER:4",
+   "JER:5",
+   "JER:6",
+   "PRO:23"
+  ],
   "titulo": {
-   "pt": "Salmos 112",
-   "en": "Psalms 112",
-   "es": "Salmos 112"
+   "pt": "Jeremias 4-6",
+   "en": "Jeremiah 4-6",
+   "es": "Jeremías 4-6"
+  },
+  "ref": "Jeremias 4-6",
+  "extra": {
+   "pt": "Provérbios 23",
+   "en": "Proverbs 23",
+   "es": "Proverbios 23"
   },
   "tema": {
    "pt": "Paz",
@@ -3459,11 +5487,22 @@
  },
  {
   "dia": 183,
-  "ref": "Psalms 115",
+  "capitulos": [
+   "JER:7",
+   "JER:8",
+   "JER:9",
+   "PRO:24"
+  ],
   "titulo": {
-   "pt": "Salmos 115",
-   "en": "Psalms 115",
-   "es": "Salmos 115"
+   "pt": "Jeremias 7-9",
+   "en": "Jeremiah 7-9",
+   "es": "Jeremías 7-9"
+  },
+  "ref": "Jeremias 7-9",
+  "extra": {
+   "pt": "Provérbios 24",
+   "en": "Proverbs 24",
+   "es": "Proverbios 24"
   },
   "tema": {
    "pt": "Oração",
@@ -3478,11 +5517,22 @@
  },
  {
   "dia": 184,
-  "ref": "Psalms 119",
+  "capitulos": [
+   "JER:10",
+   "JER:11",
+   "JER:12",
+   "PRO:25"
+  ],
   "titulo": {
-   "pt": "Salmos 119",
-   "en": "Psalms 119",
-   "es": "Salmos 119"
+   "pt": "Jeremias 10-12",
+   "en": "Jeremiah 10-12",
+   "es": "Jeremías 10-12"
+  },
+  "ref": "Jeremias 10-12",
+  "extra": {
+   "pt": "Provérbios 25",
+   "en": "Proverbs 25",
+   "es": "Proverbios 25"
   },
   "tema": {
    "pt": "Oração",
@@ -3497,11 +5547,22 @@
  },
  {
   "dia": 185,
-  "ref": "Psalms 122",
+  "capitulos": [
+   "JER:13",
+   "JER:14",
+   "JER:15",
+   "PRO:26"
+  ],
   "titulo": {
-   "pt": "Salmos 122",
-   "en": "Psalms 122",
-   "es": "Salmos 122"
+   "pt": "Jeremias 13-15",
+   "en": "Jeremiah 13-15",
+   "es": "Jeremías 13-15"
+  },
+  "ref": "Jeremias 13-15",
+  "extra": {
+   "pt": "Provérbios 26",
+   "en": "Proverbs 26",
+   "es": "Proverbios 26"
   },
   "tema": {
    "pt": "Presença",
@@ -3516,11 +5577,22 @@
  },
  {
   "dia": 186,
-  "ref": "Psalms 125",
+  "capitulos": [
+   "JER:16",
+   "JER:17",
+   "JER:18",
+   "PRO:27"
+  ],
   "titulo": {
-   "pt": "Salmos 125",
-   "en": "Psalms 125",
-   "es": "Salmos 125"
+   "pt": "Jeremias 16-18",
+   "en": "Jeremiah 16-18",
+   "es": "Jeremías 16-18"
+  },
+  "ref": "Jeremias 16-18",
+  "extra": {
+   "pt": "Provérbios 27",
+   "en": "Proverbs 27",
+   "es": "Proverbios 27"
   },
   "tema": {
    "pt": "Presença",
@@ -3535,11 +5607,22 @@
  },
  {
   "dia": 187,
-  "ref": "Psalms 128",
+  "capitulos": [
+   "JER:19",
+   "JER:20",
+   "JER:21",
+   "PRO:28"
+  ],
   "titulo": {
-   "pt": "Salmos 128",
-   "en": "Psalms 128",
-   "es": "Salmos 128"
+   "pt": "Jeremias 19-21",
+   "en": "Jeremiah 19-21",
+   "es": "Jeremías 19-21"
+  },
+  "ref": "Jeremias 19-21",
+  "extra": {
+   "pt": "Provérbios 28",
+   "en": "Proverbs 28",
+   "es": "Proverbios 28"
   },
   "tema": {
    "pt": "Providência",
@@ -3554,11 +5637,22 @@
  },
  {
   "dia": 188,
-  "ref": "Psalms 132",
+  "capitulos": [
+   "JER:22",
+   "JER:23",
+   "JER:24",
+   "PRO:29"
+  ],
   "titulo": {
-   "pt": "Salmos 132",
-   "en": "Psalms 132",
-   "es": "Salmos 132"
+   "pt": "Jeremias 22-24",
+   "en": "Jeremiah 22-24",
+   "es": "Jeremías 22-24"
+  },
+  "ref": "Jeremias 22-24",
+  "extra": {
+   "pt": "Provérbios 29",
+   "en": "Proverbs 29",
+   "es": "Proverbios 29"
   },
   "tema": {
    "pt": "Paz",
@@ -3573,11 +5667,22 @@
  },
  {
   "dia": 189,
-  "ref": "Psalms 135",
+  "capitulos": [
+   "JER:25",
+   "JER:26",
+   "JER:27",
+   "PRO:30"
+  ],
   "titulo": {
-   "pt": "Salmos 135",
-   "en": "Psalms 135",
-   "es": "Salmos 135"
+   "pt": "Jeremias 25-27",
+   "en": "Jeremiah 25-27",
+   "es": "Jeremías 25-27"
+  },
+  "ref": "Jeremias 25-27",
+  "extra": {
+   "pt": "Provérbios 30",
+   "en": "Proverbs 30",
+   "es": "Proverbios 30"
   },
   "tema": {
    "pt": "Fé",
@@ -3592,11 +5697,22 @@
  },
  {
   "dia": 190,
-  "ref": "Psalms 138",
+  "capitulos": [
+   "JER:28",
+   "JER:29",
+   "JER:30",
+   "PRO:31"
+  ],
   "titulo": {
-   "pt": "Salmos 138",
-   "en": "Psalms 138",
-   "es": "Salmos 138"
+   "pt": "Jeremias 28-30",
+   "en": "Jeremiah 28-30",
+   "es": "Jeremías 28-30"
+  },
+  "ref": "Jeremias 28-30",
+  "extra": {
+   "pt": "Provérbios 31",
+   "en": "Proverbs 31",
+   "es": "Proverbios 31"
   },
   "tema": {
    "pt": "Criação",
@@ -3611,11 +5727,22 @@
  },
  {
   "dia": 191,
-  "ref": "Psalms 141",
+  "capitulos": [
+   "JER:31",
+   "JER:32",
+   "JER:33",
+   "PSA:1"
+  ],
   "titulo": {
-   "pt": "Salmos 141",
-   "en": "Psalms 141",
-   "es": "Salmos 141"
+   "pt": "Jeremias 31-33",
+   "en": "Jeremiah 31-33",
+   "es": "Jeremías 31-33"
+  },
+  "ref": "Jeremias 31-33",
+  "extra": {
+   "pt": "Salmos 1",
+   "en": "Psalms 1",
+   "es": "Salmos 1"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -3630,11 +5757,22 @@
  },
  {
   "dia": 192,
-  "ref": "Psalms 145",
+  "capitulos": [
+   "JER:34",
+   "JER:35",
+   "JER:36",
+   "PSA:2"
+  ],
   "titulo": {
-   "pt": "Salmos 145",
-   "en": "Psalms 145",
-   "es": "Salmos 145"
+   "pt": "Jeremias 34-36",
+   "en": "Jeremiah 34-36",
+   "es": "Jeremías 34-36"
+  },
+  "ref": "Jeremias 34-36",
+  "extra": {
+   "pt": "Salmos 2",
+   "en": "Psalms 2",
+   "es": "Salmos 2"
   },
   "tema": {
    "pt": "Humildade",
@@ -3649,11 +5787,22 @@
  },
  {
   "dia": 193,
-  "ref": "Psalms 148",
+  "capitulos": [
+   "JER:37",
+   "JER:38",
+   "JER:39",
+   "PSA:3"
+  ],
   "titulo": {
-   "pt": "Salmos 148",
-   "en": "Psalms 148",
-   "es": "Salmos 148"
+   "pt": "Jeremias 37-39",
+   "en": "Jeremiah 37-39",
+   "es": "Jeremías 37-39"
+  },
+  "ref": "Jeremias 37-39",
+  "extra": {
+   "pt": "Salmos 3",
+   "en": "Psalms 3",
+   "es": "Salmos 3"
   },
   "tema": {
    "pt": "Humildade",
@@ -3668,11 +5817,22 @@
  },
  {
   "dia": 194,
-  "ref": "Proverbs 1",
+  "capitulos": [
+   "JER:40",
+   "JER:41",
+   "JER:42",
+   "PSA:4"
+  ],
   "titulo": {
-   "pt": "Provérbios 1",
-   "en": "Proverbs 1",
-   "es": "Proverbios 1"
+   "pt": "Jeremias 40-42",
+   "en": "Jeremiah 40-42",
+   "es": "Jeremías 40-42"
+  },
+  "ref": "Jeremias 40-42",
+  "extra": {
+   "pt": "Salmos 4",
+   "en": "Psalms 4",
+   "es": "Salmos 4"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -3687,11 +5847,22 @@
  },
  {
   "dia": 195,
-  "ref": "Proverbs 4",
+  "capitulos": [
+   "JER:43",
+   "JER:44",
+   "JER:45",
+   "PSA:5"
+  ],
   "titulo": {
-   "pt": "Provérbios 4",
-   "en": "Proverbs 4",
-   "es": "Proverbios 4"
+   "pt": "Jeremias 43-45",
+   "en": "Jeremiah 43-45",
+   "es": "Jeremías 43-45"
+  },
+  "ref": "Jeremias 43-45",
+  "extra": {
+   "pt": "Salmos 5",
+   "en": "Psalms 5",
+   "es": "Salmos 5"
   },
   "tema": {
    "pt": "Poder",
@@ -3706,11 +5877,22 @@
  },
  {
   "dia": 196,
-  "ref": "Proverbs 8",
+  "capitulos": [
+   "JER:46",
+   "JER:47",
+   "JER:48",
+   "PSA:6"
+  ],
   "titulo": {
-   "pt": "Provérbios 8",
-   "en": "Proverbs 8",
-   "es": "Proverbios 8"
+   "pt": "Jeremias 46-48",
+   "en": "Jeremiah 46-48",
+   "es": "Jeremías 46-48"
+  },
+  "ref": "Jeremias 46-48",
+  "extra": {
+   "pt": "Salmos 6",
+   "en": "Psalms 6",
+   "es": "Salmos 6"
   },
   "tema": {
    "pt": "Aliança",
@@ -3725,11 +5907,21 @@
  },
  {
   "dia": 197,
-  "ref": "Proverbs 11",
+  "capitulos": [
+   "JER:49",
+   "JER:50",
+   "PSA:7"
+  ],
   "titulo": {
-   "pt": "Provérbios 11",
-   "en": "Proverbs 11",
-   "es": "Proverbios 11"
+   "pt": "Jeremias 49-50",
+   "en": "Jeremiah 49-50",
+   "es": "Jeremías 49-50"
+  },
+  "ref": "Jeremias 49-50",
+  "extra": {
+   "pt": "Salmos 7",
+   "en": "Psalms 7",
+   "es": "Salmos 7"
   },
   "tema": {
    "pt": "Graça",
@@ -3744,11 +5936,21 @@
  },
  {
   "dia": 198,
-  "ref": "Proverbs 14",
+  "capitulos": [
+   "JER:51",
+   "JER:52",
+   "PSA:8"
+  ],
   "titulo": {
-   "pt": "Provérbios 14",
-   "en": "Proverbs 14",
-   "es": "Proverbios 14"
+   "pt": "Jeremias 51-52",
+   "en": "Jeremiah 51-52",
+   "es": "Jeremías 51-52"
+  },
+  "ref": "Jeremias 51-52",
+  "extra": {
+   "pt": "Salmos 8",
+   "en": "Psalms 8",
+   "es": "Salmos 8"
   },
   "tema": {
    "pt": "Amor",
@@ -3763,11 +5965,22 @@
  },
  {
   "dia": 199,
-  "ref": "Proverbs 17",
+  "capitulos": [
+   "LAM:1",
+   "LAM:2",
+   "LAM:3",
+   "PSA:9"
+  ],
   "titulo": {
-   "pt": "Provérbios 17",
-   "en": "Proverbs 17",
-   "es": "Proverbios 17"
+   "pt": "Lamentações 1-3",
+   "en": "Lamentations 1-3",
+   "es": "Lamentaciones 1-3"
+  },
+  "ref": "Lamentações 1-3",
+  "extra": {
+   "pt": "Salmos 9",
+   "en": "Psalms 9",
+   "es": "Salmos 9"
   },
   "tema": {
    "pt": "Amor",
@@ -3782,11 +5995,21 @@
  },
  {
   "dia": 200,
-  "ref": "Proverbs 21",
+  "capitulos": [
+   "LAM:4",
+   "LAM:5",
+   "PSA:10"
+  ],
   "titulo": {
-   "pt": "Provérbios 21",
-   "en": "Proverbs 21",
-   "es": "Proverbios 21"
+   "pt": "Lamentações 4-5",
+   "en": "Lamentations 4-5",
+   "es": "Lamentaciones 4-5"
+  },
+  "ref": "Lamentações 4-5",
+  "extra": {
+   "pt": "Salmos 10",
+   "en": "Psalms 10",
+   "es": "Salmos 10"
   },
   "tema": {
    "pt": "Oração",
@@ -3801,11 +6024,22 @@
  },
  {
   "dia": 201,
-  "ref": "Proverbs 24",
+  "capitulos": [
+   "EZK:1",
+   "EZK:2",
+   "EZK:3",
+   "PSA:11"
+  ],
   "titulo": {
-   "pt": "Provérbios 24",
-   "en": "Proverbs 24",
-   "es": "Proverbios 24"
+   "pt": "Ezequiel 1-3",
+   "en": "Ezekiel 1-3",
+   "es": "Ezequiel 1-3"
+  },
+  "ref": "Ezequiel 1-3",
+  "extra": {
+   "pt": "Salmos 11",
+   "en": "Psalms 11",
+   "es": "Salmos 11"
   },
   "tema": {
    "pt": "Amor",
@@ -3820,11 +6054,22 @@
  },
  {
   "dia": 202,
-  "ref": "Proverbs 27",
+  "capitulos": [
+   "EZK:4",
+   "EZK:5",
+   "EZK:6",
+   "PSA:12"
+  ],
   "titulo": {
-   "pt": "Provérbios 27",
-   "en": "Proverbs 27",
-   "es": "Proverbios 27"
+   "pt": "Ezequiel 4-6",
+   "en": "Ezekiel 4-6",
+   "es": "Ezequiel 4-6"
+  },
+  "ref": "Ezequiel 4-6",
+  "extra": {
+   "pt": "Salmos 12",
+   "en": "Psalms 12",
+   "es": "Salmos 12"
   },
   "tema": {
    "pt": "Graça",
@@ -3839,11 +6084,22 @@
  },
  {
   "dia": 203,
-  "ref": "Proverbs 31",
+  "capitulos": [
+   "EZK:7",
+   "EZK:8",
+   "EZK:9",
+   "PSA:13"
+  ],
   "titulo": {
-   "pt": "Provérbios 31",
-   "en": "Proverbs 31",
-   "es": "Proverbios 31"
+   "pt": "Ezequiel 7-9",
+   "en": "Ezekiel 7-9",
+   "es": "Ezequiel 7-9"
+  },
+  "ref": "Ezequiel 7-9",
+  "extra": {
+   "pt": "Salmos 13",
+   "en": "Psalms 13",
+   "es": "Salmos 13"
   },
   "tema": {
    "pt": "Louvor",
@@ -3858,11 +6114,22 @@
  },
  {
   "dia": 204,
-  "ref": "Ecclesiastes 3",
+  "capitulos": [
+   "EZK:10",
+   "EZK:11",
+   "EZK:12",
+   "PSA:14"
+  ],
   "titulo": {
-   "pt": "Eclesiastes 3",
-   "en": "Ecclesiastes 3",
-   "es": "Eclesiastés 3"
+   "pt": "Ezequiel 10-12",
+   "en": "Ezekiel 10-12",
+   "es": "Ezequiel 10-12"
+  },
+  "ref": "Ezequiel 10-12",
+  "extra": {
+   "pt": "Salmos 14",
+   "en": "Psalms 14",
+   "es": "Salmos 14"
   },
   "tema": {
    "pt": "Graça",
@@ -3877,11 +6144,22 @@
  },
  {
   "dia": 205,
-  "ref": "Ecclesiastes 6",
+  "capitulos": [
+   "EZK:13",
+   "EZK:14",
+   "EZK:15",
+   "PSA:15"
+  ],
   "titulo": {
-   "pt": "Eclesiastes 6",
-   "en": "Ecclesiastes 6",
-   "es": "Eclesiastés 6"
+   "pt": "Ezequiel 13-15",
+   "en": "Ezekiel 13-15",
+   "es": "Ezequiel 13-15"
+  },
+  "ref": "Ezequiel 13-15",
+  "extra": {
+   "pt": "Salmos 15",
+   "en": "Psalms 15",
+   "es": "Salmos 15"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -3896,11 +6174,22 @@
  },
  {
   "dia": 206,
-  "ref": "Ecclesiastes 9",
+  "capitulos": [
+   "EZK:16",
+   "EZK:17",
+   "EZK:18",
+   "PSA:16"
+  ],
   "titulo": {
-   "pt": "Eclesiastes 9",
-   "en": "Ecclesiastes 9",
-   "es": "Eclesiastés 9"
+   "pt": "Ezequiel 16-18",
+   "en": "Ezekiel 16-18",
+   "es": "Ezequiel 16-18"
+  },
+  "ref": "Ezequiel 16-18",
+  "extra": {
+   "pt": "Salmos 16",
+   "en": "Psalms 16",
+   "es": "Salmos 16"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -3915,11 +6204,22 @@
  },
  {
   "dia": 207,
-  "ref": "Song of Solomon 1",
+  "capitulos": [
+   "EZK:19",
+   "EZK:20",
+   "EZK:21",
+   "PSA:17"
+  ],
   "titulo": {
-   "pt": "Cântico dos Cânticos 1",
-   "en": "Song of Solomon 1",
-   "es": "Cantar de los Cantares 1"
+   "pt": "Ezequiel 19-21",
+   "en": "Ezekiel 19-21",
+   "es": "Ezequiel 19-21"
+  },
+  "ref": "Ezequiel 19-21",
+  "extra": {
+   "pt": "Salmos 17",
+   "en": "Psalms 17",
+   "es": "Salmos 17"
   },
   "tema": {
    "pt": "Fé",
@@ -3934,11 +6234,22 @@
  },
  {
   "dia": 208,
-  "ref": "Song of Solomon 4",
+  "capitulos": [
+   "EZK:22",
+   "EZK:23",
+   "EZK:24",
+   "PSA:18"
+  ],
   "titulo": {
-   "pt": "Cântico dos Cânticos 4",
-   "en": "Song of Solomon 4",
-   "es": "Cantar de los Cantares 4"
+   "pt": "Ezequiel 22-24",
+   "en": "Ezekiel 22-24",
+   "es": "Ezequiel 22-24"
+  },
+  "ref": "Ezequiel 22-24",
+  "extra": {
+   "pt": "Salmos 18",
+   "en": "Psalms 18",
+   "es": "Salmos 18"
   },
   "tema": {
    "pt": "Poder",
@@ -3953,11 +6264,22 @@
  },
  {
   "dia": 209,
-  "ref": "Song of Solomon 7",
+  "capitulos": [
+   "EZK:25",
+   "EZK:26",
+   "EZK:27",
+   "PSA:19"
+  ],
   "titulo": {
-   "pt": "Cântico dos Cânticos 7",
-   "en": "Song of Solomon 7",
-   "es": "Cantar de los Cantares 7"
+   "pt": "Ezequiel 25-27",
+   "en": "Ezekiel 25-27",
+   "es": "Ezequiel 25-27"
+  },
+  "ref": "Ezequiel 25-27",
+  "extra": {
+   "pt": "Salmos 19",
+   "en": "Psalms 19",
+   "es": "Salmos 19"
   },
   "tema": {
    "pt": "Vida",
@@ -3972,11 +6294,22 @@
  },
  {
   "dia": 210,
-  "ref": "Isaiah 2",
+  "capitulos": [
+   "EZK:28",
+   "EZK:29",
+   "EZK:30",
+   "PSA:20"
+  ],
   "titulo": {
-   "pt": "Isaías 2",
-   "en": "Isaiah 2",
-   "es": "Isaías 2"
+   "pt": "Ezequiel 28-30",
+   "en": "Ezekiel 28-30",
+   "es": "Ezequiel 28-30"
+  },
+  "ref": "Ezequiel 28-30",
+  "extra": {
+   "pt": "Salmos 20",
+   "en": "Psalms 20",
+   "es": "Salmos 20"
   },
   "tema": {
    "pt": "Louvor",
@@ -3991,11 +6324,22 @@
  },
  {
   "dia": 211,
-  "ref": "Isaiah 6",
+  "capitulos": [
+   "EZK:31",
+   "EZK:32",
+   "EZK:33",
+   "PSA:21"
+  ],
   "titulo": {
-   "pt": "Isaías 6",
-   "en": "Isaiah 6",
-   "es": "Isaías 6"
+   "pt": "Ezequiel 31-33",
+   "en": "Ezekiel 31-33",
+   "es": "Ezequiel 31-33"
+  },
+  "ref": "Ezequiel 31-33",
+  "extra": {
+   "pt": "Salmos 21",
+   "en": "Psalms 21",
+   "es": "Salmos 21"
   },
   "tema": {
    "pt": "Providência",
@@ -4010,11 +6354,22 @@
  },
  {
   "dia": 212,
-  "ref": "Isaiah 9",
+  "capitulos": [
+   "EZK:34",
+   "EZK:35",
+   "EZK:36",
+   "PSA:22"
+  ],
   "titulo": {
-   "pt": "Isaías 9",
-   "en": "Isaiah 9",
-   "es": "Isaías 9"
+   "pt": "Ezequiel 34-36",
+   "en": "Ezekiel 34-36",
+   "es": "Ezequiel 34-36"
+  },
+  "ref": "Ezequiel 34-36",
+  "extra": {
+   "pt": "Salmos 22",
+   "en": "Psalms 22",
+   "es": "Salmos 22"
   },
   "tema": {
    "pt": "Perdão",
@@ -4029,11 +6384,22 @@
  },
  {
   "dia": 213,
-  "ref": "Isaiah 12",
+  "capitulos": [
+   "EZK:37",
+   "EZK:38",
+   "EZK:39",
+   "PSA:23"
+  ],
   "titulo": {
-   "pt": "Isaías 12",
-   "en": "Isaiah 12",
-   "es": "Isaías 12"
+   "pt": "Ezequiel 37-39",
+   "en": "Ezekiel 37-39",
+   "es": "Ezequiel 37-39"
+  },
+  "ref": "Ezequiel 37-39",
+  "extra": {
+   "pt": "Salmos 23",
+   "en": "Psalms 23",
+   "es": "Salmos 23"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -4048,11 +6414,22 @@
  },
  {
   "dia": 214,
-  "ref": "Isaiah 15",
+  "capitulos": [
+   "EZK:40",
+   "EZK:41",
+   "EZK:42",
+   "PSA:24"
+  ],
   "titulo": {
-   "pt": "Isaías 15",
-   "en": "Isaiah 15",
-   "es": "Isaías 15"
+   "pt": "Ezequiel 40-42",
+   "en": "Ezekiel 40-42",
+   "es": "Ezequiel 40-42"
+  },
+  "ref": "Ezequiel 40-42",
+  "extra": {
+   "pt": "Salmos 24",
+   "en": "Psalms 24",
+   "es": "Salmos 24"
   },
   "tema": {
    "pt": "Amor",
@@ -4067,11 +6444,22 @@
  },
  {
   "dia": 215,
-  "ref": "Isaiah 19",
+  "capitulos": [
+   "EZK:43",
+   "EZK:44",
+   "EZK:45",
+   "PSA:25"
+  ],
   "titulo": {
-   "pt": "Isaías 19",
-   "en": "Isaiah 19",
-   "es": "Isaías 19"
+   "pt": "Ezequiel 43-45",
+   "en": "Ezekiel 43-45",
+   "es": "Ezequiel 43-45"
+  },
+  "ref": "Ezequiel 43-45",
+  "extra": {
+   "pt": "Salmos 25",
+   "en": "Psalms 25",
+   "es": "Salmos 25"
   },
   "tema": {
    "pt": "Vida",
@@ -4086,11 +6474,22 @@
  },
  {
   "dia": 216,
-  "ref": "Isaiah 22",
+  "capitulos": [
+   "EZK:46",
+   "EZK:47",
+   "EZK:48",
+   "PSA:26"
+  ],
   "titulo": {
-   "pt": "Isaías 22",
-   "en": "Isaiah 22",
-   "es": "Isaías 22"
+   "pt": "Ezequiel 46-48",
+   "en": "Ezekiel 46-48",
+   "es": "Ezequiel 46-48"
+  },
+  "ref": "Ezequiel 46-48",
+  "extra": {
+   "pt": "Salmos 26",
+   "en": "Psalms 26",
+   "es": "Salmos 26"
   },
   "tema": {
    "pt": "Justiça",
@@ -4105,11 +6504,21 @@
  },
  {
   "dia": 217,
-  "ref": "Isaiah 25",
+  "capitulos": [
+   "DAN:1",
+   "DAN:2",
+   "PSA:27"
+  ],
   "titulo": {
-   "pt": "Isaías 25",
-   "en": "Isaiah 25",
-   "es": "Isaías 25"
+   "pt": "Daniel 1-2",
+   "en": "Daniel 1-2",
+   "es": "Daniel 1-2"
+  },
+  "ref": "Daniel 1-2",
+  "extra": {
+   "pt": "Salmos 27",
+   "en": "Psalms 27",
+   "es": "Salmos 27"
   },
   "tema": {
    "pt": "Amor",
@@ -4124,11 +6533,21 @@
  },
  {
   "dia": 218,
-  "ref": "Isaiah 28",
+  "capitulos": [
+   "DAN:3",
+   "DAN:4",
+   "PSA:28"
+  ],
   "titulo": {
-   "pt": "Isaías 28",
-   "en": "Isaiah 28",
-   "es": "Isaías 28"
+   "pt": "Daniel 3-4",
+   "en": "Daniel 3-4",
+   "es": "Daniel 3-4"
+  },
+  "ref": "Daniel 3-4",
+  "extra": {
+   "pt": "Salmos 28",
+   "en": "Psalms 28",
+   "es": "Salmos 28"
   },
   "tema": {
    "pt": "Esperança",
@@ -4143,11 +6562,22 @@
  },
  {
   "dia": 219,
-  "ref": "Isaiah 32",
+  "capitulos": [
+   "DAN:5",
+   "DAN:6",
+   "DAN:7",
+   "PSA:29"
+  ],
   "titulo": {
-   "pt": "Isaías 32",
-   "en": "Isaiah 32",
-   "es": "Isaías 32"
+   "pt": "Daniel 5-7",
+   "en": "Daniel 5-7",
+   "es": "Daniel 5-7"
+  },
+  "ref": "Daniel 5-7",
+  "extra": {
+   "pt": "Salmos 29",
+   "en": "Psalms 29",
+   "es": "Salmos 29"
   },
   "tema": {
    "pt": "Oração",
@@ -4162,11 +6592,22 @@
  },
  {
   "dia": 220,
-  "ref": "Isaiah 35",
+  "capitulos": [
+   "DAN:8",
+   "DAN:9",
+   "DAN:10",
+   "PSA:30"
+  ],
   "titulo": {
-   "pt": "Isaías 35",
-   "en": "Isaiah 35",
-   "es": "Isaías 35"
+   "pt": "Daniel 8-10",
+   "en": "Daniel 8-10",
+   "es": "Daniel 8-10"
+  },
+  "ref": "Daniel 8-10",
+  "extra": {
+   "pt": "Salmos 30",
+   "en": "Psalms 30",
+   "es": "Salmos 30"
   },
   "tema": {
    "pt": "Paciência",
@@ -4181,11 +6622,21 @@
  },
  {
   "dia": 221,
-  "ref": "Isaiah 38",
+  "capitulos": [
+   "DAN:11",
+   "DAN:12",
+   "PSA:31"
+  ],
   "titulo": {
-   "pt": "Isaías 38",
-   "en": "Isaiah 38",
-   "es": "Isaías 38"
+   "pt": "Daniel 11-12",
+   "en": "Daniel 11-12",
+   "es": "Daniel 11-12"
+  },
+  "ref": "Daniel 11-12",
+  "extra": {
+   "pt": "Salmos 31",
+   "en": "Psalms 31",
+   "es": "Salmos 31"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -4200,11 +6651,22 @@
  },
  {
   "dia": 222,
-  "ref": "Isaiah 41",
+  "capitulos": [
+   "HOS:1",
+   "HOS:2",
+   "HOS:3",
+   "PSA:32"
+  ],
   "titulo": {
-   "pt": "Isaías 41",
-   "en": "Isaiah 41",
-   "es": "Isaías 41"
+   "pt": "Oséias 1-3",
+   "en": "Hosea 1-3",
+   "es": "Oseas 1-3"
+  },
+  "ref": "Oséias 1-3",
+  "extra": {
+   "pt": "Salmos 32",
+   "en": "Psalms 32",
+   "es": "Salmos 32"
   },
   "tema": {
    "pt": "Paz",
@@ -4219,11 +6681,22 @@
  },
  {
   "dia": 223,
-  "ref": "Isaiah 45",
+  "capitulos": [
+   "HOS:4",
+   "HOS:5",
+   "HOS:6",
+   "PSA:33"
+  ],
   "titulo": {
-   "pt": "Isaías 45",
-   "en": "Isaiah 45",
-   "es": "Isaías 45"
+   "pt": "Oséias 4-6",
+   "en": "Hosea 4-6",
+   "es": "Oseas 4-6"
+  },
+  "ref": "Oséias 4-6",
+  "extra": {
+   "pt": "Salmos 33",
+   "en": "Psalms 33",
+   "es": "Salmos 33"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -4238,11 +6711,22 @@
  },
  {
   "dia": 224,
-  "ref": "Isaiah 48",
+  "capitulos": [
+   "HOS:7",
+   "HOS:8",
+   "HOS:9",
+   "PSA:34"
+  ],
   "titulo": {
-   "pt": "Isaías 48",
-   "en": "Isaiah 48",
-   "es": "Isaías 48"
+   "pt": "Oséias 7-9",
+   "en": "Hosea 7-9",
+   "es": "Oseas 7-9"
+  },
+  "ref": "Oséias 7-9",
+  "extra": {
+   "pt": "Salmos 34",
+   "en": "Psalms 34",
+   "es": "Salmos 34"
   },
   "tema": {
    "pt": "Fé",
@@ -4257,11 +6741,22 @@
  },
  {
   "dia": 225,
-  "ref": "Isaiah 51",
+  "capitulos": [
+   "HOS:10",
+   "HOS:11",
+   "HOS:12",
+   "PSA:35"
+  ],
   "titulo": {
-   "pt": "Isaías 51",
-   "en": "Isaiah 51",
-   "es": "Isaías 51"
+   "pt": "Oséias 10-12",
+   "en": "Hosea 10-12",
+   "es": "Oseas 10-12"
+  },
+  "ref": "Oséias 10-12",
+  "extra": {
+   "pt": "Salmos 35",
+   "en": "Psalms 35",
+   "es": "Salmos 35"
   },
   "tema": {
    "pt": "Aliança",
@@ -4276,11 +6771,21 @@
  },
  {
   "dia": 226,
-  "ref": "Isaiah 54",
+  "capitulos": [
+   "HOS:13",
+   "HOS:14",
+   "PSA:36"
+  ],
   "titulo": {
-   "pt": "Isaías 54",
-   "en": "Isaiah 54",
-   "es": "Isaías 54"
+   "pt": "Oséias 13-14",
+   "en": "Hosea 13-14",
+   "es": "Oseas 13-14"
+  },
+  "ref": "Oséias 13-14",
+  "extra": {
+   "pt": "Salmos 36",
+   "en": "Psalms 36",
+   "es": "Salmos 36"
   },
   "tema": {
    "pt": "Criação",
@@ -4295,11 +6800,22 @@
  },
  {
   "dia": 227,
-  "ref": "Isaiah 58",
+  "capitulos": [
+   "JOL:1",
+   "JOL:2",
+   "JOL:3",
+   "PSA:37"
+  ],
   "titulo": {
-   "pt": "Isaías 58",
-   "en": "Isaiah 58",
-   "es": "Isaías 58"
+   "pt": "Joel 1-3",
+   "en": "Joel 1-3",
+   "es": "Joel 1-3"
+  },
+  "ref": "Joel 1-3",
+  "extra": {
+   "pt": "Salmos 37",
+   "en": "Psalms 37",
+   "es": "Salmos 37"
   },
   "tema": {
    "pt": "Paciência",
@@ -4314,11 +6830,22 @@
  },
  {
   "dia": 228,
-  "ref": "Isaiah 61",
+  "capitulos": [
+   "AMO:1",
+   "AMO:2",
+   "AMO:3",
+   "PSA:38"
+  ],
   "titulo": {
-   "pt": "Isaías 61",
-   "en": "Isaiah 61",
-   "es": "Isaías 61"
+   "pt": "Amós 1-3",
+   "en": "Amos 1-3",
+   "es": "Amós 1-3"
+  },
+  "ref": "Amós 1-3",
+  "extra": {
+   "pt": "Salmos 38",
+   "en": "Psalms 38",
+   "es": "Salmos 38"
   },
   "tema": {
    "pt": "Louvor",
@@ -4333,11 +6860,22 @@
  },
  {
   "dia": 229,
-  "ref": "Isaiah 64",
+  "capitulos": [
+   "AMO:4",
+   "AMO:5",
+   "AMO:6",
+   "PSA:39"
+  ],
   "titulo": {
-   "pt": "Isaías 64",
-   "en": "Isaiah 64",
-   "es": "Isaías 64"
+   "pt": "Amós 4-6",
+   "en": "Amos 4-6",
+   "es": "Amós 4-6"
+  },
+  "ref": "Amós 4-6",
+  "extra": {
+   "pt": "Salmos 39",
+   "en": "Psalms 39",
+   "es": "Salmos 39"
   },
   "tema": {
    "pt": "Presença",
@@ -4352,11 +6890,22 @@
  },
  {
   "dia": 230,
-  "ref": "Jeremiah 1",
+  "capitulos": [
+   "AMO:7",
+   "AMO:8",
+   "AMO:9",
+   "PSA:41"
+  ],
   "titulo": {
-   "pt": "Jeremias 1",
-   "en": "Jeremiah 1",
-   "es": "Jeremías 1"
+   "pt": "Amós 7-9",
+   "en": "Amos 7-9",
+   "es": "Amós 7-9"
+  },
+  "ref": "Amós 7-9",
+  "extra": {
+   "pt": "Salmos 41",
+   "en": "Psalms 41",
+   "es": "Salmos 41"
   },
   "tema": {
    "pt": "Aliança",
@@ -4371,11 +6920,20 @@
  },
  {
   "dia": 231,
-  "ref": "Jeremiah 5",
+  "capitulos": [
+   "OBA:1",
+   "PSA:42"
+  ],
   "titulo": {
-   "pt": "Jeremias 5",
-   "en": "Jeremiah 5",
-   "es": "Jeremías 5"
+   "pt": "Obadias 1",
+   "en": "Obadiah 1",
+   "es": "Abdías 1"
+  },
+  "ref": "Obadias 1",
+  "extra": {
+   "pt": "Salmos 42",
+   "en": "Psalms 42",
+   "es": "Salmos 42"
   },
   "tema": {
    "pt": "Perdão",
@@ -4390,11 +6948,23 @@
  },
  {
   "dia": 232,
-  "ref": "Jeremiah 8",
+  "capitulos": [
+   "JON:1",
+   "JON:2",
+   "JON:3",
+   "JON:4",
+   "PSA:43"
+  ],
   "titulo": {
-   "pt": "Jeremias 8",
-   "en": "Jeremiah 8",
-   "es": "Jeremías 8"
+   "pt": "Jonas 1-4",
+   "en": "Jonah 1-4",
+   "es": "Jonás 1-4"
+  },
+  "ref": "Jonas 1-4",
+  "extra": {
+   "pt": "Salmos 43",
+   "en": "Psalms 43",
+   "es": "Salmos 43"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -4409,11 +6979,22 @@
  },
  {
   "dia": 233,
-  "ref": "Jeremiah 11",
+  "capitulos": [
+   "MIC:1",
+   "MIC:2",
+   "MIC:3",
+   "PSA:44"
+  ],
   "titulo": {
-   "pt": "Jeremias 11",
-   "en": "Jeremiah 11",
-   "es": "Jeremías 11"
+   "pt": "Miquéias 1-3",
+   "en": "Micah 1-3",
+   "es": "Miqueas 1-3"
+  },
+  "ref": "Miquéias 1-3",
+  "extra": {
+   "pt": "Salmos 44",
+   "en": "Psalms 44",
+   "es": "Salmos 44"
   },
   "tema": {
    "pt": "Humildade",
@@ -4428,11 +7009,21 @@
  },
  {
   "dia": 234,
-  "ref": "Jeremiah 15",
+  "capitulos": [
+   "MIC:4",
+   "MIC:5",
+   "PSA:45"
+  ],
   "titulo": {
-   "pt": "Jeremias 15",
-   "en": "Jeremiah 15",
-   "es": "Jeremías 15"
+   "pt": "Miquéias 4-5",
+   "en": "Micah 4-5",
+   "es": "Miqueas 4-5"
+  },
+  "ref": "Miquéias 4-5",
+  "extra": {
+   "pt": "Salmos 45",
+   "en": "Psalms 45",
+   "es": "Salmos 45"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -4447,11 +7038,21 @@
  },
  {
   "dia": 235,
-  "ref": "Jeremiah 18",
+  "capitulos": [
+   "MIC:6",
+   "MIC:7",
+   "PSA:46"
+  ],
   "titulo": {
-   "pt": "Jeremias 18",
-   "en": "Jeremiah 18",
-   "es": "Jeremías 18"
+   "pt": "Miquéias 6-7",
+   "en": "Micah 6-7",
+   "es": "Miqueas 6-7"
+  },
+  "ref": "Miquéias 6-7",
+  "extra": {
+   "pt": "Salmos 46",
+   "en": "Psalms 46",
+   "es": "Salmos 46"
   },
   "tema": {
    "pt": "Graça",
@@ -4466,11 +7067,22 @@
  },
  {
   "dia": 236,
-  "ref": "Jeremiah 21",
+  "capitulos": [
+   "NAM:1",
+   "NAM:2",
+   "NAM:3",
+   "PSA:47"
+  ],
   "titulo": {
-   "pt": "Jeremias 21",
-   "en": "Jeremiah 21",
-   "es": "Jeremías 21"
+   "pt": "Naum 1-3",
+   "en": "Nahum 1-3",
+   "es": "Nahúm 1-3"
+  },
+  "ref": "Naum 1-3",
+  "extra": {
+   "pt": "Salmos 47",
+   "en": "Psalms 47",
+   "es": "Salmos 47"
   },
   "tema": {
    "pt": "Justiça",
@@ -4485,11 +7097,22 @@
  },
  {
   "dia": 237,
-  "ref": "Jeremiah 24",
+  "capitulos": [
+   "HAB:1",
+   "HAB:2",
+   "HAB:3",
+   "PSA:48"
+  ],
   "titulo": {
-   "pt": "Jeremias 24",
-   "en": "Jeremiah 24",
-   "es": "Jeremías 24"
+   "pt": "Habacuque 1-3",
+   "en": "Habakkuk 1-3",
+   "es": "Habacuc 1-3"
+  },
+  "ref": "Habacuque 1-3",
+  "extra": {
+   "pt": "Salmos 48",
+   "en": "Psalms 48",
+   "es": "Salmos 48"
   },
   "tema": {
    "pt": "Criação",
@@ -4504,11 +7127,22 @@
  },
  {
   "dia": 238,
-  "ref": "Jeremiah 28",
+  "capitulos": [
+   "ZEP:1",
+   "ZEP:2",
+   "ZEP:3",
+   "PSA:49"
+  ],
   "titulo": {
-   "pt": "Jeremias 28",
-   "en": "Jeremiah 28",
-   "es": "Jeremías 28"
+   "pt": "Sofonias 1-3",
+   "en": "Zephaniah 1-3",
+   "es": "Sofonías 1-3"
+  },
+  "ref": "Sofonias 1-3",
+  "extra": {
+   "pt": "Salmos 49",
+   "en": "Psalms 49",
+   "es": "Salmos 49"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -4523,11 +7157,21 @@
  },
  {
   "dia": 239,
-  "ref": "Jeremiah 31",
+  "capitulos": [
+   "HAG:1",
+   "HAG:2",
+   "PSA:50"
+  ],
   "titulo": {
-   "pt": "Jeremias 31",
-   "en": "Jeremiah 31",
-   "es": "Jeremías 31"
+   "pt": "Ageu 1-2",
+   "en": "Haggai 1-2",
+   "es": "Hageo 1-2"
+  },
+  "ref": "Ageu 1-2",
+  "extra": {
+   "pt": "Salmos 50",
+   "en": "Psalms 50",
+   "es": "Salmos 50"
   },
   "tema": {
    "pt": "Amor",
@@ -4542,11 +7186,22 @@
  },
  {
   "dia": 240,
-  "ref": "Jeremiah 34",
+  "capitulos": [
+   "ZEC:1",
+   "ZEC:2",
+   "ZEC:3",
+   "PSA:51"
+  ],
   "titulo": {
-   "pt": "Jeremias 34",
-   "en": "Jeremiah 34",
-   "es": "Jeremías 34"
+   "pt": "Zacarias 1-3",
+   "en": "Zechariah 1-3",
+   "es": "Zacarías 1-3"
+  },
+  "ref": "Zacarias 1-3",
+  "extra": {
+   "pt": "Salmos 51",
+   "en": "Psalms 51",
+   "es": "Salmos 51"
   },
   "tema": {
    "pt": "Paz",
@@ -4561,11 +7216,22 @@
  },
  {
   "dia": 241,
-  "ref": "Jeremiah 37",
+  "capitulos": [
+   "ZEC:4",
+   "ZEC:5",
+   "ZEC:6",
+   "PSA:52"
+  ],
   "titulo": {
-   "pt": "Jeremias 37",
-   "en": "Jeremiah 37",
-   "es": "Jeremías 37"
+   "pt": "Zacarias 4-6",
+   "en": "Zechariah 4-6",
+   "es": "Zacarías 4-6"
+  },
+  "ref": "Zacarias 4-6",
+  "extra": {
+   "pt": "Salmos 52",
+   "en": "Psalms 52",
+   "es": "Salmos 52"
   },
   "tema": {
    "pt": "Perdão",
@@ -4580,11 +7246,22 @@
  },
  {
   "dia": 242,
-  "ref": "Jeremiah 41",
+  "capitulos": [
+   "ZEC:7",
+   "ZEC:8",
+   "ZEC:9",
+   "PSA:53"
+  ],
   "titulo": {
-   "pt": "Jeremias 41",
-   "en": "Jeremiah 41",
-   "es": "Jeremías 41"
+   "pt": "Zacarias 7-9",
+   "en": "Zechariah 7-9",
+   "es": "Zacarías 7-9"
+  },
+  "ref": "Zacarias 7-9",
+  "extra": {
+   "pt": "Salmos 53",
+   "en": "Psalms 53",
+   "es": "Salmos 53"
   },
   "tema": {
    "pt": "Justiça",
@@ -4599,11 +7276,22 @@
  },
  {
   "dia": 243,
-  "ref": "Jeremiah 44",
+  "capitulos": [
+   "ZEC:10",
+   "ZEC:11",
+   "ZEC:12",
+   "PSA:54"
+  ],
   "titulo": {
-   "pt": "Jeremias 44",
-   "en": "Jeremiah 44",
-   "es": "Jeremías 44"
+   "pt": "Zacarias 10-12",
+   "en": "Zechariah 10-12",
+   "es": "Zacarías 10-12"
+  },
+  "ref": "Zacarias 10-12",
+  "extra": {
+   "pt": "Salmos 54",
+   "en": "Psalms 54",
+   "es": "Salmos 54"
   },
   "tema": {
    "pt": "Paciência",
@@ -4618,11 +7306,21 @@
  },
  {
   "dia": 244,
-  "ref": "Jeremiah 47",
+  "capitulos": [
+   "ZEC:13",
+   "ZEC:14",
+   "PSA:55"
+  ],
   "titulo": {
-   "pt": "Jeremias 47",
-   "en": "Jeremiah 47",
-   "es": "Jeremías 47"
+   "pt": "Zacarias 13-14",
+   "en": "Zechariah 13-14",
+   "es": "Zacarías 13-14"
+  },
+  "ref": "Zacarias 13-14",
+  "extra": {
+   "pt": "Salmos 55",
+   "en": "Psalms 55",
+   "es": "Salmos 55"
   },
   "tema": {
    "pt": "Louvor",
@@ -4637,11 +7335,23 @@
  },
  {
   "dia": 245,
-  "ref": "Jeremiah 50",
+  "capitulos": [
+   "MAL:1",
+   "MAL:2",
+   "MAL:3",
+   "MAL:4",
+   "PSA:56"
+  ],
   "titulo": {
-   "pt": "Jeremias 50",
-   "en": "Jeremiah 50",
-   "es": "Jeremías 50"
+   "pt": "Malaquias 1-4",
+   "en": "Malachi 1-4",
+   "es": "Malaquías 1-4"
+  },
+  "ref": "Malaquias 1-4",
+  "extra": {
+   "pt": "Salmos 56",
+   "en": "Psalms 56",
+   "es": "Salmos 56"
   },
   "tema": {
    "pt": "Perdão",
@@ -4656,11 +7366,20 @@
  },
  {
   "dia": 246,
-  "ref": "Lamentations 2",
+  "capitulos": [
+   "MAT:1",
+   "PSA:57"
+  ],
   "titulo": {
-   "pt": "Lamentações 2",
-   "en": "Lamentations 2",
-   "es": "Lamentaciones 2"
+   "pt": "Mateus 1",
+   "en": "Matthew 1",
+   "es": "Mateo 1"
+  },
+  "ref": "Mateus 1",
+  "extra": {
+   "pt": "Salmos 57",
+   "en": "Psalms 57",
+   "es": "Salmos 57"
   },
   "tema": {
    "pt": "Obediência",
@@ -4675,11 +7394,20 @@
  },
  {
   "dia": 247,
-  "ref": "Lamentations 5",
+  "capitulos": [
+   "MAT:2",
+   "PSA:58"
+  ],
   "titulo": {
-   "pt": "Lamentações 5",
-   "en": "Lamentations 5",
-   "es": "Lamentaciones 5"
+   "pt": "Mateus 2",
+   "en": "Matthew 2",
+   "es": "Mateo 2"
+  },
+  "ref": "Mateus 2",
+  "extra": {
+   "pt": "Salmos 58",
+   "en": "Psalms 58",
+   "es": "Salmos 58"
   },
   "tema": {
    "pt": "Graça",
@@ -4694,11 +7422,20 @@
  },
  {
   "dia": 248,
-  "ref": "Ezekiel 3",
+  "capitulos": [
+   "MAT:3",
+   "PSA:59"
+  ],
   "titulo": {
-   "pt": "Ezequiel 3",
-   "en": "Ezekiel 3",
-   "es": "Ezequiel 3"
+   "pt": "Mateus 3",
+   "en": "Matthew 3",
+   "es": "Mateo 3"
+  },
+  "ref": "Mateus 3",
+  "extra": {
+   "pt": "Salmos 59",
+   "en": "Psalms 59",
+   "es": "Salmos 59"
   },
   "tema": {
    "pt": "Oração",
@@ -4713,11 +7450,20 @@
  },
  {
   "dia": 249,
-  "ref": "Ezekiel 6",
+  "capitulos": [
+   "MAT:4",
+   "PSA:60"
+  ],
   "titulo": {
-   "pt": "Ezequiel 6",
-   "en": "Ezekiel 6",
-   "es": "Ezequiel 6"
+   "pt": "Mateus 4",
+   "en": "Matthew 4",
+   "es": "Mateo 4"
+  },
+  "ref": "Mateus 4",
+  "extra": {
+   "pt": "Salmos 60",
+   "en": "Psalms 60",
+   "es": "Salmos 60"
   },
   "tema": {
    "pt": "Esperança",
@@ -4732,11 +7478,20 @@
  },
  {
   "dia": 250,
-  "ref": "Ezekiel 10",
+  "capitulos": [
+   "MAT:5",
+   "PSA:61"
+  ],
   "titulo": {
-   "pt": "Ezequiel 10",
-   "en": "Ezekiel 10",
-   "es": "Ezequiel 10"
+   "pt": "Mateus 5",
+   "en": "Matthew 5",
+   "es": "Mateo 5"
+  },
+  "ref": "Mateus 5",
+  "extra": {
+   "pt": "Salmos 61",
+   "en": "Psalms 61",
+   "es": "Salmos 61"
   },
   "tema": {
    "pt": "Fé",
@@ -4751,11 +7506,20 @@
  },
  {
   "dia": 251,
-  "ref": "Ezekiel 13",
+  "capitulos": [
+   "MAT:6",
+   "PSA:62"
+  ],
   "titulo": {
-   "pt": "Ezequiel 13",
-   "en": "Ezekiel 13",
-   "es": "Ezequiel 13"
+   "pt": "Mateus 6",
+   "en": "Matthew 6",
+   "es": "Mateo 6"
+  },
+  "ref": "Mateus 6",
+  "extra": {
+   "pt": "Salmos 62",
+   "en": "Psalms 62",
+   "es": "Salmos 62"
   },
   "tema": {
    "pt": "Poder",
@@ -4770,11 +7534,20 @@
  },
  {
   "dia": 252,
-  "ref": "Ezekiel 16",
+  "capitulos": [
+   "MAT:7",
+   "PSA:63"
+  ],
   "titulo": {
-   "pt": "Ezequiel 16",
-   "en": "Ezekiel 16",
-   "es": "Ezequiel 16"
+   "pt": "Mateus 7",
+   "en": "Matthew 7",
+   "es": "Mateo 7"
+  },
+  "ref": "Mateus 7",
+  "extra": {
+   "pt": "Salmos 63",
+   "en": "Psalms 63",
+   "es": "Salmos 63"
   },
   "tema": {
    "pt": "Justiça",
@@ -4789,11 +7562,20 @@
  },
  {
   "dia": 253,
-  "ref": "Ezekiel 19",
+  "capitulos": [
+   "MAT:8",
+   "PSA:64"
+  ],
   "titulo": {
-   "pt": "Ezequiel 19",
-   "en": "Ezekiel 19",
-   "es": "Ezequiel 19"
+   "pt": "Mateus 8",
+   "en": "Matthew 8",
+   "es": "Mateo 8"
+  },
+  "ref": "Mateus 8",
+  "extra": {
+   "pt": "Salmos 64",
+   "en": "Psalms 64",
+   "es": "Salmos 64"
   },
   "tema": {
    "pt": "Oração",
@@ -4808,11 +7590,20 @@
  },
  {
   "dia": 254,
-  "ref": "Ezekiel 23",
+  "capitulos": [
+   "MAT:9",
+   "PSA:65"
+  ],
   "titulo": {
-   "pt": "Ezequiel 23",
-   "en": "Ezekiel 23",
-   "es": "Ezequiel 23"
+   "pt": "Mateus 9",
+   "en": "Matthew 9",
+   "es": "Mateo 9"
+  },
+  "ref": "Mateus 9",
+  "extra": {
+   "pt": "Salmos 65",
+   "en": "Psalms 65",
+   "es": "Salmos 65"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -4827,11 +7618,20 @@
  },
  {
   "dia": 255,
-  "ref": "Ezekiel 26",
+  "capitulos": [
+   "MAT:10",
+   "PSA:66"
+  ],
   "titulo": {
-   "pt": "Ezequiel 26",
-   "en": "Ezekiel 26",
-   "es": "Ezequiel 26"
+   "pt": "Mateus 10",
+   "en": "Matthew 10",
+   "es": "Mateo 10"
+  },
+  "ref": "Mateus 10",
+  "extra": {
+   "pt": "Salmos 66",
+   "en": "Psalms 66",
+   "es": "Salmos 66"
   },
   "tema": {
    "pt": "Criação",
@@ -4846,11 +7646,20 @@
  },
  {
   "dia": 256,
-  "ref": "Ezekiel 29",
+  "capitulos": [
+   "MAT:11",
+   "PSA:67"
+  ],
   "titulo": {
-   "pt": "Ezequiel 29",
-   "en": "Ezekiel 29",
-   "es": "Ezequiel 29"
+   "pt": "Mateus 11",
+   "en": "Matthew 11",
+   "es": "Mateo 11"
+  },
+  "ref": "Mateus 11",
+  "extra": {
+   "pt": "Salmos 67",
+   "en": "Psalms 67",
+   "es": "Salmos 67"
   },
   "tema": {
    "pt": "Poder",
@@ -4865,11 +7674,20 @@
  },
  {
   "dia": 257,
-  "ref": "Ezekiel 32",
+  "capitulos": [
+   "MAT:12",
+   "PSA:68"
+  ],
   "titulo": {
-   "pt": "Ezequiel 32",
-   "en": "Ezekiel 32",
-   "es": "Ezequiel 32"
+   "pt": "Mateus 12",
+   "en": "Matthew 12",
+   "es": "Mateo 12"
+  },
+  "ref": "Mateus 12",
+  "extra": {
+   "pt": "Salmos 68",
+   "en": "Psalms 68",
+   "es": "Salmos 68"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -4884,11 +7702,20 @@
  },
  {
   "dia": 258,
-  "ref": "Ezekiel 36",
+  "capitulos": [
+   "MAT:13",
+   "PSA:69"
+  ],
   "titulo": {
-   "pt": "Ezequiel 36",
-   "en": "Ezekiel 36",
-   "es": "Ezequiel 36"
+   "pt": "Mateus 13",
+   "en": "Matthew 13",
+   "es": "Mateo 13"
+  },
+  "ref": "Mateus 13",
+  "extra": {
+   "pt": "Salmos 69",
+   "en": "Psalms 69",
+   "es": "Salmos 69"
   },
   "tema": {
    "pt": "Paciência",
@@ -4903,11 +7730,20 @@
  },
  {
   "dia": 259,
-  "ref": "Ezekiel 39",
+  "capitulos": [
+   "MAT:14",
+   "PSA:70"
+  ],
   "titulo": {
-   "pt": "Ezequiel 39",
-   "en": "Ezekiel 39",
-   "es": "Ezequiel 39"
+   "pt": "Mateus 14",
+   "en": "Matthew 14",
+   "es": "Mateo 14"
+  },
+  "ref": "Mateus 14",
+  "extra": {
+   "pt": "Salmos 70",
+   "en": "Psalms 70",
+   "es": "Salmos 70"
   },
   "tema": {
    "pt": "Obediência",
@@ -4922,11 +7758,20 @@
  },
  {
   "dia": 260,
-  "ref": "Ezekiel 42",
+  "capitulos": [
+   "MAT:15",
+   "PSA:71"
+  ],
   "titulo": {
-   "pt": "Ezequiel 42",
-   "en": "Ezekiel 42",
-   "es": "Ezequiel 42"
+   "pt": "Mateus 15",
+   "en": "Matthew 15",
+   "es": "Mateo 15"
+  },
+  "ref": "Mateus 15",
+  "extra": {
+   "pt": "Salmos 71",
+   "en": "Psalms 71",
+   "es": "Salmos 71"
   },
   "tema": {
    "pt": "Poder",
@@ -4941,11 +7786,20 @@
  },
  {
   "dia": 261,
-  "ref": "Ezekiel 45",
+  "capitulos": [
+   "MAT:16",
+   "PSA:72"
+  ],
   "titulo": {
-   "pt": "Ezequiel 45",
-   "en": "Ezekiel 45",
-   "es": "Ezequiel 45"
+   "pt": "Mateus 16",
+   "en": "Matthew 16",
+   "es": "Mateo 16"
+  },
+  "ref": "Mateus 16",
+  "extra": {
+   "pt": "Salmos 72",
+   "en": "Psalms 72",
+   "es": "Salmos 72"
   },
   "tema": {
    "pt": "Perdão",
@@ -4960,11 +7814,20 @@
  },
  {
   "dia": 262,
-  "ref": "Daniel 1",
+  "capitulos": [
+   "MAT:17",
+   "PSA:73"
+  ],
   "titulo": {
-   "pt": "Daniel 1",
-   "en": "Daniel 1",
-   "es": "Daniel 1"
+   "pt": "Mateus 17",
+   "en": "Matthew 17",
+   "es": "Mateo 17"
+  },
+  "ref": "Mateus 17",
+  "extra": {
+   "pt": "Salmos 73",
+   "en": "Psalms 73",
+   "es": "Salmos 73"
   },
   "tema": {
    "pt": "Esperança",
@@ -4979,11 +7842,20 @@
  },
  {
   "dia": 263,
-  "ref": "Daniel 4",
+  "capitulos": [
+   "MAT:18",
+   "PSA:74"
+  ],
   "titulo": {
-   "pt": "Daniel 4",
-   "en": "Daniel 4",
-   "es": "Daniel 4"
+   "pt": "Mateus 18",
+   "en": "Matthew 18",
+   "es": "Mateo 18"
+  },
+  "ref": "Mateus 18",
+  "extra": {
+   "pt": "Salmos 74",
+   "en": "Psalms 74",
+   "es": "Salmos 74"
   },
   "tema": {
    "pt": "Providência",
@@ -4998,11 +7870,20 @@
  },
  {
   "dia": 264,
-  "ref": "Daniel 7",
+  "capitulos": [
+   "MAT:19",
+   "PSA:75"
+  ],
   "titulo": {
-   "pt": "Daniel 7",
-   "en": "Daniel 7",
-   "es": "Daniel 7"
+   "pt": "Mateus 19",
+   "en": "Matthew 19",
+   "es": "Mateo 19"
+  },
+  "ref": "Mateus 19",
+  "extra": {
+   "pt": "Salmos 75",
+   "en": "Psalms 75",
+   "es": "Salmos 75"
   },
   "tema": {
    "pt": "Providência",
@@ -5017,11 +7898,20 @@
  },
  {
   "dia": 265,
-  "ref": "Daniel 10",
+  "capitulos": [
+   "MAT:20",
+   "PSA:76"
+  ],
   "titulo": {
-   "pt": "Daniel 10",
-   "en": "Daniel 10",
-   "es": "Daniel 10"
+   "pt": "Mateus 20",
+   "en": "Matthew 20",
+   "es": "Mateo 20"
+  },
+  "ref": "Mateus 20",
+  "extra": {
+   "pt": "Salmos 76",
+   "en": "Psalms 76",
+   "es": "Salmos 76"
   },
   "tema": {
    "pt": "Amor",
@@ -5036,11 +7926,20 @@
  },
  {
   "dia": 266,
-  "ref": "Hosea 2",
+  "capitulos": [
+   "MAT:21",
+   "PSA:77"
+  ],
   "titulo": {
-   "pt": "Oséias 2",
-   "en": "Hosea 2",
-   "es": "Oseas 2"
+   "pt": "Mateus 21",
+   "en": "Matthew 21",
+   "es": "Mateo 21"
+  },
+  "ref": "Mateus 21",
+  "extra": {
+   "pt": "Salmos 77",
+   "en": "Psalms 77",
+   "es": "Salmos 77"
   },
   "tema": {
    "pt": "Paciência",
@@ -5055,11 +7954,20 @@
  },
  {
   "dia": 267,
-  "ref": "Hosea 5",
+  "capitulos": [
+   "MAT:22",
+   "PSA:78"
+  ],
   "titulo": {
-   "pt": "Oséias 5",
-   "en": "Hosea 5",
-   "es": "Oseas 5"
+   "pt": "Mateus 22",
+   "en": "Matthew 22",
+   "es": "Mateo 22"
+  },
+  "ref": "Mateus 22",
+  "extra": {
+   "pt": "Salmos 78",
+   "en": "Psalms 78",
+   "es": "Salmos 78"
   },
   "tema": {
    "pt": "Poder",
@@ -5074,11 +7982,20 @@
  },
  {
   "dia": 268,
-  "ref": "Hosea 8",
+  "capitulos": [
+   "MAT:23",
+   "PSA:79"
+  ],
   "titulo": {
-   "pt": "Oséias 8",
-   "en": "Hosea 8",
-   "es": "Oseas 8"
+   "pt": "Mateus 23",
+   "en": "Matthew 23",
+   "es": "Mateo 23"
+  },
+  "ref": "Mateus 23",
+  "extra": {
+   "pt": "Salmos 79",
+   "en": "Psalms 79",
+   "es": "Salmos 79"
   },
   "tema": {
    "pt": "Humildade",
@@ -5093,11 +8010,20 @@
  },
  {
   "dia": 269,
-  "ref": "Hosea 12",
+  "capitulos": [
+   "MAT:24",
+   "PSA:80"
+  ],
   "titulo": {
-   "pt": "Oséias 12",
-   "en": "Hosea 12",
-   "es": "Oseas 12"
+   "pt": "Mateus 24",
+   "en": "Matthew 24",
+   "es": "Mateo 24"
+  },
+  "ref": "Mateus 24",
+  "extra": {
+   "pt": "Salmos 80",
+   "en": "Psalms 80",
+   "es": "Salmos 80"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -5112,11 +8038,20 @@
  },
  {
   "dia": 270,
-  "ref": "Joel 1",
+  "capitulos": [
+   "MAT:25",
+   "PSA:81"
+  ],
   "titulo": {
-   "pt": "Joel 1",
-   "en": "Joel 1",
-   "es": "Joel 1"
+   "pt": "Mateus 25",
+   "en": "Matthew 25",
+   "es": "Mateo 25"
+  },
+  "ref": "Mateus 25",
+  "extra": {
+   "pt": "Salmos 81",
+   "en": "Psalms 81",
+   "es": "Salmos 81"
   },
   "tema": {
    "pt": "Louvor",
@@ -5131,11 +8066,20 @@
  },
  {
   "dia": 271,
-  "ref": "Amos 1",
+  "capitulos": [
+   "MAT:26",
+   "PSA:82"
+  ],
   "titulo": {
-   "pt": "Amós 1",
-   "en": "Amos 1",
-   "es": "Amós 1"
+   "pt": "Mateus 26",
+   "en": "Matthew 26",
+   "es": "Mateo 26"
+  },
+  "ref": "Mateus 26",
+  "extra": {
+   "pt": "Salmos 82",
+   "en": "Psalms 82",
+   "es": "Salmos 82"
   },
   "tema": {
    "pt": "Paz",
@@ -5150,11 +8094,20 @@
  },
  {
   "dia": 272,
-  "ref": "Amos 4",
+  "capitulos": [
+   "MAT:27",
+   "PSA:83"
+  ],
   "titulo": {
-   "pt": "Amós 4",
-   "en": "Amos 4",
-   "es": "Amós 4"
+   "pt": "Mateus 27",
+   "en": "Matthew 27",
+   "es": "Mateo 27"
+  },
+  "ref": "Mateus 27",
+  "extra": {
+   "pt": "Salmos 83",
+   "en": "Psalms 83",
+   "es": "Salmos 83"
   },
   "tema": {
    "pt": "Criação",
@@ -5169,11 +8122,20 @@
  },
  {
   "dia": 273,
-  "ref": "Amos 8",
+  "capitulos": [
+   "MAT:28",
+   "PSA:84"
+  ],
   "titulo": {
-   "pt": "Amós 8",
-   "en": "Amos 8",
-   "es": "Amós 8"
+   "pt": "Mateus 28",
+   "en": "Matthew 28",
+   "es": "Mateo 28"
+  },
+  "ref": "Mateus 28",
+  "extra": {
+   "pt": "Salmos 84",
+   "en": "Psalms 84",
+   "es": "Salmos 84"
   },
   "tema": {
    "pt": "Aliança",
@@ -5188,11 +8150,20 @@
  },
  {
   "dia": 274,
-  "ref": "Jonah 1",
+  "capitulos": [
+   "MRK:1",
+   "PSA:85"
+  ],
   "titulo": {
-   "pt": "Jonas 1",
-   "en": "Jonah 1",
-   "es": "Jonás 1"
+   "pt": "Marcos 1",
+   "en": "Mark 1",
+   "es": "Marcos 1"
+  },
+  "ref": "Marcos 1",
+  "extra": {
+   "pt": "Salmos 85",
+   "en": "Psalms 85",
+   "es": "Salmos 85"
   },
   "tema": {
    "pt": "Graça",
@@ -5207,11 +8178,20 @@
  },
  {
   "dia": 275,
-  "ref": "Jonah 4",
+  "capitulos": [
+   "MRK:2",
+   "PSA:86"
+  ],
   "titulo": {
-   "pt": "Jonas 4",
-   "en": "Jonah 4",
-   "es": "Jonás 4"
+   "pt": "Marcos 2",
+   "en": "Mark 2",
+   "es": "Marcos 2"
+  },
+  "ref": "Marcos 2",
+  "extra": {
+   "pt": "Salmos 86",
+   "en": "Psalms 86",
+   "es": "Salmos 86"
   },
   "tema": {
    "pt": "Perdão",
@@ -5226,11 +8206,20 @@
  },
  {
   "dia": 276,
-  "ref": "Micah 3",
+  "capitulos": [
+   "MRK:3",
+   "PSA:87"
+  ],
   "titulo": {
-   "pt": "Miqueias 3",
-   "en": "Micah 3",
-   "es": "Miqueas 3"
+   "pt": "Marcos 3",
+   "en": "Mark 3",
+   "es": "Marcos 3"
+  },
+  "ref": "Marcos 3",
+  "extra": {
+   "pt": "Salmos 87",
+   "en": "Psalms 87",
+   "es": "Salmos 87"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -5245,11 +8234,20 @@
  },
  {
   "dia": 277,
-  "ref": "Micah 7",
+  "capitulos": [
+   "MRK:4",
+   "PSA:88"
+  ],
   "titulo": {
-   "pt": "Miqueias 7",
-   "en": "Micah 7",
-   "es": "Miqueas 7"
+   "pt": "Marcos 4",
+   "en": "Mark 4",
+   "es": "Marcos 4"
+  },
+  "ref": "Marcos 4",
+  "extra": {
+   "pt": "Salmos 88",
+   "en": "Psalms 88",
+   "es": "Salmos 88"
   },
   "tema": {
    "pt": "Humildade",
@@ -5264,11 +8262,20 @@
  },
  {
   "dia": 278,
-  "ref": "Nahum 3",
+  "capitulos": [
+   "MRK:5",
+   "PSA:89"
+  ],
   "titulo": {
-   "pt": "Naum 3",
-   "en": "Nahum 3",
-   "es": "Nahúm 3"
+   "pt": "Marcos 5",
+   "en": "Mark 5",
+   "es": "Marcos 5"
+  },
+  "ref": "Marcos 5",
+  "extra": {
+   "pt": "Salmos 89",
+   "en": "Psalms 89",
+   "es": "Salmos 89"
   },
   "tema": {
    "pt": "Oração",
@@ -5283,11 +8290,20 @@
  },
  {
   "dia": 279,
-  "ref": "Habakkuk 3",
+  "capitulos": [
+   "MRK:6",
+   "PSA:90"
+  ],
   "titulo": {
-   "pt": "Habacuque 3",
-   "en": "Habakkuk 3",
-   "es": "Habacuc 3"
+   "pt": "Marcos 6",
+   "en": "Mark 6",
+   "es": "Marcos 6"
+  },
+  "ref": "Marcos 6",
+  "extra": {
+   "pt": "Salmos 90",
+   "en": "Psalms 90",
+   "es": "Salmos 90"
   },
   "tema": {
    "pt": "Graça",
@@ -5302,11 +8318,20 @@
  },
  {
   "dia": 280,
-  "ref": "Zephaniah 3",
+  "capitulos": [
+   "MRK:7",
+   "PSA:91"
+  ],
   "titulo": {
-   "pt": "Sofonias 3",
-   "en": "Zephaniah 3",
-   "es": "Sofonías 3"
+   "pt": "Marcos 7",
+   "en": "Mark 7",
+   "es": "Marcos 7"
+  },
+  "ref": "Marcos 7",
+  "extra": {
+   "pt": "Salmos 91",
+   "en": "Psalms 91",
+   "es": "Salmos 91"
   },
   "tema": {
    "pt": "Fé",
@@ -5321,11 +8346,20 @@
  },
  {
   "dia": 281,
-  "ref": "Zechariah 2",
+  "capitulos": [
+   "MRK:8",
+   "PSA:92"
+  ],
   "titulo": {
-   "pt": "Zacarias 2",
-   "en": "Zechariah 2",
-   "es": "Zacarías 2"
+   "pt": "Marcos 8",
+   "en": "Mark 8",
+   "es": "Marcos 8"
+  },
+  "ref": "Marcos 8",
+  "extra": {
+   "pt": "Salmos 92",
+   "en": "Psalms 92",
+   "es": "Salmos 92"
   },
   "tema": {
    "pt": "Providência",
@@ -5340,11 +8374,20 @@
  },
  {
   "dia": 282,
-  "ref": "Zechariah 5",
+  "capitulos": [
+   "MRK:9",
+   "PSA:93"
+  ],
   "titulo": {
-   "pt": "Zacarias 5",
-   "en": "Zechariah 5",
-   "es": "Zacarías 5"
+   "pt": "Marcos 9",
+   "en": "Mark 9",
+   "es": "Marcos 9"
+  },
+  "ref": "Marcos 9",
+  "extra": {
+   "pt": "Salmos 93",
+   "en": "Psalms 93",
+   "es": "Salmos 93"
   },
   "tema": {
    "pt": "Perdão",
@@ -5359,11 +8402,20 @@
  },
  {
   "dia": 283,
-  "ref": "Zechariah 8",
+  "capitulos": [
+   "MRK:10",
+   "PSA:94"
+  ],
   "titulo": {
-   "pt": "Zacarias 8",
-   "en": "Zechariah 8",
-   "es": "Zacarías 8"
+   "pt": "Marcos 10",
+   "en": "Mark 10",
+   "es": "Marcos 10"
+  },
+  "ref": "Marcos 10",
+  "extra": {
+   "pt": "Salmos 94",
+   "en": "Psalms 94",
+   "es": "Salmos 94"
   },
   "tema": {
    "pt": "Poder",
@@ -5378,11 +8430,20 @@
  },
  {
   "dia": 284,
-  "ref": "Zechariah 11",
+  "capitulos": [
+   "MRK:11",
+   "PSA:95"
+  ],
   "titulo": {
-   "pt": "Zacarias 11",
-   "en": "Zechariah 11",
-   "es": "Zacarías 11"
+   "pt": "Marcos 11",
+   "en": "Mark 11",
+   "es": "Marcos 11"
+  },
+  "ref": "Marcos 11",
+  "extra": {
+   "pt": "Salmos 95",
+   "en": "Psalms 95",
+   "es": "Salmos 95"
   },
   "tema": {
    "pt": "Vida",
@@ -5397,11 +8458,20 @@
  },
  {
   "dia": 285,
-  "ref": "Malachi 1",
+  "capitulos": [
+   "MRK:12",
+   "PSA:96"
+  ],
   "titulo": {
-   "pt": "Malaquias 1",
-   "en": "Malachi 1",
-   "es": "Malaquías 1"
+   "pt": "Marcos 12",
+   "en": "Mark 12",
+   "es": "Marcos 12"
+  },
+  "ref": "Marcos 12",
+  "extra": {
+   "pt": "Salmos 96",
+   "en": "Psalms 96",
+   "es": "Salmos 96"
   },
   "tema": {
    "pt": "Obediência",
@@ -5416,11 +8486,20 @@
  },
  {
   "dia": 286,
-  "ref": "Malachi 4",
+  "capitulos": [
+   "MRK:13",
+   "PSA:97"
+  ],
   "titulo": {
-   "pt": "Malaquias 4",
-   "en": "Malachi 4",
-   "es": "Malaquías 4"
+   "pt": "Marcos 13",
+   "en": "Mark 13",
+   "es": "Marcos 13"
+  },
+  "ref": "Marcos 13",
+  "extra": {
+   "pt": "Salmos 97",
+   "en": "Psalms 97",
+   "es": "Salmos 97"
   },
   "tema": {
    "pt": "Providência",
@@ -5435,11 +8514,20 @@
  },
  {
   "dia": 287,
-  "ref": "Matthew 3",
+  "capitulos": [
+   "MRK:14",
+   "PSA:98"
+  ],
   "titulo": {
-   "pt": "Mateus 3",
-   "en": "Matthew 3",
-   "es": "Mateo 3"
+   "pt": "Marcos 14",
+   "en": "Mark 14",
+   "es": "Marcos 14"
+  },
+  "ref": "Marcos 14",
+  "extra": {
+   "pt": "Salmos 98",
+   "en": "Psalms 98",
+   "es": "Salmos 98"
   },
   "tema": {
    "pt": "Presença",
@@ -5454,11 +8542,20 @@
  },
  {
   "dia": 288,
-  "ref": "Matthew 6",
+  "capitulos": [
+   "MRK:15",
+   "PSA:99"
+  ],
   "titulo": {
-   "pt": "Mateus 6",
-   "en": "Matthew 6",
-   "es": "Mateo 6"
+   "pt": "Marcos 15",
+   "en": "Mark 15",
+   "es": "Marcos 15"
+  },
+  "ref": "Marcos 15",
+  "extra": {
+   "pt": "Salmos 99",
+   "en": "Psalms 99",
+   "es": "Salmos 99"
   },
   "tema": {
    "pt": "Perdão",
@@ -5473,11 +8570,20 @@
  },
  {
   "dia": 289,
-  "ref": "Matthew 10",
+  "capitulos": [
+   "MRK:16",
+   "PSA:101"
+  ],
   "titulo": {
-   "pt": "Mateus 10",
-   "en": "Matthew 10",
-   "es": "Mateo 10"
+   "pt": "Marcos 16",
+   "en": "Mark 16",
+   "es": "Marcos 16"
+  },
+  "ref": "Marcos 16",
+  "extra": {
+   "pt": "Salmos 101",
+   "en": "Psalms 101",
+   "es": "Salmos 101"
   },
   "tema": {
    "pt": "Aliança",
@@ -5492,11 +8598,22 @@
  },
  {
   "dia": 290,
-  "ref": "Matthew 13",
+  "capitulos": [
+   "LUK:1",
+   "LUK:2",
+   "LUK:3",
+   "PSA:102"
+  ],
   "titulo": {
-   "pt": "Mateus 13",
-   "en": "Matthew 13",
-   "es": "Mateo 13"
+   "pt": "Lucas 1-3",
+   "en": "Luke 1-3",
+   "es": "Lucas 1-3"
+  },
+  "ref": "Lucas 1-3",
+  "extra": {
+   "pt": "Salmos 102",
+   "en": "Psalms 102",
+   "es": "Salmos 102"
   },
   "tema": {
    "pt": "Obediência",
@@ -5511,11 +8628,22 @@
  },
  {
   "dia": 291,
-  "ref": "Matthew 16",
+  "capitulos": [
+   "LUK:4",
+   "LUK:5",
+   "LUK:6",
+   "PSA:103"
+  ],
   "titulo": {
-   "pt": "Mateus 16",
-   "en": "Matthew 16",
-   "es": "Mateo 16"
+   "pt": "Lucas 4-6",
+   "en": "Luke 4-6",
+   "es": "Lucas 4-6"
+  },
+  "ref": "Lucas 4-6",
+  "extra": {
+   "pt": "Salmos 103",
+   "en": "Psalms 103",
+   "es": "Salmos 103"
   },
   "tema": {
    "pt": "Criação",
@@ -5530,11 +8658,22 @@
  },
  {
   "dia": 292,
-  "ref": "Matthew 19",
+  "capitulos": [
+   "LUK:7",
+   "LUK:8",
+   "LUK:9",
+   "PSA:104"
+  ],
   "titulo": {
-   "pt": "Mateus 19",
-   "en": "Matthew 19",
-   "es": "Mateo 19"
+   "pt": "Lucas 7-9",
+   "en": "Luke 7-9",
+   "es": "Lucas 7-9"
+  },
+  "ref": "Lucas 7-9",
+  "extra": {
+   "pt": "Salmos 104",
+   "en": "Psalms 104",
+   "es": "Salmos 104"
   },
   "tema": {
    "pt": "Fé",
@@ -5549,11 +8688,22 @@
  },
  {
   "dia": 293,
-  "ref": "Matthew 23",
+  "capitulos": [
+   "LUK:10",
+   "LUK:11",
+   "LUK:12",
+   "PSA:105"
+  ],
   "titulo": {
-   "pt": "Mateus 23",
-   "en": "Matthew 23",
-   "es": "Mateo 23"
+   "pt": "Lucas 10-12",
+   "en": "Luke 10-12",
+   "es": "Lucas 10-12"
+  },
+  "ref": "Lucas 10-12",
+  "extra": {
+   "pt": "Salmos 105",
+   "en": "Psalms 105",
+   "es": "Salmos 105"
   },
   "tema": {
    "pt": "Providência",
@@ -5568,11 +8718,22 @@
  },
  {
   "dia": 294,
-  "ref": "Matthew 26",
+  "capitulos": [
+   "LUK:13",
+   "LUK:14",
+   "LUK:15",
+   "PSA:106"
+  ],
   "titulo": {
-   "pt": "Mateus 26",
-   "en": "Matthew 26",
-   "es": "Mateo 26"
+   "pt": "Lucas 13-15",
+   "en": "Luke 13-15",
+   "es": "Lucas 13-15"
+  },
+  "ref": "Lucas 13-15",
+  "extra": {
+   "pt": "Salmos 106",
+   "en": "Psalms 106",
+   "es": "Salmos 106"
   },
   "tema": {
    "pt": "Fé",
@@ -5587,11 +8748,22 @@
  },
  {
   "dia": 295,
-  "ref": "Mark 1",
+  "capitulos": [
+   "LUK:16",
+   "LUK:17",
+   "LUK:18",
+   "PSA:107"
+  ],
   "titulo": {
-   "pt": "Marcos 1",
-   "en": "Mark 1",
-   "es": "Marcos 1"
+   "pt": "Lucas 16-18",
+   "en": "Luke 16-18",
+   "es": "Lucas 16-18"
+  },
+  "ref": "Lucas 16-18",
+  "extra": {
+   "pt": "Salmos 107",
+   "en": "Psalms 107",
+   "es": "Salmos 107"
   },
   "tema": {
    "pt": "Fé",
@@ -5606,11 +8778,22 @@
  },
  {
   "dia": 296,
-  "ref": "Mark 4",
+  "capitulos": [
+   "LUK:19",
+   "LUK:20",
+   "LUK:21",
+   "PSA:108"
+  ],
   "titulo": {
-   "pt": "Marcos 4",
-   "en": "Mark 4",
-   "es": "Marcos 4"
+   "pt": "Lucas 19-21",
+   "en": "Luke 19-21",
+   "es": "Lucas 19-21"
+  },
+  "ref": "Lucas 19-21",
+  "extra": {
+   "pt": "Salmos 108",
+   "en": "Psalms 108",
+   "es": "Salmos 108"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -5625,11 +8808,22 @@
  },
  {
   "dia": 297,
-  "ref": "Mark 8",
+  "capitulos": [
+   "LUK:22",
+   "LUK:23",
+   "LUK:24",
+   "PSA:109"
+  ],
   "titulo": {
-   "pt": "Marcos 8",
-   "en": "Mark 8",
-   "es": "Marcos 8"
+   "pt": "Lucas 22-24",
+   "en": "Luke 22-24",
+   "es": "Lucas 22-24"
+  },
+  "ref": "Lucas 22-24",
+  "extra": {
+   "pt": "Salmos 109",
+   "en": "Psalms 109",
+   "es": "Salmos 109"
   },
   "tema": {
    "pt": "Criação",
@@ -5644,11 +8838,22 @@
  },
  {
   "dia": 298,
-  "ref": "Mark 11",
+  "capitulos": [
+   "JHN:1",
+   "JHN:2",
+   "JHN:3",
+   "PSA:110"
+  ],
   "titulo": {
-   "pt": "Marcos 11",
-   "en": "Mark 11",
-   "es": "Marcos 11"
+   "pt": "João 1-3",
+   "en": "John 1-3",
+   "es": "Juan 1-3"
+  },
+  "ref": "João 1-3",
+  "extra": {
+   "pt": "Salmos 110",
+   "en": "Psalms 110",
+   "es": "Salmos 110"
   },
   "tema": {
    "pt": "Obediência",
@@ -5663,11 +8868,22 @@
  },
  {
   "dia": 299,
-  "ref": "Mark 14",
+  "capitulos": [
+   "JHN:4",
+   "JHN:5",
+   "JHN:6",
+   "PSA:111"
+  ],
   "titulo": {
-   "pt": "Marcos 14",
-   "en": "Mark 14",
-   "es": "Marcos 14"
+   "pt": "João 4-6",
+   "en": "John 4-6",
+   "es": "Juan 4-6"
+  },
+  "ref": "João 4-6",
+  "extra": {
+   "pt": "Salmos 111",
+   "en": "Psalms 111",
+   "es": "Salmos 111"
   },
   "tema": {
    "pt": "Criação",
@@ -5682,11 +8898,22 @@
  },
  {
   "dia": 300,
-  "ref": "Luke 2",
+  "capitulos": [
+   "JHN:7",
+   "JHN:8",
+   "JHN:9",
+   "PSA:112"
+  ],
   "titulo": {
-   "pt": "Lucas 2",
-   "en": "Luke 2",
-   "es": "Lucas 2"
+   "pt": "João 7-9",
+   "en": "John 7-9",
+   "es": "Juan 7-9"
+  },
+  "ref": "João 7-9",
+  "extra": {
+   "pt": "Salmos 112",
+   "en": "Psalms 112",
+   "es": "Salmos 112"
   },
   "tema": {
    "pt": "Paciência",
@@ -5701,11 +8928,22 @@
  },
  {
   "dia": 301,
-  "ref": "Luke 5",
+  "capitulos": [
+   "JHN:10",
+   "JHN:11",
+   "JHN:12",
+   "PSA:113"
+  ],
   "titulo": {
-   "pt": "Lucas 5",
-   "en": "Luke 5",
-   "es": "Lucas 5"
+   "pt": "João 10-12",
+   "en": "John 10-12",
+   "es": "Juan 10-12"
+  },
+  "ref": "João 10-12",
+  "extra": {
+   "pt": "Salmos 113",
+   "en": "Psalms 113",
+   "es": "Salmos 113"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -5720,11 +8958,22 @@
  },
  {
   "dia": 302,
-  "ref": "Luke 8",
+  "capitulos": [
+   "JHN:13",
+   "JHN:14",
+   "JHN:15",
+   "PSA:114"
+  ],
   "titulo": {
-   "pt": "Lucas 8",
-   "en": "Luke 8",
-   "es": "Lucas 8"
+   "pt": "João 13-15",
+   "en": "John 13-15",
+   "es": "Juan 13-15"
+  },
+  "ref": "João 13-15",
+  "extra": {
+   "pt": "Salmos 114",
+   "en": "Psalms 114",
+   "es": "Salmos 114"
   },
   "tema": {
    "pt": "Oração",
@@ -5739,11 +8988,22 @@
  },
  {
   "dia": 303,
-  "ref": "Luke 11",
+  "capitulos": [
+   "JHN:16",
+   "JHN:17",
+   "JHN:18",
+   "PSA:115"
+  ],
   "titulo": {
-   "pt": "Lucas 11",
-   "en": "Luke 11",
-   "es": "Lucas 11"
+   "pt": "João 16-18",
+   "en": "John 16-18",
+   "es": "Juan 16-18"
+  },
+  "ref": "João 16-18",
+  "extra": {
+   "pt": "Salmos 115",
+   "en": "Psalms 115",
+   "es": "Salmos 115"
   },
   "tema": {
    "pt": "Esperança",
@@ -5758,11 +9018,22 @@
  },
  {
   "dia": 304,
-  "ref": "Luke 15",
+  "capitulos": [
+   "JHN:19",
+   "JHN:20",
+   "JHN:21",
+   "PSA:116"
+  ],
   "titulo": {
-   "pt": "Lucas 15",
-   "en": "Luke 15",
-   "es": "Lucas 15"
+   "pt": "João 19-21",
+   "en": "John 19-21",
+   "es": "Juan 19-21"
+  },
+  "ref": "João 19-21",
+  "extra": {
+   "pt": "Salmos 116",
+   "en": "Psalms 116",
+   "es": "Salmos 116"
   },
   "tema": {
    "pt": "Amor",
@@ -5777,11 +9048,23 @@
  },
  {
   "dia": 305,
-  "ref": "Luke 18",
+  "capitulos": [
+   "ACT:1",
+   "ACT:2",
+   "ACT:3",
+   "PSA:117",
+   "PSA:118"
+  ],
   "titulo": {
-   "pt": "Lucas 18",
-   "en": "Luke 18",
-   "es": "Lucas 18"
+   "pt": "Atos 1-3",
+   "en": "Acts 1-3",
+   "es": "Hechos 1-3"
+  },
+  "ref": "Atos 1-3",
+  "extra": {
+   "pt": "Salmos 117-118",
+   "en": "Psalms 117-118",
+   "es": "Salmos 117-118"
   },
   "tema": {
    "pt": "Providência",
@@ -5796,11 +9079,22 @@
  },
  {
   "dia": 306,
-  "ref": "Luke 21",
+  "capitulos": [
+   "ACT:4",
+   "ACT:5",
+   "ACT:6",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "Lucas 21",
-   "en": "Luke 21",
-   "es": "Lucas 21"
+   "pt": "Atos 4-6",
+   "en": "Acts 4-6",
+   "es": "Hechos 4-6"
+  },
+  "ref": "Atos 4-6",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Presença",
@@ -5815,11 +9109,22 @@
  },
  {
   "dia": 307,
-  "ref": "Luke 24",
+  "capitulos": [
+   "ACT:7",
+   "ACT:8",
+   "ACT:9",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "Lucas 24",
-   "en": "Luke 24",
-   "es": "Lucas 24"
+   "pt": "Atos 7-9",
+   "en": "Acts 7-9",
+   "es": "Hechos 7-9"
+  },
+  "ref": "Atos 7-9",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Paciência",
@@ -5834,11 +9139,22 @@
  },
  {
   "dia": 308,
-  "ref": "John 4",
+  "capitulos": [
+   "ACT:10",
+   "ACT:11",
+   "ACT:12",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "João 4",
-   "en": "John 4",
-   "es": "Juan 4"
+   "pt": "Atos 10-12",
+   "en": "Acts 10-12",
+   "es": "Hechos 10-12"
+  },
+  "ref": "Atos 10-12",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Fé",
@@ -5853,11 +9169,22 @@
  },
  {
   "dia": 309,
-  "ref": "John 7",
+  "capitulos": [
+   "ACT:13",
+   "ACT:14",
+   "ACT:15",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "João 7",
-   "en": "John 7",
-   "es": "Juan 7"
+   "pt": "Atos 13-15",
+   "en": "Acts 13-15",
+   "es": "Hechos 13-15"
+  },
+  "ref": "Atos 13-15",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Graça",
@@ -5872,11 +9199,22 @@
  },
  {
   "dia": 310,
-  "ref": "John 10",
+  "capitulos": [
+   "ACT:16",
+   "ACT:17",
+   "ACT:18",
+   "PSA:119"
+  ],
   "titulo": {
-   "pt": "João 10",
-   "en": "John 10",
-   "es": "Juan 10"
+   "pt": "Atos 16-18",
+   "en": "Acts 16-18",
+   "es": "Hechos 16-18"
+  },
+  "ref": "Atos 16-18",
+  "extra": {
+   "pt": "Salmos 119",
+   "en": "Psalms 119",
+   "es": "Salmos 119"
   },
   "tema": {
    "pt": "Amor",
@@ -5891,11 +9229,23 @@
  },
  {
   "dia": 311,
-  "ref": "John 13",
+  "capitulos": [
+   "ACT:19",
+   "ACT:20",
+   "ACT:21",
+   "PSA:120",
+   "PSA:121"
+  ],
   "titulo": {
-   "pt": "João 13",
-   "en": "John 13",
-   "es": "Juan 13"
+   "pt": "Atos 19-21",
+   "en": "Acts 19-21",
+   "es": "Hechos 19-21"
+  },
+  "ref": "Atos 19-21",
+  "extra": {
+   "pt": "Salmos 120-121",
+   "en": "Psalms 120-121",
+   "es": "Salmos 120-121"
   },
   "tema": {
    "pt": "Obediência",
@@ -5910,11 +9260,23 @@
  },
  {
   "dia": 312,
-  "ref": "John 17",
+  "capitulos": [
+   "ACT:22",
+   "ACT:23",
+   "ACT:24",
+   "PSA:122",
+   "PSA:123"
+  ],
   "titulo": {
-   "pt": "João 17",
-   "en": "John 17",
-   "es": "Juan 17"
+   "pt": "Atos 22-24",
+   "en": "Acts 22-24",
+   "es": "Hechos 22-24"
+  },
+  "ref": "Atos 22-24",
+  "extra": {
+   "pt": "Salmos 122-123",
+   "en": "Psalms 122-123",
+   "es": "Salmos 122-123"
   },
   "tema": {
    "pt": "Esperança",
@@ -5929,11 +9291,24 @@
  },
  {
   "dia": 313,
-  "ref": "John 20",
+  "capitulos": [
+   "ACT:25",
+   "ACT:26",
+   "ACT:27",
+   "ACT:28",
+   "PSA:124",
+   "PSA:125"
+  ],
   "titulo": {
-   "pt": "João 20",
-   "en": "John 20",
-   "es": "Juan 20"
+   "pt": "Atos 25-28",
+   "en": "Acts 25-28",
+   "es": "Hechos 25-28"
+  },
+  "ref": "Atos 25-28",
+  "extra": {
+   "pt": "Salmos 124-125",
+   "en": "Psalms 124-125",
+   "es": "Salmos 124-125"
   },
   "tema": {
    "pt": "Obediência",
@@ -5948,11 +9323,23 @@
  },
  {
   "dia": 314,
-  "ref": "Acts 2",
+  "capitulos": [
+   "ROM:1",
+   "ROM:2",
+   "ROM:3",
+   "PSA:126",
+   "PSA:127"
+  ],
   "titulo": {
-   "pt": "Atos 2",
-   "en": "Acts 2",
-   "es": "Hechos 2"
+   "pt": "Romanos 1-3",
+   "en": "Romans 1-3",
+   "es": "Romanos 1-3"
+  },
+  "ref": "Romanos 1-3",
+  "extra": {
+   "pt": "Salmos 126-127",
+   "en": "Psalms 126-127",
+   "es": "Salmos 126-127"
   },
   "tema": {
    "pt": "Providência",
@@ -5967,11 +9354,23 @@
  },
  {
   "dia": 315,
-  "ref": "Acts 5",
+  "capitulos": [
+   "ROM:4",
+   "ROM:5",
+   "ROM:6",
+   "PSA:128",
+   "PSA:129"
+  ],
   "titulo": {
-   "pt": "Atos 5",
-   "en": "Acts 5",
-   "es": "Hechos 5"
+   "pt": "Romanos 4-6",
+   "en": "Romans 4-6",
+   "es": "Romanos 4-6"
+  },
+  "ref": "Romanos 4-6",
+  "extra": {
+   "pt": "Salmos 128-129",
+   "en": "Psalms 128-129",
+   "es": "Salmos 128-129"
   },
   "tema": {
    "pt": "Paciência",
@@ -5986,11 +9385,23 @@
  },
  {
   "dia": 316,
-  "ref": "Acts 9",
+  "capitulos": [
+   "ROM:7",
+   "ROM:8",
+   "ROM:9",
+   "PSA:130",
+   "PSA:131"
+  ],
   "titulo": {
-   "pt": "Atos 9",
-   "en": "Acts 9",
-   "es": "Hechos 9"
+   "pt": "Romanos 7-9",
+   "en": "Romans 7-9",
+   "es": "Romanos 7-9"
+  },
+  "ref": "Romanos 7-9",
+  "extra": {
+   "pt": "Salmos 130-131",
+   "en": "Psalms 130-131",
+   "es": "Salmos 130-131"
   },
   "tema": {
    "pt": "Amor",
@@ -6005,11 +9416,22 @@
  },
  {
   "dia": 317,
-  "ref": "Acts 12",
+  "capitulos": [
+   "ROM:10",
+   "ROM:11",
+   "ROM:12",
+   "PSA:132"
+  ],
   "titulo": {
-   "pt": "Atos 12",
-   "en": "Acts 12",
-   "es": "Hechos 12"
+   "pt": "Romanos 10-12",
+   "en": "Romans 10-12",
+   "es": "Romanos 10-12"
+  },
+  "ref": "Romanos 10-12",
+  "extra": {
+   "pt": "Salmos 132",
+   "en": "Psalms 132",
+   "es": "Salmos 132"
   },
   "tema": {
    "pt": "Providência",
@@ -6024,11 +9446,24 @@
  },
  {
   "dia": 318,
-  "ref": "Acts 15",
+  "capitulos": [
+   "ROM:13",
+   "ROM:14",
+   "ROM:15",
+   "ROM:16",
+   "PSA:133",
+   "PSA:134"
+  ],
   "titulo": {
-   "pt": "Atos 15",
-   "en": "Acts 15",
-   "es": "Hechos 15"
+   "pt": "Romanos 13-16",
+   "en": "Romans 13-16",
+   "es": "Romanos 13-16"
+  },
+  "ref": "Romanos 13-16",
+  "extra": {
+   "pt": "Salmos 133-134",
+   "en": "Psalms 133-134",
+   "es": "Salmos 133-134"
   },
   "tema": {
    "pt": "Fé",
@@ -6043,11 +9478,22 @@
  },
  {
   "dia": 319,
-  "ref": "Acts 18",
+  "capitulos": [
+   "1CO:1",
+   "1CO:2",
+   "1CO:3",
+   "PSA:135"
+  ],
   "titulo": {
-   "pt": "Atos 18",
-   "en": "Acts 18",
-   "es": "Hechos 18"
+   "pt": "1 Coríntios 1-3",
+   "en": "1 Corinthians 1-3",
+   "es": "1 Corintios 1-3"
+  },
+  "ref": "1 Coríntios 1-3",
+  "extra": {
+   "pt": "Salmos 135",
+   "en": "Psalms 135",
+   "es": "Salmos 135"
   },
   "tema": {
    "pt": "Paciência",
@@ -6062,11 +9508,22 @@
  },
  {
   "dia": 320,
-  "ref": "Acts 22",
+  "capitulos": [
+   "1CO:4",
+   "1CO:5",
+   "1CO:6",
+   "PSA:136"
+  ],
   "titulo": {
-   "pt": "Atos 22",
-   "en": "Acts 22",
-   "es": "Hechos 22"
+   "pt": "1 Coríntios 4-6",
+   "en": "1 Corinthians 4-6",
+   "es": "1 Corintios 4-6"
+  },
+  "ref": "1 Coríntios 4-6",
+  "extra": {
+   "pt": "Salmos 136",
+   "en": "Psalms 136",
+   "es": "Salmos 136"
   },
   "tema": {
    "pt": "Humildade",
@@ -6081,11 +9538,22 @@
  },
  {
   "dia": 321,
-  "ref": "Acts 25",
+  "capitulos": [
+   "1CO:7",
+   "1CO:8",
+   "1CO:9",
+   "PSA:137"
+  ],
   "titulo": {
-   "pt": "Atos 25",
-   "en": "Acts 25",
-   "es": "Hechos 25"
+   "pt": "1 Coríntios 7-9",
+   "en": "1 Corinthians 7-9",
+   "es": "1 Corintios 7-9"
+  },
+  "ref": "1 Coríntios 7-9",
+  "extra": {
+   "pt": "Salmos 137",
+   "en": "Psalms 137",
+   "es": "Salmos 137"
   },
   "tema": {
    "pt": "Paciência",
@@ -6100,11 +9568,22 @@
  },
  {
   "dia": 322,
-  "ref": "Acts 28",
+  "capitulos": [
+   "1CO:10",
+   "1CO:11",
+   "1CO:12",
+   "PSA:138"
+  ],
   "titulo": {
-   "pt": "Atos 28",
-   "en": "Acts 28",
-   "es": "Hechos 28"
+   "pt": "1 Coríntios 10-12",
+   "en": "1 Corinthians 10-12",
+   "es": "1 Corintios 10-12"
+  },
+  "ref": "1 Coríntios 10-12",
+  "extra": {
+   "pt": "Salmos 138",
+   "en": "Psalms 138",
+   "es": "Salmos 138"
   },
   "tema": {
    "pt": "Fé",
@@ -6119,11 +9598,23 @@
  },
  {
   "dia": 323,
-  "ref": "Romans 3",
+  "capitulos": [
+   "1CO:13",
+   "1CO:14",
+   "1CO:15",
+   "1CO:16",
+   "PSA:139"
+  ],
   "titulo": {
-   "pt": "Romanos 3",
-   "en": "Romans 3",
-   "es": "Romanos 3"
+   "pt": "1 Coríntios 13-16",
+   "en": "1 Corinthians 13-16",
+   "es": "1 Corintios 13-16"
+  },
+  "ref": "1 Coríntios 13-16",
+  "extra": {
+   "pt": "Salmos 139",
+   "en": "Psalms 139",
+   "es": "Salmos 139"
   },
   "tema": {
    "pt": "Criação",
@@ -6138,11 +9629,22 @@
  },
  {
   "dia": 324,
-  "ref": "Romans 7",
+  "capitulos": [
+   "2CO:1",
+   "2CO:2",
+   "2CO:3",
+   "PSA:140"
+  ],
   "titulo": {
-   "pt": "Romanos 7",
-   "en": "Romans 7",
-   "es": "Romanos 7"
+   "pt": "2 Coríntios 1-3",
+   "en": "2 Corinthians 1-3",
+   "es": "2 Corintios 1-3"
+  },
+  "ref": "2 Coríntios 1-3",
+  "extra": {
+   "pt": "Salmos 140",
+   "en": "Psalms 140",
+   "es": "Salmos 140"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -6157,11 +9659,22 @@
  },
  {
   "dia": 325,
-  "ref": "Romans 10",
+  "capitulos": [
+   "2CO:4",
+   "2CO:5",
+   "2CO:6",
+   "PSA:141"
+  ],
   "titulo": {
-   "pt": "Romanos 10",
-   "en": "Romans 10",
-   "es": "Romanos 10"
+   "pt": "2 Coríntios 4-6",
+   "en": "2 Corinthians 4-6",
+   "es": "2 Corintios 4-6"
+  },
+  "ref": "2 Coríntios 4-6",
+  "extra": {
+   "pt": "Salmos 141",
+   "en": "Psalms 141",
+   "es": "Salmos 141"
   },
   "tema": {
    "pt": "Paz",
@@ -6176,11 +9689,22 @@
  },
  {
   "dia": 326,
-  "ref": "Romans 13",
+  "capitulos": [
+   "2CO:7",
+   "2CO:8",
+   "2CO:9",
+   "PSA:142"
+  ],
   "titulo": {
-   "pt": "Romanos 13",
-   "en": "Romans 13",
-   "es": "Romanos 13"
+   "pt": "2 Coríntios 7-9",
+   "en": "2 Corinthians 7-9",
+   "es": "2 Corintios 7-9"
+  },
+  "ref": "2 Coríntios 7-9",
+  "extra": {
+   "pt": "Salmos 142",
+   "en": "Psalms 142",
+   "es": "Salmos 142"
   },
   "tema": {
    "pt": "Criação",
@@ -6195,11 +9719,21 @@
  },
  {
   "dia": 327,
-  "ref": "Romans 16",
+  "capitulos": [
+   "2CO:10",
+   "2CO:11",
+   "PSA:143"
+  ],
   "titulo": {
-   "pt": "Romanos 16",
-   "en": "Romans 16",
-   "es": "Romanos 16"
+   "pt": "2 Coríntios 10-11",
+   "en": "2 Corinthians 10-11",
+   "es": "2 Corintios 10-11"
+  },
+  "ref": "2 Coríntios 10-11",
+  "extra": {
+   "pt": "Salmos 143",
+   "en": "Psalms 143",
+   "es": "Salmos 143"
   },
   "tema": {
    "pt": "Criação",
@@ -6214,11 +9748,21 @@
  },
  {
   "dia": 328,
-  "ref": "1 Corinthians 4",
+  "capitulos": [
+   "2CO:12",
+   "2CO:13",
+   "PSA:144"
+  ],
   "titulo": {
-   "pt": "1 Coríntios 4",
-   "en": "1 Corinthians 4",
-   "es": "1 Corintios 4"
+   "pt": "2 Coríntios 12-13",
+   "en": "2 Corinthians 12-13",
+   "es": "2 Corintios 12-13"
+  },
+  "ref": "2 Coríntios 12-13",
+  "extra": {
+   "pt": "Salmos 144",
+   "en": "Psalms 144",
+   "es": "Salmos 144"
   },
   "tema": {
    "pt": "Vida",
@@ -6233,11 +9777,22 @@
  },
  {
   "dia": 329,
-  "ref": "1 Corinthians 7",
+  "capitulos": [
+   "GAL:1",
+   "GAL:2",
+   "GAL:3",
+   "PSA:145"
+  ],
   "titulo": {
-   "pt": "1 Coríntios 7",
-   "en": "1 Corinthians 7",
-   "es": "1 Corintios 7"
+   "pt": "Gálatas 1-3",
+   "en": "Galatians 1-3",
+   "es": "Gálatas 1-3"
+  },
+  "ref": "Gálatas 1-3",
+  "extra": {
+   "pt": "Salmos 145",
+   "en": "Psalms 145",
+   "es": "Salmos 145"
   },
   "tema": {
    "pt": "Criação",
@@ -6252,11 +9807,22 @@
  },
  {
   "dia": 330,
-  "ref": "1 Corinthians 10",
+  "capitulos": [
+   "GAL:4",
+   "GAL:5",
+   "GAL:6",
+   "PSA:146"
+  ],
   "titulo": {
-   "pt": "1 Coríntios 10",
-   "en": "1 Corinthians 10",
-   "es": "1 Corintios 10"
+   "pt": "Gálatas 4-6",
+   "en": "Galatians 4-6",
+   "es": "Gálatas 4-6"
+  },
+  "ref": "Gálatas 4-6",
+  "extra": {
+   "pt": "Salmos 146",
+   "en": "Psalms 146",
+   "es": "Salmos 146"
   },
   "tema": {
    "pt": "Presença",
@@ -6271,11 +9837,22 @@
  },
  {
   "dia": 331,
-  "ref": "1 Corinthians 13",
+  "capitulos": [
+   "EPH:1",
+   "EPH:2",
+   "EPH:3",
+   "PSA:147"
+  ],
   "titulo": {
-   "pt": "1 Coríntios 13",
-   "en": "1 Corinthians 13",
-   "es": "1 Corintios 13"
+   "pt": "Efésios 1-3",
+   "en": "Ephesians 1-3",
+   "es": "Efesios 1-3"
+  },
+  "ref": "Efésios 1-3",
+  "extra": {
+   "pt": "Salmos 147",
+   "en": "Psalms 147",
+   "es": "Salmos 147"
   },
   "tema": {
    "pt": "Perdão",
@@ -6290,11 +9867,22 @@
  },
  {
   "dia": 332,
-  "ref": "2 Corinthians 1",
+  "capitulos": [
+   "EPH:4",
+   "EPH:5",
+   "EPH:6",
+   "PSA:148"
+  ],
   "titulo": {
-   "pt": "2 Coríntios 1",
-   "en": "2 Corinthians 1",
-   "es": "2 Corintios 1"
+   "pt": "Efésios 4-6",
+   "en": "Ephesians 4-6",
+   "es": "Efesios 4-6"
+  },
+  "ref": "Efésios 4-6",
+  "extra": {
+   "pt": "Salmos 148",
+   "en": "Psalms 148",
+   "es": "Salmos 148"
   },
   "tema": {
    "pt": "Amor",
@@ -6309,11 +9897,21 @@
  },
  {
   "dia": 333,
-  "ref": "2 Corinthians 4",
+  "capitulos": [
+   "PHP:1",
+   "PHP:2",
+   "PSA:149"
+  ],
   "titulo": {
-   "pt": "2 Coríntios 4",
-   "en": "2 Corinthians 4",
-   "es": "2 Corintios 4"
+   "pt": "Filipenses 1-2",
+   "en": "Philippians 1-2",
+   "es": "Filipenses 1-2"
+  },
+  "ref": "Filipenses 1-2",
+  "extra": {
+   "pt": "Salmos 149",
+   "en": "Psalms 149",
+   "es": "Salmos 149"
   },
   "tema": {
    "pt": "Aliança",
@@ -6328,11 +9926,21 @@
  },
  {
   "dia": 334,
-  "ref": "2 Corinthians 7",
+  "capitulos": [
+   "PHP:3",
+   "PHP:4",
+   "PSA:150"
+  ],
   "titulo": {
-   "pt": "2 Coríntios 7",
-   "en": "2 Corinthians 7",
-   "es": "2 Corintios 7"
+   "pt": "Filipenses 3-4",
+   "en": "Philippians 3-4",
+   "es": "Filipenses 3-4"
+  },
+  "ref": "Filipenses 3-4",
+  "extra": {
+   "pt": "Salmos 150",
+   "en": "Psalms 150",
+   "es": "Salmos 150"
   },
   "tema": {
    "pt": "Graça",
@@ -6347,11 +9955,21 @@
  },
  {
   "dia": 335,
-  "ref": "2 Corinthians 11",
+  "capitulos": [
+   "COL:1",
+   "COL:2",
+   "PRO:1"
+  ],
   "titulo": {
-   "pt": "2 Coríntios 11",
-   "en": "2 Corinthians 11",
-   "es": "2 Corintios 11"
+   "pt": "Colossenses 1-2",
+   "en": "Colossians 1-2",
+   "es": "Colosenses 1-2"
+  },
+  "ref": "Colossenses 1-2",
+  "extra": {
+   "pt": "Provérbios 1",
+   "en": "Proverbs 1",
+   "es": "Proverbios 1"
   },
   "tema": {
    "pt": "Graça",
@@ -6366,11 +9984,21 @@
  },
  {
   "dia": 336,
-  "ref": "Galatians 1",
+  "capitulos": [
+   "COL:3",
+   "COL:4",
+   "PRO:2"
+  ],
   "titulo": {
-   "pt": "Gálatas 1",
-   "en": "Galatians 1",
-   "es": "Gálatas 1"
+   "pt": "Colossenses 3-4",
+   "en": "Colossians 3-4",
+   "es": "Colosenses 3-4"
+  },
+  "ref": "Colossenses 3-4",
+  "extra": {
+   "pt": "Provérbios 2",
+   "en": "Proverbs 2",
+   "es": "Proverbios 2"
   },
   "tema": {
    "pt": "Providência",
@@ -6385,11 +10013,21 @@
  },
  {
   "dia": 337,
-  "ref": "Galatians 4",
+  "capitulos": [
+   "1TH:1",
+   "1TH:2",
+   "PRO:3"
+  ],
   "titulo": {
-   "pt": "Gálatas 4",
-   "en": "Galatians 4",
-   "es": "Gálatas 4"
+   "pt": "1 Tessalonicenses 1-2",
+   "en": "1 Thessalonians 1-2",
+   "es": "1 Tesalonicenses 1-2"
+  },
+  "ref": "1 Tessalonicenses 1-2",
+  "extra": {
+   "pt": "Provérbios 3",
+   "en": "Proverbs 3",
+   "es": "Proverbios 3"
   },
   "tema": {
    "pt": "Esperança",
@@ -6404,11 +10042,22 @@
  },
  {
   "dia": 338,
-  "ref": "Ephesians 1",
+  "capitulos": [
+   "1TH:3",
+   "1TH:4",
+   "1TH:5",
+   "PRO:4"
+  ],
   "titulo": {
-   "pt": "Efésios 1",
-   "en": "Ephesians 1",
-   "es": "Efesios 1"
+   "pt": "1 Tessalonicenses 3-5",
+   "en": "1 Thessalonians 3-5",
+   "es": "1 Tesalonicenses 3-5"
+  },
+  "ref": "1 Tessalonicenses 3-5",
+  "extra": {
+   "pt": "Provérbios 4",
+   "en": "Proverbs 4",
+   "es": "Proverbios 4"
   },
   "tema": {
    "pt": "Obediência",
@@ -6423,11 +10072,22 @@
  },
  {
   "dia": 339,
-  "ref": "Ephesians 5",
+  "capitulos": [
+   "2TH:1",
+   "2TH:2",
+   "2TH:3",
+   "PRO:5"
+  ],
   "titulo": {
-   "pt": "Efésios 5",
-   "en": "Ephesians 5",
-   "es": "Efesios 5"
+   "pt": "2 Tessalonicenses 1-3",
+   "en": "2 Thessalonians 1-3",
+   "es": "2 Tesalonicenses 1-3"
+  },
+  "ref": "2 Tessalonicenses 1-3",
+  "extra": {
+   "pt": "Provérbios 5",
+   "en": "Proverbs 5",
+   "es": "Proverbios 5"
   },
   "tema": {
    "pt": "Aliança",
@@ -6442,11 +10102,22 @@
  },
  {
   "dia": 340,
-  "ref": "Philippians 2",
+  "capitulos": [
+   "1TI:1",
+   "1TI:2",
+   "1TI:3",
+   "PRO:6"
+  ],
   "titulo": {
-   "pt": "Filipenses 2",
-   "en": "Philippians 2",
-   "es": "Filipenses 2"
+   "pt": "1 Timóteo 1-3",
+   "en": "1 Timothy 1-3",
+   "es": "1 Timoteo 1-3"
+  },
+  "ref": "1 Timóteo 1-3",
+  "extra": {
+   "pt": "Provérbios 6",
+   "en": "Proverbs 6",
+   "es": "Proverbios 6"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -6461,11 +10132,22 @@
  },
  {
   "dia": 341,
-  "ref": "Colossians 1",
+  "capitulos": [
+   "1TI:4",
+   "1TI:5",
+   "1TI:6",
+   "PRO:7"
+  ],
   "titulo": {
-   "pt": "Colossenses 1",
-   "en": "Colossians 1",
-   "es": "Colosenses 1"
+   "pt": "1 Timóteo 4-6",
+   "en": "1 Timothy 4-6",
+   "es": "1 Timoteo 4-6"
+  },
+  "ref": "1 Timóteo 4-6",
+  "extra": {
+   "pt": "Provérbios 7",
+   "en": "Proverbs 7",
+   "es": "Proverbios 7"
   },
   "tema": {
    "pt": "Poder",
@@ -6480,11 +10162,23 @@
  },
  {
   "dia": 342,
-  "ref": "Colossians 4",
+  "capitulos": [
+   "2TI:1",
+   "2TI:2",
+   "2TI:3",
+   "2TI:4",
+   "PRO:8"
+  ],
   "titulo": {
-   "pt": "Colossenses 4",
-   "en": "Colossians 4",
-   "es": "Colosenses 4"
+   "pt": "2 Timóteo 1-4",
+   "en": "2 Timothy 1-4",
+   "es": "2 Timoteo 1-4"
+  },
+  "ref": "2 Timóteo 1-4",
+  "extra": {
+   "pt": "Provérbios 8",
+   "en": "Proverbs 8",
+   "es": "Proverbios 8"
   },
   "tema": {
    "pt": "Oração",
@@ -6499,11 +10193,22 @@
  },
  {
   "dia": 343,
-  "ref": "1 Thessalonians 4",
+  "capitulos": [
+   "TIT:1",
+   "TIT:2",
+   "TIT:3",
+   "PRO:9"
+  ],
   "titulo": {
-   "pt": "1 Tessalonicenses 4",
-   "en": "1 Thessalonians 4",
-   "es": "1 Tesalonicenses 4"
+   "pt": "Tito 1-3",
+   "en": "Titus 1-3",
+   "es": "Tito 1-3"
+  },
+  "ref": "Tito 1-3",
+  "extra": {
+   "pt": "Provérbios 9",
+   "en": "Proverbs 9",
+   "es": "Proverbios 9"
   },
   "tema": {
    "pt": "Poder",
@@ -6518,11 +10223,20 @@
  },
  {
   "dia": 344,
-  "ref": "2 Thessalonians 2",
+  "capitulos": [
+   "PHM:1",
+   "PRO:10"
+  ],
   "titulo": {
-   "pt": "2 Tessalonicenses 2",
-   "en": "2 Thessalonians 2",
-   "es": "2 Tesalonicenses 2"
+   "pt": "Filemom 1",
+   "en": "Philemon 1",
+   "es": "Filemón 1"
+  },
+  "ref": "Filemom 1",
+  "extra": {
+   "pt": "Provérbios 10",
+   "en": "Proverbs 10",
+   "es": "Proverbios 10"
   },
   "tema": {
    "pt": "Amor",
@@ -6537,11 +10251,23 @@
  },
  {
   "dia": 345,
-  "ref": "1 Timothy 2",
+  "capitulos": [
+   "HEB:1",
+   "HEB:2",
+   "HEB:3",
+   "HEB:4",
+   "PRO:11"
+  ],
   "titulo": {
-   "pt": "1 Timóteo 2",
-   "en": "1 Timothy 2",
-   "es": "1 Timoteo 2"
+   "pt": "Hebreus 1-4",
+   "en": "Hebrews 1-4",
+   "es": "Hebreos 1-4"
+  },
+  "ref": "Hebreus 1-4",
+  "extra": {
+   "pt": "Provérbios 11",
+   "en": "Proverbs 11",
+   "es": "Proverbios 11"
   },
   "tema": {
    "pt": "Humildade",
@@ -6556,11 +10282,23 @@
  },
  {
   "dia": 346,
-  "ref": "1 Timothy 5",
+  "capitulos": [
+   "HEB:5",
+   "HEB:6",
+   "HEB:7",
+   "HEB:8",
+   "PRO:12"
+  ],
   "titulo": {
-   "pt": "1 Timóteo 5",
-   "en": "1 Timothy 5",
-   "es": "1 Timoteo 5"
+   "pt": "Hebreus 5-8",
+   "en": "Hebrews 5-8",
+   "es": "Hebreos 5-8"
+  },
+  "ref": "Hebreus 5-8",
+  "extra": {
+   "pt": "Provérbios 12",
+   "en": "Proverbs 12",
+   "es": "Proverbios 12"
   },
   "tema": {
    "pt": "Humildade",
@@ -6575,11 +10313,21 @@
  },
  {
   "dia": 347,
-  "ref": "2 Timothy 3",
+  "capitulos": [
+   "HEB:9",
+   "HEB:10",
+   "PRO:13"
+  ],
   "titulo": {
-   "pt": "2 Timóteo 3",
-   "en": "2 Timothy 3",
-   "es": "2 Timoteo 3"
+   "pt": "Hebreus 9-10",
+   "en": "Hebrews 9-10",
+   "es": "Hebreos 9-10"
+  },
+  "ref": "Hebreus 9-10",
+  "extra": {
+   "pt": "Provérbios 13",
+   "en": "Proverbs 13",
+   "es": "Proverbios 13"
   },
   "tema": {
    "pt": "Fé",
@@ -6594,11 +10342,22 @@
  },
  {
   "dia": 348,
-  "ref": "Titus 2",
+  "capitulos": [
+   "HEB:11",
+   "HEB:12",
+   "HEB:13",
+   "PRO:14"
+  ],
   "titulo": {
-   "pt": "Tito 2",
-   "en": "Titus 2",
-   "es": "Tito 2"
+   "pt": "Hebreus 11-13",
+   "en": "Hebrews 11-13",
+   "es": "Hebreos 11-13"
+  },
+  "ref": "Hebreus 11-13",
+  "extra": {
+   "pt": "Provérbios 14",
+   "en": "Proverbs 14",
+   "es": "Proverbios 14"
   },
   "tema": {
    "pt": "Fé",
@@ -6613,11 +10372,21 @@
  },
  {
   "dia": 349,
-  "ref": "Hebrews 1",
+  "capitulos": [
+   "JAS:1",
+   "JAS:2",
+   "PRO:15"
+  ],
   "titulo": {
-   "pt": "Hebreus 1",
-   "en": "Hebrews 1",
-   "es": "Hebreos 1"
+   "pt": "Tiago 1-2",
+   "en": "James 1-2",
+   "es": "Santiago 1-2"
+  },
+  "ref": "Tiago 1-2",
+  "extra": {
+   "pt": "Provérbios 15",
+   "en": "Proverbs 15",
+   "es": "Proverbios 15"
   },
   "tema": {
    "pt": "Esperança",
@@ -6632,11 +10401,22 @@
  },
  {
   "dia": 350,
-  "ref": "Hebrews 4",
+  "capitulos": [
+   "JAS:3",
+   "JAS:4",
+   "JAS:5",
+   "PRO:16"
+  ],
   "titulo": {
-   "pt": "Hebreus 4",
-   "en": "Hebrews 4",
-   "es": "Hebreos 4"
+   "pt": "Tiago 3-5",
+   "en": "James 3-5",
+   "es": "Santiago 3-5"
+  },
+  "ref": "Tiago 3-5",
+  "extra": {
+   "pt": "Provérbios 16",
+   "en": "Proverbs 16",
+   "es": "Proverbios 16"
   },
   "tema": {
    "pt": "Arrependimento",
@@ -6651,11 +10431,21 @@
  },
  {
   "dia": 351,
-  "ref": "Hebrews 8",
+  "capitulos": [
+   "1PE:1",
+   "1PE:2",
+   "PRO:17"
+  ],
   "titulo": {
-   "pt": "Hebreus 8",
-   "en": "Hebrews 8",
-   "es": "Hebreos 8"
+   "pt": "1 Pedro 1-2",
+   "en": "1 Peter 1-2",
+   "es": "1 Pedro 1-2"
+  },
+  "ref": "1 Pedro 1-2",
+  "extra": {
+   "pt": "Provérbios 17",
+   "en": "Proverbs 17",
+   "es": "Proverbios 17"
   },
   "tema": {
    "pt": "Providência",
@@ -6670,11 +10460,22 @@
  },
  {
   "dia": 352,
-  "ref": "Hebrews 11",
+  "capitulos": [
+   "1PE:3",
+   "1PE:4",
+   "1PE:5",
+   "PRO:18"
+  ],
   "titulo": {
-   "pt": "Hebreus 11",
-   "en": "Hebrews 11",
-   "es": "Hebreos 11"
+   "pt": "1 Pedro 3-5",
+   "en": "1 Peter 3-5",
+   "es": "1 Pedro 3-5"
+  },
+  "ref": "1 Pedro 3-5",
+  "extra": {
+   "pt": "Provérbios 18",
+   "en": "Proverbs 18",
+   "es": "Proverbios 18"
   },
   "tema": {
    "pt": "Amor",
@@ -6689,11 +10490,22 @@
  },
  {
   "dia": 353,
-  "ref": "James 1",
+  "capitulos": [
+   "2PE:1",
+   "2PE:2",
+   "2PE:3",
+   "PRO:19"
+  ],
   "titulo": {
-   "pt": "Tiago 1",
-   "en": "James 1",
-   "es": "Santiago 1"
+   "pt": "2 Pedro 1-3",
+   "en": "2 Peter 1-3",
+   "es": "2 Pedro 1-3"
+  },
+  "ref": "2 Pedro 1-3",
+  "extra": {
+   "pt": "Provérbios 19",
+   "en": "Proverbs 19",
+   "es": "Proverbios 19"
   },
   "tema": {
    "pt": "Justiça",
@@ -6708,11 +10520,21 @@
  },
  {
   "dia": 354,
-  "ref": "James 4",
+  "capitulos": [
+   "1JN:1",
+   "1JN:2",
+   "PRO:20"
+  ],
   "titulo": {
-   "pt": "Tiago 4",
-   "en": "James 4",
-   "es": "Santiago 4"
+   "pt": "1 João 1-2",
+   "en": "1 John 1-2",
+   "es": "1 Juan 1-2"
+  },
+  "ref": "1 João 1-2",
+  "extra": {
+   "pt": "Provérbios 20",
+   "en": "Proverbs 20",
+   "es": "Proverbios 20"
   },
   "tema": {
    "pt": "Esperança",
@@ -6727,11 +10549,22 @@
  },
  {
   "dia": 355,
-  "ref": "1 Peter 3",
+  "capitulos": [
+   "1JN:3",
+   "1JN:4",
+   "1JN:5",
+   "PRO:21"
+  ],
   "titulo": {
-   "pt": "1 Pedro 3",
-   "en": "1 Peter 3",
-   "es": "1 Pedro 3"
+   "pt": "1 João 3-5",
+   "en": "1 John 3-5",
+   "es": "1 Juan 3-5"
+  },
+  "ref": "1 João 3-5",
+  "extra": {
+   "pt": "Provérbios 21",
+   "en": "Proverbs 21",
+   "es": "Proverbios 21"
   },
   "tema": {
    "pt": "Paciência",
@@ -6746,11 +10579,20 @@
  },
  {
   "dia": 356,
-  "ref": "2 Peter 1",
+  "capitulos": [
+   "2JN:1",
+   "PRO:22"
+  ],
   "titulo": {
-   "pt": "2 Pedro 1",
-   "en": "2 Peter 1",
-   "es": "2 Pedro 1"
+   "pt": "2 João 1",
+   "en": "2 John 1",
+   "es": "2 Juan 1"
+  },
+  "ref": "2 João 1",
+  "extra": {
+   "pt": "Provérbios 22",
+   "en": "Proverbs 22",
+   "es": "Proverbios 22"
   },
   "tema": {
    "pt": "Paz",
@@ -6765,11 +10607,20 @@
  },
  {
   "dia": 357,
-  "ref": "1 John 1",
+  "capitulos": [
+   "3JN:1",
+   "PRO:23"
+  ],
   "titulo": {
-   "pt": "1 João 1",
-   "en": "1 John 1",
-   "es": "1 Juan 1"
+   "pt": "3 João 1",
+   "en": "3 John 1",
+   "es": "3 Juan 1"
+  },
+  "ref": "3 João 1",
+  "extra": {
+   "pt": "Provérbios 23",
+   "en": "Proverbs 23",
+   "es": "Proverbios 23"
   },
   "tema": {
    "pt": "Poder",
@@ -6784,11 +10635,20 @@
  },
  {
   "dia": 358,
-  "ref": "1 John 4",
+  "capitulos": [
+   "JUD:1",
+   "PRO:24"
+  ],
   "titulo": {
-   "pt": "1 João 4",
-   "en": "1 John 4",
-   "es": "1 Juan 4"
+   "pt": "Judas 1",
+   "en": "Jude 1",
+   "es": "Judas 1"
+  },
+  "ref": "Judas 1",
+  "extra": {
+   "pt": "Provérbios 24",
+   "en": "Proverbs 24",
+   "es": "Proverbios 24"
   },
   "tema": {
    "pt": "Poder",
@@ -6803,11 +10663,22 @@
  },
  {
   "dia": 359,
-  "ref": "Jude 1",
+  "capitulos": [
+   "REV:1",
+   "REV:2",
+   "REV:3",
+   "PRO:25"
+  ],
   "titulo": {
-   "pt": "Judas 1",
-   "en": "Jude 1",
-   "es": "Judas 1"
+   "pt": "Apocalipse 1-3",
+   "en": "Revelation 1-3",
+   "es": "Apocalipsis 1-3"
+  },
+  "ref": "Apocalipse 1-3",
+  "extra": {
+   "pt": "Provérbios 25",
+   "en": "Proverbs 25",
+   "es": "Proverbios 25"
   },
   "tema": {
    "pt": "Louvor",
@@ -6822,11 +10693,22 @@
  },
  {
   "dia": 360,
-  "ref": "Revelation 3",
+  "capitulos": [
+   "REV:4",
+   "REV:5",
+   "REV:6",
+   "PRO:26"
+  ],
   "titulo": {
-   "pt": "Apocalipse 3",
-   "en": "Revelation 3",
-   "es": "Apocalipsis 3"
+   "pt": "Apocalipse 4-6",
+   "en": "Revelation 4-6",
+   "es": "Apocalipsis 4-6"
+  },
+  "ref": "Apocalipse 4-6",
+  "extra": {
+   "pt": "Provérbios 26",
+   "en": "Proverbs 26",
+   "es": "Proverbios 26"
   },
   "tema": {
    "pt": "Sabedoria",
@@ -6841,11 +10723,22 @@
  },
  {
   "dia": 361,
-  "ref": "Revelation 6",
+  "capitulos": [
+   "REV:7",
+   "REV:8",
+   "REV:9",
+   "PRO:27"
+  ],
   "titulo": {
-   "pt": "Apocalipse 6",
-   "en": "Revelation 6",
-   "es": "Apocalipsis 6"
+   "pt": "Apocalipse 7-9",
+   "en": "Revelation 7-9",
+   "es": "Apocalipsis 7-9"
+  },
+  "ref": "Apocalipse 7-9",
+  "extra": {
+   "pt": "Provérbios 27",
+   "en": "Proverbs 27",
+   "es": "Proverbios 27"
   },
   "tema": {
    "pt": "Esperança",
@@ -6860,11 +10753,22 @@
  },
  {
   "dia": 362,
-  "ref": "Revelation 9",
+  "capitulos": [
+   "REV:10",
+   "REV:11",
+   "REV:12",
+   "PRO:28"
+  ],
   "titulo": {
-   "pt": "Apocalipse 9",
-   "en": "Revelation 9",
-   "es": "Apocalipsis 9"
+   "pt": "Apocalipse 10-12",
+   "en": "Revelation 10-12",
+   "es": "Apocalipsis 10-12"
+  },
+  "ref": "Apocalipse 10-12",
+  "extra": {
+   "pt": "Provérbios 28",
+   "en": "Proverbs 28",
+   "es": "Proverbios 28"
   },
   "tema": {
    "pt": "Poder",
@@ -6879,11 +10783,22 @@
  },
  {
   "dia": 363,
-  "ref": "Revelation 13",
+  "capitulos": [
+   "REV:13",
+   "REV:14",
+   "REV:15",
+   "PRO:29"
+  ],
   "titulo": {
-   "pt": "Apocalipse 13",
-   "en": "Revelation 13",
-   "es": "Apocalipsis 13"
+   "pt": "Apocalipse 13-15",
+   "en": "Revelation 13-15",
+   "es": "Apocalipsis 13-15"
+  },
+  "ref": "Apocalipse 13-15",
+  "extra": {
+   "pt": "Provérbios 29",
+   "en": "Proverbs 29",
+   "es": "Proverbios 29"
   },
   "tema": {
    "pt": "Louvor",
@@ -6898,11 +10813,22 @@
  },
  {
   "dia": 364,
-  "ref": "Revelation 16",
+  "capitulos": [
+   "REV:16",
+   "REV:17",
+   "REV:18",
+   "PRO:30"
+  ],
   "titulo": {
-   "pt": "Apocalipse 16",
-   "en": "Revelation 16",
-   "es": "Apocalipsis 16"
+   "pt": "Apocalipse 16-18",
+   "en": "Revelation 16-18",
+   "es": "Apocalipsis 16-18"
+  },
+  "ref": "Apocalipse 16-18",
+  "extra": {
+   "pt": "Provérbios 30",
+   "en": "Proverbs 30",
+   "es": "Proverbios 30"
   },
   "tema": {
    "pt": "Esperança",
@@ -6917,11 +10843,23 @@
  },
  {
   "dia": 365,
-  "ref": "Revelation 19",
+  "capitulos": [
+   "REV:19",
+   "REV:20",
+   "REV:21",
+   "REV:22",
+   "PRO:31"
+  ],
   "titulo": {
-   "pt": "Apocalipse 19",
-   "en": "Revelation 19",
-   "es": "Apocalipsis 19"
+   "pt": "Apocalipse 19-22",
+   "en": "Revelation 19-22",
+   "es": "Apocalipsis 19-22"
+  },
+  "ref": "Apocalipse 19-22",
+  "extra": {
+   "pt": "Provérbios 31",
+   "en": "Proverbs 31",
+   "es": "Proverbios 31"
   },
   "tema": {
    "pt": "Criação",

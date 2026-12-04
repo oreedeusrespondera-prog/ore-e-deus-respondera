@@ -184,6 +184,12 @@ footer a:hover{text-decoration:underline}
   font:600 .78rem "Cinzel",serif;letter-spacing:.08em;cursor:pointer;transition:background .2s,color .2s}
 .site .cartao-tradicional button:hover{background:var(--dourado-500);color:var(--verde-900)}
 .site .cartao-tradicional button:disabled{opacity:.55;cursor:not-allowed}
+.site .cartao-tradicional button.marcar{background:transparent;color:var(--dourado-700);
+  border-color:var(--dourado-500);margin-top:8px;padding:8px 18px;font-size:.72rem}
+.site .cartao-tradicional button.marcar:hover{background:var(--dourado-100);color:var(--verde-800)}
+.site .cartao-tradicional button.marcar.feito{background:var(--dourado-500);color:var(--verde-900)}
+.site .progresso{display:block;margin-top:10px;font:.7rem "Source Sans 3",sans-serif;
+  color:var(--muted);letter-spacing:.04em}
 .site .cartao-tradicional.largo{max-width:100%;display:flex;flex-direction:row;align-items:center;
   gap:26px;text-align:left;padding:20px 26px}
 .site .cartao-tradicional.largo .ornamento{display:none}
@@ -237,6 +243,17 @@ footer a:hover{text-decoration:underline}
   width:30px;height:30px;border-radius:50%;padding:0;font-size:1.05rem;line-height:1;cursor:pointer;
   margin-left:6px;transition:background .2s,color .2s}
 .music-btn:hover,.music-btn.ativo{background:var(--dourado-500);color:var(--verde-900)}
+.notif-btn{background:transparent;border:1px solid rgba(240,211,141,.28);color:var(--dourado-100);
+  width:30px;height:30px;border-radius:50%;padding:0;font-size:.95rem;line-height:1;cursor:pointer;
+  margin-left:6px;transition:background .2s,color .2s}
+.notif-btn:hover{background:var(--dourado-500);color:var(--verde-900)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:200;
+  background:var(--verde-900);color:var(--dourado-100);border:1px solid var(--dourado-500);
+  border-radius:999px;padding:12px 22px;font:.85rem "Source Sans 3",sans-serif;
+  box-shadow:0 12px 40px rgba(0,0,0,.35);animation:toastEntra .25s ease-out;
+  max-width:90vw;text-align:center}
+.toast.hidden{display:none}
+@keyframes toastEntra{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 
 /* ---------- Abertura: portas da igreja ---------- */
 .abertura{position:fixed;inset:0;z-index:999;overflow:hidden;perspective:1600px;

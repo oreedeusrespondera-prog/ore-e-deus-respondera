@@ -305,6 +305,7 @@ async function carregarLeitura() {
       LEITURA.texto ? LEITURA.texto.replace(/\s+/g, " ").slice(0, 190) + "…" : (LEITURA.tema || "");
     if ($("devocional-tema")) $("devocional-tema").textContent = LEITURA.tema || "—";
     if ($("devocional-trecho")) $("devocional-trecho").textContent = (LEITURA.devocional || "").slice(0, 190) + "…";
+    atualizarMarcacao();
   } catch (e) {
     if ($("leitura-ref")) $("leitura-ref").textContent = "—";
   }
@@ -327,6 +328,27 @@ function abrirLeitura(devocional) {
   }
   $("modal-leitura").classList.remove("hidden");
 }
+function chaveLeitura() { return "leitura_" + new Date().getFullYear(); }
+function diasLidos() {
+  try { const v = JSON.parse(localStorage.getItem(chaveLeitura()) || "[]"); return Array.isArray(v) ? v : []; }
+  catch (e) { return []; }
+}
+function atualizarMarcacao() {
+  const btn = $("marcar-leitura"), prog = $("progresso-leitura");
+  if (!btn || !prog || !LEITURA) return;
+  const feito = diasLidos().includes(LEITURA.dia);
+  btn.textContent = feito ? t("leitura_marcado") : t("leitura_marcar");
+  btn.classList.toggle("feito", feito);
+  prog.textContent = t("leitura_progresso").replace("{n}", diasLidos().length);
+}
+$("marcar-leitura")?.addEventListener("click", () => {
+  if (!LEITURA) return;
+  const chave = chaveLeitura(), lista = diasLidos(), dia = LEITURA.dia;
+  const i = lista.indexOf(dia);
+  if (i >= 0) lista.splice(i, 1); else lista.push(dia);
+  localStorage.setItem(chave, JSON.stringify(lista));
+  atualizarMarcacao();
+});
 $("ler-biblia")?.addEventListener("click", () => abrirLeitura(false));
 $("ler-devocional")?.addEventListener("click", () => abrirLeitura(true));
 $("leitura-fechar")?.addEventListener("click", () => $("modal-leitura").classList.add("hidden"));
@@ -335,6 +357,24 @@ $("modal-leitura")?.addEventListener("click", (e) => {
 });
 
 // ---- Música ambiente para oração (desligada por padrão) ----
+function mostrarToast(mensagem) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = mensagem;
+  el.classList.remove("hidden");
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+}
+
+$("notif-btn")?.addEventListener("click", async () => {
+  await alternarPush();
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    mostrarToast(sub ? t("toast_avisos_on") : t("toast_avisos_off"));
+  } catch (e) { /* navegador sem suporte */ }
+});
+
 function musicaAtiva() {
   return localStorage.getItem("musica") !== "off";
 }
