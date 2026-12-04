@@ -386,10 +386,8 @@ async function mostrarModalAvisos() {
 
 $("modal-fechar")?.addEventListener("click", () => fecharModalAvisos(false));
 $("modal-agora-nao")?.addEventListener("click", () => fecharModalAvisos(false));
-$("modal-aceitar")?.addEventListener("click", async () => {
-  const btn = $("modal-aceitar");
-  btn.disabled = true;
-  await alternarPush();
-  btn.disabled = false;
+$("modal-aceitar")?.addEventListener("click", () => {
+  // Fecha primeiro: o pedido de permissão do navegador aparece fora da página.
   fecharModalAvisos(true);
+  alternarPush();
 });
