@@ -1,0 +1,16 @@
+name: Enviar mensagens agendadas
+
+# Executa a cada 15 minutos para enviar as mensagens cadastradas no painel.
+# O segredo CRON_SECRET precisa estar cadastrado no repositório.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar mensagens agendadas
+        run: |
+          curl -fsS "https://ore-e-deus-respondera-d0er.onrender.com/api/mensagens/enviar?token=${{ secrets.CRON_SECRET }}"

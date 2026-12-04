@@ -115,6 +115,18 @@ Arquivos: `static/sw.js` (recebe e exibe), `static/manifest.json` (PWA),
 `VAPID_PRIVATE_KEY` e `VAPID_SUBJECT`. O envio usa a biblioteca `pywebpush`
 (instalada no Dockerfile). No iPhone é preciso adicionar o site à tela inicial.
 
+## Mensagens agendadas (painel admin)
+No painel secreto há uma seção **"Mensagens"** que funciona como uma planilha de
+envios: você escreve a mensagem de Cristo, escolhe o canal (notificação, WhatsApp
+ou ambos), os destinatários (um telefone por linha ou `todos`) e a data/hora.
+Pode salvar agendada ou enviar na hora. Cada linha mostra status e quantos envios
+foram aceitos.
+
+O fluxo `.github/workflows/mensagens.yml` roda a cada 15 minutos e chama
+`GET /api/mensagens/enviar?token=CRON_SECRET`, enviando o que venceu.
+As mensagens por **notificação** chegam hoje; as de **WhatsApp** ficam sujeitas
+à liberação da restrição de país pela Meta (chamado aberto no Suporte Direto).
+
 ## Idiomas
 Português (padrão), inglês e espanhol. Escolha no canto superior direito.
 O navegador detecta o idioma na primeira visita e a escolha fica salva.

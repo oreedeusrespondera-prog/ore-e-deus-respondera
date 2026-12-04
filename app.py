@@ -408,6 +408,7 @@ DB = carregar()
 DB.setdefault("oracoes_confirmadas", [])
 DB.setdefault("wa_eventos", [])
 DB.setdefault("push", [])
+DB.setdefault("mensagens", [])
 
 
 def semear_oracoes():
@@ -572,6 +573,37 @@ def push_biblica_diaria(hoje):
     return enviados
 
 
+def enviar_mensagem(msg):
+    """Envia uma mensagem agendada por notificação e/ou WhatsApp."""
+    texto = msg.get("texto", "").strip()
+    if not texto:
+        return {"push": 0, "zap": 0}
+    pushes = 0
+    if msg.get("canal") in ("push", "ambos"):
+        for sub in DB["push"]:
+            lang = sub.get("lang", "pt")
+            if enviar_push(sub, PUSH_TITULO_BIBLICA.get(lang, PUSH_TITULO_BIBLICA["pt"]),
+                           texto, "/", "mensagem"):
+                pushes += 1
+    zaps = 0
+    if msg.get("canal") in ("zap", "ambos"):
+        dest = msg.get("destinatarios") or []
+        if isinstance(dest, str):
+            dest = ["todos"] if dest.strip().lower() == "todos" else [dest]
+        if "todos" in dest:
+            numeros = [p.get("zap", "") for p in DB["pessoas"] if p.get("zap")]
+        else:
+            numeros = dest
+        for numero in numeros:
+            if enviar_whatsapp(numero, texto, msg.get("lang", "pt")):
+                zaps += 1
+    msg["status"] = "enviado"
+    msg["enviado"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    msg["push_enviados"] = pushes
+    msg["zap_enviados"] = zaps
+    return {"push": pushes, "zap": zaps}
+
+
 def texto_pedido(pedido, lang="pt", para_autor=False):
     i18n = pedido.get("texto_i18n") or {}
     if pedido.get("geral"):
@@ -715,6 +747,25 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(desafio.encode())
                 return
             return self.json({"erro": "Token inválido."}, 403)
+        if p == "/api/mensagens/enviar":
+            if not CRON_SECRET or (q.get("token") or [""])[0] != CRON_SECRET:
+                return self.json({"erro": "Não autorizado."}, 401)
+            agora = datetime.datetime.now(datetime.timezone.utc)
+            enviadas = 0
+            for msg in DB["mensagens"]:
+                if msg.get("status") != "pendente" or not msg.get("agendado"):
+                    continue
+                try:
+                    quando = datetime.datetime.fromisoformat(msg["agendado"])
+                    if quando.tzinfo is None:
+                        quando = quando.replace(tzinfo=datetime.timezone.utc)
+                except Exception:
+                    continue
+                if quando <= agora:
+                    enviar_mensagem(msg)
+                    enviadas += 1
+            salvar(DB)
+            return self.json({"enviadas": enviadas})
         if p == "/api/push/chave":
             return self.json({"chave": VAPID_PUBLIC_KEY, "ativo": bool(VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY)})
         if p == "/robots.txt":
@@ -858,6 +909,45 @@ class Handler(BaseHTTPRequestHandler):
             if len(DB["push"]) != antes:
                 salvar(DB)
             return self.json({"ok": True})
+        if p == "/api/admin/mensagens":
+            d = self.corpo()
+            if d.get("token") != os.environ.get("ADMIN", "330216"):
+                return self.json({"erro": "Não autorizado."}, 401)
+            texto = (d.get("texto") or "").strip()
+            if not texto:
+                return self.json({"erro": "Escreva a mensagem."}, 400)
+            canal = d.get("canal", "ambos")
+            if canal not in ("push", "zap", "ambos"):
+                canal = "ambos"
+            dest = d.get("destinatarios", "todos")
+            if isinstance(dest, str):
+                dest = [x.strip() for x in re.split(r"[\n,;]+", dest) if x.strip()] or ["todos"]
+            agendado = (d.get("agendado") or "").strip() or None
+            msg = {"id": secrets.token_hex(6), "texto": texto, "canal": canal,
+                   "destinatarios": dest, "agendado": agendado, "status": "pendente",
+                   "lang": d.get("lang", "pt"),
+                   "criado": datetime.datetime.now(datetime.timezone.utc).isoformat()}
+            if d.get("enviar_agora"):
+                resultado = enviar_mensagem(msg)
+            DB["mensagens"].append(msg)
+            salvar(DB)
+            return self.json({"ok": True, "id": msg["id"], "resultado": resultado if d.get("enviar_agora") else None})
+        if p == "/api/admin/mensagens/acao":
+            d = self.corpo()
+            if d.get("token") != os.environ.get("ADMIN", "330216"):
+                return self.json({"erro": "Não autorizado."}, 401)
+            msg = next((m for m in DB["mensagens"] if m["id"] == d.get("id")), None)
+            if not msg:
+                return self.json({"erro": "Mensagem não encontrada."}, 404)
+            op = d.get("operacao")
+            if op == "enviar":
+                resultado = enviar_mensagem(msg)
+            elif op == "excluir":
+                DB["mensagens"].remove(msg)
+            else:
+                return self.json({"erro": "Ação inválida."}, 400)
+            salvar(DB)
+            return self.json({"ok": True, "resultado": resultado if op == "enviar" else None})
         if p == "/api/whatsapp/webhook":
             d = self.corpo()
             for entrada in d.get("entry", []):

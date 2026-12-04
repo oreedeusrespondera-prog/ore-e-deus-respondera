@@ -69,6 +69,31 @@
       <div class="cabecalho-painel"><h3>Pessoas</h3><input class="busca" id="busca-pessoas" placeholder="Buscar nome..."></div>
       <div id="pessoas"></div>
     </div>
+    <div class="painel">
+      <div class="cabecalho-painel"><h3>Mensagens (notificação + WhatsApp)</h3></div>
+      <form id="form-mensagem" style="display:grid;gap:10px;margin-bottom:14px">
+        <label>Mensagem<textarea name="texto" rows="3" required placeholder="Escreva a mensagem de Cristo..."></textarea></label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <label style="flex:1;min-width:190px">Canal
+            <select name="canal">
+              <option value="ambos">Notificação + WhatsApp</option>
+              <option value="push">Só notificação (funciona hoje)</option>
+              <option value="zap">Só WhatsApp</option>
+            </select>
+          </label>
+          <label style="flex:1;min-width:190px">Agendar para<input type="datetime-local" name="agendado"></label>
+        </div>
+        <label>Destinatários — um telefone por linha, ou <b>todos</b> para todas as pessoas
+          <textarea name="destinatarios" rows="2" placeholder="todos">todos</textarea>
+        </label>
+        <div class="acoes">
+          <button type="submit">Agendar mensagem</button>
+          <button type="button" id="enviar-agora" class="atalho azul">Enviar agora</button>
+        </div>
+        <p class="erro hidden" id="erro-msg"></p>
+      </form>
+      <div id="mensagens"></div>
+    </div>
   </div>
 </div>
 <script>
@@ -115,7 +140,39 @@ function render(){
   const lpes=filtrar(pessoas,$('busca-pessoas').value);
   $('pessoas').innerHTML='<table><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th></th></tr>'+
     lpes.map(p=>`<tr><td>${esc(p.nome)}</td><td class="contato${contatosVisiveis?'':' oculto'}">${esc(p.email)}</td><td class="contato${contatosVisiveis?'':' oculto'}">${esc(p.zap)}</td><td><button class="atalho vermelho" onclick="acao('pessoas','${p.id}','excluir')">Excluir</button></td></tr>`).join('')+'</table>';
+
+  const msgs=d.mensagens||[];
+  $('mensagens').innerHTML='<table><tr><th>Quando</th><th>Mensagem</th><th>Destinatários</th><th>Status</th><th></th></tr>'+
+    (msgs.length?msgs.map(m=>{
+      const cuando=m.agendado?new Date(m.agendado).toLocaleString('pt-BR'):'—';
+      const status=m.status==='enviado'
+        ? `<span class="ok">enviado</span> <span class="pequeno">${m.push_enviados||0} notif. · ${m.zap_enviados||0} zap</span>`
+        : '<span class="aviso-cor">pendente</span>';
+      const dest=(m.destinatarios||[]).join(', ');
+      return `<tr><td>${esc(cuando)}</td><td>${esc(m.texto)}</td><td class="pequeno">${esc(dest)}</td><td>${status}</td><td><div class="acoes"><button class="atalho" onclick="acaoMensagem('${m.id}','enviar')">Enviar</button><button class="atalho vermelho" onclick="acaoMensagem('${m.id}','excluir')">Excluir</button></div></td></tr>`;
+    }).join(''):'<tr><td colspan="5" class="pequeno">Nenhuma mensagem cadastrada.</td></tr>')+'</table>';
 }
+async function acaoMensagem(id,operacao){
+  if(operacao==='excluir' && !confirm('Excluir esta mensagem?')) return;
+  const r=await fetch('/api/admin/mensagens/acao',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({token:SENHA,id:id,operacao:operacao})});
+  const d=await r.json();
+  if(!r.ok){alert(d.erro||'Erro');return}
+  carregar();
+}
+async function enviarFormMensagem(agora){
+  const f=new FormData($('form-mensagem')), erro=$('erro-msg');
+  erro.classList.add('hidden');
+  const r=await fetch('/api/admin/mensagens',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({token:SENHA,texto:f.get('texto'),canal:f.get('canal'),
+      agendado:f.get('agendado'),destinatarios:f.get('destinatarios'),lang:'pt',enviar_agora:agora})});
+  const d=await r.json();
+  if(!r.ok){erro.textContent=d.erro||'Erro';erro.classList.remove('hidden');return}
+  $('form-mensagem').reset();
+  carregar();
+}
+$('form-mensagem').addEventListener('submit',e=>{e.preventDefault();enviarFormMensagem(false)});
+$('enviar-agora').addEventListener('click',()=>enviarFormMensagem(true));
 async function carregar(){
   const r=await fetch('/api/admin?token='+encodeURIComponent(SENHA));
   if(!r.ok){$('erro').textContent='Senha inválida.';$('erro').classList.remove('hidden');return false}
