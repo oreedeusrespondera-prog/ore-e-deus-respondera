@@ -93,7 +93,7 @@ body{
 #test-pontos span.ativo{background:var(--dourado-500)}
 
 /* ---------- Abas ---------- */
-.abas{display:flex;gap:8px;max-width:860px;margin:0 auto 26px;padding:0 20px;flex-wrap:wrap}
+.abas{display:flex;gap:8px;max-width:860px;margin:18px auto 26px;padding:0 20px;flex-wrap:wrap}
 .abas button{flex:1;min-width:150px;background:var(--creme);color:var(--verde-700);
   border:1px solid var(--linha);border-radius:var(--raio);padding:12px 10px;
   font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;transition:.2s}
@@ -101,7 +101,7 @@ body{
 .abas button.ativo{background:linear-gradient(180deg,var(--dourado-500),var(--dourado-700));color:#fff;border-color:var(--dourado-700)}
 
 /* ---------- Aviso ---------- */
-.aviso{max-width:860px;margin:18px auto 0;padding:12px 16px;display:flex;align-items:flex-start;gap:10px;
+.aviso{max-width:820px;margin:18px auto 0;padding:12px 16px;display:flex;align-items:flex-start;gap:10px;
   background:var(--papel-quente);border-left:3px solid var(--dourado-500);
   border-radius:var(--raio);font-size:.9rem}
 .aviso svg{width:18px;height:18px;fill:var(--dourado-700);flex:none;margin-top:2px}
@@ -163,13 +163,13 @@ footer p{margin:0 0 8px}
 footer .pequeno{color:var(--dourado-300)}
 footer a{color:var(--dourado-300);text-decoration:none}
 footer a:hover{text-decoration:underline}
-.avisos{margin:18px auto 4px;max-width:760px;background:var(--creme);
-  border:2px solid var(--dourado-500);border-radius:16px;padding:18px 20px;
+.avisos{margin:18px auto 0;max-width:100%;background:var(--papel-quente);
+  border:1px solid var(--linha);border-radius:14px;padding:14px 18px;
   display:flex;align-items:center;gap:20px;justify-content:space-between;
   box-shadow:0 6px 24px rgba(7,27,21,.08)}
 .avisos-texto{flex:1;min-width:0}
-.avisos h2{margin:0 0 6px;font-size:1.08rem;color:var(--verde-800)}
-.avisos p{margin:0;font-size:.86rem;color:var(--tinta);line-height:1.5}
+.avisos h2{margin:0 0 6px;font-size:1.08rem;color:var(--verde-800);text-align:left}
+.avisos p{margin:0;font-size:.86rem;color:var(--tinta);line-height:1.5;text-align:left}
 .avisos button{flex:0 0 auto;background:var(--verde-800);border:0;color:#fff;
   border-radius:999px;padding:12px 20px;font:700 .9rem "Source Sans 3",sans-serif;
   cursor:pointer;transition:background .2s,transform .2s;white-space:nowrap}
@@ -208,13 +208,13 @@ footer a:hover{text-decoration:underline}
   width:28px;height:28px;border-radius:50%;padding:0;font-size:1rem;line-height:1;cursor:pointer;
   margin-left:6px;transition:background .2s,color .2s}
 .music-btn:hover,.music-btn.ativo{background:var(--dourado-500);color:var(--verde-900)}
-.leitura{margin:18px auto 4px;max-width:760px;background:var(--papel-quente);
+.leitura{margin:12px auto 0;max-width:100%;background:var(--papel-quente);
   border:1px solid var(--linha);border-radius:14px;padding:14px 18px;
   display:flex;align-items:center;gap:16px;justify-content:space-between}
 .leitura-texto{display:flex;flex-direction:column;gap:2px;min-width:0}
-.leitura-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dourado-700);font-weight:700}
-.leitura-texto strong{font-size:1rem;color:var(--verde-800)}
-.leitura-texto .pequeno{font-size:.8rem;color:var(--muted)}
+.leitura-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dourado-700);font-weight:700;text-align:left}
+.leitura-texto strong{font-size:1rem;color:var(--verde-800);text-align:left}
+.leitura-texto .pequeno{font-size:.8rem;color:var(--muted);text-align:left}
 .leitura-acoes{display:flex;gap:8px;flex:0 0 auto}
 .leitura-acoes button{background:var(--verde-800);border:0;color:#fff;border-radius:999px;
   padding:8px 16px;font:600 .8rem "Source Sans 3",sans-serif;cursor:pointer;transition:background .2s}
