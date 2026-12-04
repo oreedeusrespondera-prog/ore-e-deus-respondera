@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0e2c23">
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 </head>
 <body>
 <header class="topo">
@@ -41,7 +41,9 @@
       <button type="button" data-lang="pt" class="ativo">PT</button>
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="es">ES</button>
+      <button type="button" class="music-btn" id="music-btn" aria-label="Música para oração" title="Música para oração">♪</button>
     </div>
+    <audio id="musica" src="/ambiente.mp3" loop preload="none"></audio>
   </nav>
   <img src="/faixa-pt.png" data-banner alt="Ore e Deus Responderá — corrente de oração" class="faixa">
   <h1 class="sr-only" data-i18n="nome_completo">Ore e Deus Responderá</h1>
@@ -69,6 +71,18 @@
       <p id="push-nota" data-i18n="avisos_nota">Uma palavra bíblica por dia para lembrar você do amor de Cristo e fortalecer sua fé, além de lembretes gentis dos pedidos confiados a você. Orar é sempre voluntário — nada de cobrança.</p>
     </div>
     <button type="button" id="push-btn" data-i18n="avisos_ativar">Ativar mensagens de Cristo</button>
+  </section>
+
+  <section class="leitura" id="leitura">
+    <div class="leitura-texto">
+      <span class="leitura-label" data-i18n="leitura_titulo">Leitura do dia</span>
+      <strong id="leitura-ref">—</strong>
+      <span class="pequeno" id="leitura-tema"></span>
+    </div>
+    <div class="leitura-acoes">
+      <button type="button" id="ler-biblia" data-i18n="leitura_ler">Ler</button>
+      <button type="button" id="ler-devocional" data-i18n="leitura_devocional">Devocional</button>
+    </div>
   </section>
 
   <nav class="abas" aria-label="Seções do site">
@@ -176,6 +190,15 @@
     <a href="/contato" data-i18n="contato">Contato</a>
   </p>
 </footer>
+<div class="modal-leitura hidden" id="modal-leitura" role="dialog" aria-modal="true" aria-labelledby="leitura-modal-titulo">
+  <div class="modal-cartao">
+    <button type="button" class="modal-fechar" id="leitura-fechar" aria-label="Fechar">×</button>
+    <h2 id="leitura-modal-titulo"></h2>
+    <p class="pequeno" id="leitura-modal-ref"></p>
+    <div id="leitura-modal-texto"></div>
+    <div id="leitura-modal-devocional" class="hidden"></div>
+  </div>
+</div>
 <div class="modal-avisos hidden" id="modal-avisos" role="dialog" aria-modal="true" aria-labelledby="modal-avisos-titulo">
   <div class="modal-cartao">
     <button type="button" class="modal-fechar" id="modal-fechar" aria-label="Fechar">×</button>
@@ -187,7 +210,7 @@
     <button type="button" class="modal-agora-nao" id="modal-agora-nao" data-i18n="modal_agora_nao">Agora não</button>
   </div>
 </div>
-<script src="/i18n.js?v=10"></script>
-<script src="/app.js?v=10"></script>
+<script src="/i18n.js?v=11"></script>
+<script src="/app.js?v=11"></script>
 </body>
 </html>

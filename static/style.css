@@ -203,6 +203,35 @@ footer a:hover{text-decoration:underline}
   font-weight:600!important;font-size:.85rem!important;padding:8px!important;margin-top:8px!important}
 .modal-agora-nao:hover{color:var(--tinta)!important;background:transparent!important}
 
+/* ---------- Leitura diária e música ---------- */
+.music-btn{background:transparent;border:1px solid rgba(240,211,141,.28);color:var(--dourado-100);
+  width:28px;height:28px;border-radius:50%;padding:0;font-size:1rem;line-height:1;cursor:pointer;
+  margin-left:6px;transition:background .2s,color .2s}
+.music-btn:hover,.music-btn.ativo{background:var(--dourado-500);color:var(--verde-900)}
+.leitura{margin:18px auto 4px;max-width:760px;background:var(--papel-quente);
+  border:1px solid var(--linha);border-radius:14px;padding:14px 18px;
+  display:flex;align-items:center;gap:16px;justify-content:space-between}
+.leitura-texto{display:flex;flex-direction:column;gap:2px;min-width:0}
+.leitura-label{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dourado-700);font-weight:700}
+.leitura-texto strong{font-size:1rem;color:var(--verde-800)}
+.leitura-texto .pequeno{font-size:.8rem;color:var(--muted)}
+.leitura-acoes{display:flex;gap:8px;flex:0 0 auto}
+.leitura-acoes button{background:var(--verde-800);border:0;color:#fff;border-radius:999px;
+  padding:8px 16px;font:600 .8rem "Source Sans 3",sans-serif;cursor:pointer;transition:background .2s}
+.leitura-acoes button:hover{background:var(--verde-700)}
+@media(max-width:600px){
+  .leitura{flex-direction:column;align-items:stretch;text-align:center;gap:12px}
+  .leitura-acoes button{flex:1}
+}
+.modal-leitura{position:fixed;inset:0;z-index:101;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(7,27,21,.62);backdrop-filter:blur(3px)}
+.modal-leitura.hidden{display:none}
+.modal-leitura .modal-cartao{max-height:80vh;overflow:auto}
+.modal-leitura h2{font-size:1.25rem}
+.modal-leitura p{white-space:pre-wrap}
+.modal-leitura #leitura-modal-texto{font-size:.96rem;line-height:1.7;color:var(--tinta)}
+.modal-leitura #leitura-modal-devocional p{font-size:.95rem;line-height:1.7;color:var(--tinta)}
+
 /* ---------- Páginas internas ---------- */
 .links{text-align:center;margin-top:34px}
 .links a{color:var(--verde-700);text-decoration:none;font-weight:600}

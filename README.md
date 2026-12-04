@@ -127,6 +127,22 @@ O fluxo `.github/workflows/mensagens.yml` roda a cada 15 minutos e chama
 As mensagens por **notificação** chegam hoje; as de **WhatsApp** ficam sujeitas
 à liberação da restrição de país pela Meta (chamado aberto no Suporte Direto).
 
+## Leitura bíblica diária, devocional e música
+Ao entrar no site aparece um cartão discreto **"Leitura do dia"** com o capítulo
+sugerido. Os botões **Ler** e **Devocional** abrem a leitura na hora, sem sair do site.
+O plano cobre **365 dias** (`static/plano.json`), com um capítulo por dia e um
+devocional breve original no estilo de leituras diárias (título, reflexão e oração).
+
+O texto bíblico vem da API gratuita **bible-api.com** (sem chave, CORS liberado,
+limite de 15 requisições/30 s). A tradução acompanha o idioma do site:
+`arc1911` (Almeida Revista e Corrigida) em PT, `kjv` em EN e `rv1909` (Reina Valera)
+em ES. O servidor guarda o texto em cache no processo; se a API falhar, o devocional
+continua disponível.
+
+Há também um botão **♪** no cabeçalho que liga/desliga uma música ambiente suave
+para oração e reflexão (`static/ambiente.mp3`, gerada localmente, sem direitos autorais).
+Por padrão está **desligada** e a preferência fica salva no navegador.
+
 ## Idiomas
 Português (padrão), inglês e espanhol. Escolha no canto superior direito.
 O navegador detecta o idioma na primeira visita e a escolha fica salva.

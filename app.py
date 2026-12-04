@@ -11,7 +11,7 @@ import datetime
 import threading
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, quote_plus
 from pywebpush import webpush, WebPushException
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -45,6 +45,16 @@ CRON_SECRET = os.environ.get("CRON_SECRET", "")
 VAPID_PUBLIC_KEY = os.environ.get("VAPID_PUBLIC_KEY", "")
 VAPID_PRIVATE_KEY = os.environ.get("VAPID_PRIVATE_KEY", "")
 VAPID_SUBJECT = os.environ.get("VAPID_SUBJECT", "mailto:oreedeusrespondera@gmail.com")
+# Leitura bíblica diária: API gratuita bible-api.com (sem chave, CORS liberado).
+TRADUCOES_BIBLIA = {"pt": ("arc1911", "Almeida Revista e Corrigida"),
+                    "en": ("kjv", "King James Version"),
+                    "es": ("rv1909", "Reina Valera 1909")}
+BIBLIA_CACHE = {}
+try:
+    with open(os.path.join(STATIC, "plano.json"), "r", encoding="utf-8") as _f:
+        PLANO_BIBLIA = json.load(_f)
+except Exception:
+    PLANO_BIBLIA = []
 
 NOTICE = "Aviso: seu e-mail e WhatsApp nunca são divulgados. Apenas seu primeiro nome aparece para quem ora."
 
@@ -666,7 +676,8 @@ def travado(fn):
 
 TIPOS_MIME = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
               ".js": "application/javascript; charset=utf-8", ".png": "image/png",
-              ".ico": "image/x-icon", ".json": "application/manifest+json; charset=utf-8"}
+              ".ico": "image/x-icon", ".json": "application/manifest+json; charset=utf-8",
+              ".mp3": "audio/mpeg"}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -747,6 +758,33 @@ class Handler(BaseHTTPRequestHandler):
                 self.wfile.write(desafio.encode())
                 return
             return self.json({"erro": "Token inválido."}, 403)
+        if p == "/api/biblia/dia":
+            lang = (q.get("lang") or ["pt"])[0]
+            if lang not in TRADUCOES_BIBLIA:
+                lang = "pt"
+            dia = datetime.date.today().timetuple().tm_yday
+            if dia > 365:
+                dia = 365
+            item = PLANO_BIBLIA[dia-1] if len(PLANO_BIBLIA) >= dia else {}
+            chave = (dia, lang)
+            texto, versao = BIBLIA_CACHE.get(chave, ("", TRADUCOES_BIBLIA[lang][1]))
+            if not texto and item.get("ref"):
+                trad, versao = TRADUCOES_BIBLIA[lang]
+                try:
+                    url = "https://bible-api.com/%s?translation=%s&single_chapter_book_matching=indifferent" % (
+                        quote_plus(item["ref"]), trad)
+                    dados = json.load(urllib.request.urlopen(url, timeout=12))
+                    texto = " ".join(v["text"].strip() for v in dados.get("verses", []))
+                except Exception as e:
+                    print("Bíblia indisponível:", str(e)[:120], flush=True)
+                BIBLIA_CACHE[chave] = (texto, versao)
+            return self.json({
+                "dia": dia, "lang": lang, "ref": item.get("ref", ""),
+                "titulo": (item.get("titulo") or {}).get(lang, ""),
+                "tema": (item.get("tema") or {}).get(lang, ""),
+                "devocional": (item.get("devocional") or {}).get(lang, ""),
+                "texto": texto, "versao": versao,
+            })
         if p == "/api/mensagens/enviar":
             if not CRON_SECRET or (q.get("token") or [""])[0] != CRON_SECRET:
                 return self.json({"erro": "Não autorizado."}, 401)
@@ -775,6 +813,7 @@ class Handler(BaseHTTPRequestHandler):
         if p == ADMIN_PATH:
             return self.arquivo("admin.html", {"X-Robots-Tag": "noindex, nofollow"})
         PUBLICOS = ("/style.css", "/app.js", "/i18n.js", "/sw.js", "/manifest.json",
+                    "/plano.json", "/ambiente.mp3",
                     "/faixa.png", "/faixa-pt.png", "/faixa-en.png", "/faixa-es.png",
                     "/logo-pt.png", "/logo-en.png", "/logo-es.png",
                     "/favicon-pt.png", "/favicon-en.png", "/favicon-es.png",

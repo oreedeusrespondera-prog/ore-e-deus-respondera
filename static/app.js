@@ -268,6 +268,7 @@ document.addEventListener("idioma", () => {
   }
   carregarTestemunhos().catch(()=>{});
   carregarMe().catch(()=>{});
+  carregarLeitura().catch(()=>{});
   atualizarBotaoPush().catch(()=>{});
 });
 
@@ -288,9 +289,69 @@ document.addEventListener("idioma", () => {
     pintarAviso();
     popularData();
     carregarTestemunhos().catch(()=>{});
+    carregarLeitura().catch(()=>{});
+    iniciarMusica();
     await carregarMe();
   } catch(ex) { console.error(ex); }
 })();
+
+// ---- Leitura bíblica diária e devocional ----
+let LEITURA = null;
+async function carregarLeitura() {
+  try {
+    LEITURA = await api("/api/biblia/dia?lang=" + encodeURIComponent(window.IDIOMA));
+    $("leitura-ref").textContent = LEITURA.titulo || LEITURA.ref || "—";
+    $("leitura-tema").textContent = LEITURA.tema || "";
+  } catch (e) {
+    $("leitura-ref").textContent = "—";
+  }
+}
+function abrirLeitura(devocional) {
+  if (!LEITURA) return;
+  $("leitura-modal-titulo").textContent = devocional ? t("devocional_titulo") : (LEITURA.titulo || LEITURA.ref);
+  $("leitura-modal-ref").textContent = (LEITURA.ref || "") + " · " + (LEITURA.versao || "");
+  const texto = $("leitura-modal-texto"), dev = $("leitura-modal-devocional");
+  if (devocional) {
+    texto.classList.add("hidden");
+    dev.classList.remove("hidden");
+    dev.innerHTML = "<p>" + esc(LEITURA.devocional || "") + "</p>";
+  } else {
+    dev.classList.add("hidden");
+    texto.classList.remove("hidden");
+    texto.innerHTML = LEITURA.texto
+      ? "<p>" + esc(LEITURA.texto.replace(/\s+/g, " ")) + "</p>"
+      : "<p class='pequeno'>" + esc(t("leitura_sem_texto")) + "</p>";
+  }
+  $("modal-leitura").classList.remove("hidden");
+}
+$("ler-biblia")?.addEventListener("click", () => abrirLeitura(false));
+$("ler-devocional")?.addEventListener("click", () => abrirLeitura(true));
+$("leitura-fechar")?.addEventListener("click", () => $("modal-leitura").classList.add("hidden"));
+$("modal-leitura")?.addEventListener("click", (e) => {
+  if (e.target === $("modal-leitura")) $("modal-leitura").classList.add("hidden");
+});
+
+// ---- Música ambiente para oração (desligada por padrão) ----
+function aplicarMusica() {
+  const btn = $("music-btn"), audio = $("musica");
+  if (!btn || !audio) return;
+  const ativo = localStorage.getItem("musica") === "on";
+  btn.classList.toggle("ativo", ativo);
+  btn.title = ativo ? t("musica_ativa") : t("musica_inativa");
+  if (ativo) {
+    audio.volume = 0.32;
+    audio.play().catch(() => {});
+  } else audio.pause();
+}
+function iniciarMusica() {
+  $("music-btn")?.addEventListener("click", () => {
+    const ativo = localStorage.getItem("musica") !== "on";
+    localStorage.setItem("musica", ativo ? "on" : "off");
+    aplicarMusica();
+  });
+  aplicarMusica();
+}
+
 
 // ---- Avisos no dispositivo (Web Push): sem app, sem telefone, sem cobrança ----
 function chaveParaUint8(chave) {
