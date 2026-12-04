@@ -238,6 +238,57 @@ footer a:hover{text-decoration:underline}
   margin-left:6px;transition:background .2s,color .2s}
 .music-btn:hover,.music-btn.ativo{background:var(--dourado-500);color:var(--verde-900)}
 
+/* ---------- Abertura: portas da igreja ---------- */
+.abertura{position:fixed;inset:0;z-index:999;overflow:hidden;perspective:1600px;
+  background:#071b15;transition:opacity .55s ease}
+.abertura.abrindo{opacity:0;pointer-events:none}
+.abertura.fim{display:none}
+.interior{position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 52%,rgba(255,229,158,.30),transparent 58%),
+             linear-gradient(180deg,#0c2c22 0%,#123c2f 45%,#071b15 100%)}
+.vitral{position:absolute;top:8%;bottom:14%;width:13%;opacity:.55;filter:blur(3px);
+  background:repeating-linear-gradient(180deg,
+    rgba(126,96,196,.75) 0 14%,rgba(214,167,70,.65) 14% 22%,
+    rgba(86,152,178,.7) 22% 40%,rgba(190,90,110,.6) 40% 52%)}
+.vitral.esq{left:8%;clip-path:polygon(0 0,100% 12%,100% 88%,0 100%)}
+.vitral.dir{right:8%;clip-path:polygon(0 12%,100% 0,100% 100%,0 88%)}
+.arco{position:absolute;inset:6% 17% 8%;border:1px solid rgba(240,211,141,.22);
+  border-radius:50% 50% 2px 2px / 26% 26% 2px 2px;box-shadow:inset 0 0 60px rgba(0,0,0,.35)}
+.arco::before,.arco::after{content:"";position:absolute;top:22%;bottom:0;width:6px;
+  background:linear-gradient(180deg,rgba(240,211,141,.35),rgba(7,27,21,.6))}
+.arco::before{left:14%} .arco::after{right:14%}
+.luz{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,rgba(255,240,190,.20),transparent 55%)}
+.cruzeiro{position:absolute;left:50%;top:36%;width:3px;height:26%;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(240,211,141,.85),rgba(240,211,141,.15));box-shadow:0 0 24px rgba(240,211,141,.5)}
+.porta{position:absolute;top:0;bottom:0;width:50%;background:
+  linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 82%,rgba(0,0,0,.45)),
+  repeating-linear-gradient(90deg,#2a1c12 0 6px,#3c2818 6px 14px,#24180e 14px 20px);
+  box-shadow:inset 0 0 90px rgba(0,0,0,.65);transition:transform 1.35s cubic-bezier(.55,.06,.2,1)}
+.porta::before{content:"";position:absolute;inset:5% 7%;border:1px solid rgba(215,167,70,.45);
+  border-radius:48% 48% 2px 2px / 14% 14% 2px 2px}
+.porta::after{content:"";position:absolute;top:6%;left:50%;width:2px;height:26%;
+  transform:translateX(-50%);background:rgba(215,167,70,.5)}
+.porta.esquerda{left:0;transform-origin:left center;border-right:2px solid var(--dourado-500)}
+.porta.direita{right:0;transform-origin:right center;border-left:2px solid var(--dourado-500)}
+.ferro{position:absolute;left:0;right:0;height:7px;background:linear-gradient(180deg,#715d38,#2e2618);
+  box-shadow:0 1px 0 rgba(240,211,141,.35)}
+.ferro::before{content:"";position:absolute;top:22%;bottom:22%;left:14%;width:8px;border-radius:50%;background:#8a7248}
+.ferro::after{content:"";position:absolute;top:22%;bottom:22%;right:14%;width:8px;border-radius:50%;background:#8a7248}
+.porta.esquerda .ferro{top:26%} .porta.direita .ferro{top:26%}
+.porta.esquerda>.ferro+.ferro{top:auto;bottom:26%}
+.porta.direita>.ferro+.ferro{top:auto;bottom:26%}
+.abertura.aberta .porta.esquerda{transform:rotateY(-108deg)}
+.abertura.aberta .porta.direita{transform:rotateY(108deg)}
+.abertura.aberta .selo{opacity:0;transform:translate(-50%,-50%) scale(.85)}
+.selo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:64px;height:64px;border:1px solid var(--dourado-500);border-radius:50%;
+  display:grid;place-items:center;background:rgba(7,27,21,.75);
+  transition:opacity .5s ease,transform .5s ease;box-shadow:0 0 30px rgba(215,167,70,.35)}
+.selo svg{width:26px;height:26px;fill:var(--dourado-300)}
+@media(prefers-reduced-motion:reduce){
+  .abertura{display:none!important}
+}
+
 /* ---------- Páginas internas ---------- */
 .links{text-align:center;margin-top:34px}
 .links a{color:var(--verde-700);text-decoration:none;font-weight:600}

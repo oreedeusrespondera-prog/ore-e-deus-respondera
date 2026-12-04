@@ -347,6 +347,23 @@ function aplicarMusica() {
   audio.volume = 0.5;
   if (ativo) audio.play().catch(() => {}); else audio.pause();
 }
+// ---- Abertura: portas da igreja se abrindo (uma vez por sessão) ----
+(function(){
+  const a = $("abertura");
+  if(!a) return;
+  if(sessionStorage.getItem("abertura")==="1"){ a.remove(); return; }
+  sessionStorage.setItem("abertura","1");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    setTimeout(()=>{
+      a.classList.add("aberta");
+      setTimeout(()=>{
+        a.classList.add("abrindo");
+        setTimeout(()=>a.remove(), 600);
+      }, 1350);
+    }, 350);
+  }));
+})();
+
 function iniciarMusica() {
   const audio = $("musica");
   $("music-btn")?.addEventListener("click", () => {
