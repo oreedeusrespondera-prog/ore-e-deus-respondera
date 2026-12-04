@@ -134,9 +134,17 @@ O plano cobre **365 dias** (`static/plano.json`), com um capítulo por dia e um
 devocional breve original no estilo de leituras diárias (título, reflexão e oração).
 
 O texto bíblico vem da API gratuita **bible-api.com** (sem chave, CORS liberado,
-limite de 15 requisições/30 s). A tradução acompanha o idioma do site:
-`arc1911` (Almeida Revista e Corrigida) em PT, `kjv` em EN e `rv1909` (Reina Valera)
-em ES. O servidor guarda o texto em cache no processo; se a API falhar, o devocional
+limite de 15 requisições/30 s). A tradução acompanha o idioma do site e foi
+atualizada para versões modernas disponíveis gratuitamente:
+- PT — `bpm` **Bíblia Portuguesa Mundial** (domínio público, linguagem atual)
+- EN — `bsb` **Berean Standard Bible** (2016–2021, domínio público)
+- ES — `vbl` **Versión Biblia Libre** (2018–2020, CC BY-SA 4.0 — crédito exibido na leitura)
+
+Versões mais conhecidas (ACF, NVI, Reina Valera 1960) são protegidas por direitos
+autorais e não estão disponíveis nessa API gratuita; a antiga Almeida (`arc1911`)
+foi removida pelo serviço em novembro de 2026 por dúvidas de licenciamento.
+
+O servidor guarda o texto em cache no processo; se a API falhar, o devocional
 continua disponível.
 
 Há também um botão **♪** no cabeçalho que liga/desliga uma música ambiente suave

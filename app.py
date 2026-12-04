@@ -46,9 +46,9 @@ VAPID_PUBLIC_KEY = os.environ.get("VAPID_PUBLIC_KEY", "")
 VAPID_PRIVATE_KEY = os.environ.get("VAPID_PRIVATE_KEY", "")
 VAPID_SUBJECT = os.environ.get("VAPID_SUBJECT", "mailto:oreedeusrespondera@gmail.com")
 # Leitura bíblica diária: API gratuita bible-api.com (sem chave, CORS liberado).
-TRADUCOES_BIBLIA = {"pt": ("arc1911", "Almeida Revista e Corrigida"),
-                    "en": ("kjv", "King James Version"),
-                    "es": ("rv1909", "Reina Valera 1909")}
+TRADUCOES_BIBLIA = {"pt": ("bpm", "Bíblia Portuguesa Mundial"),
+                    "en": ("bsb", "Berean Standard Bible"),
+                    "es": ("vbl", "Versión Biblia Libre · CC BY-SA 4.0")}
 BOOK_IDS = {
     "Genesis":"GEN","Exodus":"EXO","Leviticus":"LEV","Numbers":"NUM","Deuteronomy":"DEU",
     "Joshua":"JOS","Judges":"JDG","Ruth":"RUT","1 Samuel":"1SA","2 Samuel":"2SA",
