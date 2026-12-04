@@ -106,7 +106,7 @@ PUSH_LEMBRETE = {
 }
 PUSH_TITULO_PEDIDO = {"pt": "Pedido para oração", "en": "Prayer request", "es": "Petición de oración"}
 PUSH_TITULO_LEMBRETE = {"pt": "Lembrete carinhoso", "en": "Gentle reminder", "es": "Recordatorio cariñoso"}
-PUSH_TITULO_BIBLICA = {"pt": "Palavra para hoje", "en": "Word for today", "es": "Palabra para hoy"}
+PUSH_TITULO_BIBLICA = {"pt": "Palavra de Cristo para hoje", "en": "A word from Christ today", "es": "Palabra de Cristo para hoy"}
 MENSAGENS_BIBLICAS = [
     {"pt": "O Senhor é o meu pastor; nada me faltará. — Salmo 23:1",
      "en": "The Lord is my shepherd; I shall not want. — Psalm 23:1",

@@ -94,7 +94,7 @@ Cadastre o segredo `CRON_SECRET` no GitHub com o mesmo valor da variável
 
 ## Avisos no dispositivo (Web Push)
 Ao abrir o site, aparece um convite em tela com texto que explica as mensagens
-boas: a pessoa pode **aceitar** ou fechar com o **×** (ou "Agora não"). Se fechar,
+de Cristo: a pessoa pode **aceitar** ou fechar com o **×** (ou "Agora não"). Se fechar,
 o convite não aparece de novo por 30 dias. Há também um botão sempre visível no
 topo da página para ativar/desativar depois. Depois que a pessoa aceita a
 permissão do navegador, o site registra a inscrição em `DB["push"]` e pode enviar
