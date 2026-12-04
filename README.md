@@ -93,9 +93,12 @@ Cadastre o segredo `CRON_SECRET` no GitHub com o mesmo valor da variável
 `CRON_SECRET` do Render.
 
 ## Avisos no dispositivo (Web Push)
-No rodapé há um botão **"Ativar avisos neste dispositivo"**. Depois que a pessoa
-aceita a permissão do navegador, o site registra a inscrição em `DB["push"]` e
-pode enviar dois tipos de notificação, **sem app, sem telefone e sem custo**:
+Ao abrir o site, aparece um convite em tela com texto que explica as mensagens
+boas: a pessoa pode **aceitar** ou fechar com o **×** (ou "Agora não"). Se fechar,
+o convite não aparece de novo por 30 dias. Há também um botão sempre visível no
+topo da página para ativar/desativar depois. Depois que a pessoa aceita a
+permissão do navegador, o site registra a inscrição em `DB["push"]` e pode enviar
+três tipos de notificação, **sem app, sem telefone e sem custo**:
 - **Pedido confiado** — quando alguém recebe um pedido para orar: convite gentil
   para orar quando quiser e marcar a caixa "Orei". Sem obrigação.
 - **Palavra para hoje** — uma mensagem bíblica curta por dia, para todos os

@@ -357,5 +357,35 @@ async function alternarPush() {
     await navigator.serviceWorker.register("/sw.js", { scope: "/" });
     $("push-btn")?.addEventListener("click", alternarPush);
     await atualizarBotaoPush();
+    await mostrarModalAvisos();
   } catch (e) { console.error("Service worker:", e); }
 })();
+
+function fecharModalAvisos(aceitar) {
+  const modal = $("modal-avisos");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  if (!aceitar) localStorage.setItem("avisos_declinado", String(Date.now()));
+}
+
+async function mostrarModalAvisos() {
+  const modal = $("modal-avisos");
+  if (!modal) return;
+  const declinado = Number(localStorage.getItem("avisos_declinado") || 0);
+  if (declinado && Date.now() - declinado < 30 * 24 * 3600 * 1000) return;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    if (await reg.pushManager.getSubscription()) return;
+  } catch (e) { return; }
+  setTimeout(() => modal.classList.remove("hidden"), 1400);
+}
+
+$("modal-fechar")?.addEventListener("click", () => fecharModalAvisos(false));
+$("modal-agora-nao")?.addEventListener("click", () => fecharModalAvisos(false));
+$("modal-aceitar")?.addEventListener("click", async () => {
+  const btn = $("modal-aceitar");
+  btn.disabled = true;
+  await alternarPush();
+  btn.disabled = false;
+  fecharModalAvisos(true);
+});

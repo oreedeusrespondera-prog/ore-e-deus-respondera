@@ -181,6 +181,28 @@ footer a:hover{text-decoration:underline}
   .avisos button{width:100%}
 }
 
+/* ---------- Convite para notificações ---------- */
+.modal-avisos{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(7,27,21,.62);backdrop-filter:blur(3px)}
+.modal-avisos.hidden{display:none}
+.modal-cartao{position:relative;background:var(--creme);border:2px solid var(--dourado-500);
+  border-radius:18px;padding:30px 28px 24px;max-width:480px;width:100%;
+  box-shadow:0 24px 70px rgba(0,0,0,.35);animation:modalEntra .25s ease-out}
+@keyframes modalEntra{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal-cartao h2{margin:0 0 14px;color:var(--verde-800);font-size:1.3rem;padding-right:28px}
+.modal-cartao p{margin:0 0 12px;color:var(--tinta);line-height:1.55;font-size:.94rem}
+.modal-cartao .pequeno{font-size:.8rem;color:var(--muted)}
+.modal-cartao>button:not(.modal-fechar){display:block;width:100%;margin-top:16px;
+  background:var(--verde-800);border:0;color:#fff;border-radius:999px;padding:13px 18px;
+  font:700 .95rem "Source Sans 3",sans-serif;cursor:pointer;transition:background .2s}
+.modal-cartao>button:not(.modal-fechar):hover{background:var(--verde-700)}
+.modal-fechar{position:absolute;top:12px;right:14px;background:transparent;border:0;
+  color:var(--muted);font-size:1.7rem;line-height:1;cursor:pointer;padding:2px 8px}
+.modal-fechar:hover{color:var(--tinta)}
+.modal-agora-nao{background:transparent!important;color:var(--muted)!important;
+  font-weight:600!important;font-size:.85rem!important;padding:8px!important;margin-top:8px!important}
+.modal-agora-nao:hover{color:var(--tinta)!important;background:transparent!important}
+
 /* ---------- Páginas internas ---------- */
 .links{text-align:center;margin-top:34px}
 .links a{color:var(--verde-700);text-decoration:none;font-weight:600}

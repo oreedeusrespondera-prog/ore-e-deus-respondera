@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0e2c23">
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 </head>
 <body>
 <header class="topo">
@@ -176,7 +176,18 @@
     <a href="/contato" data-i18n="contato">Contato</a>
   </p>
 </footer>
-<script src="/i18n.js?v=7"></script>
-<script src="/app.js?v=7"></script>
+<div class="modal-avisos hidden" id="modal-avisos" role="dialog" aria-modal="true" aria-labelledby="modal-avisos-titulo">
+  <div class="modal-cartao">
+    <button type="button" class="modal-fechar" id="modal-fechar" aria-label="Fechar">×</button>
+    <h2 id="modal-avisos-titulo" data-i18n="modal_titulo">Uma mensagem boa para o seu dia</h2>
+    <p data-i18n="modal_p1">Gostaríamos de enviar ao seu dispositivo uma palavra bíblica curta por dia, para fortalecer você no que enfrenta.</p>
+    <p data-i18n="modal_p2">Também avisamos com carinho quando um pedido de oração for confiado a você — e lembramos de marcar a caixa "Orei", se quiser. Orar é sempre voluntário: nunca cobramos nada.</p>
+    <p class="pequeno" data-i18n="modal_p3">É gratuito, sem app, sem telefone e sem cobrança. Você pode desativar quando quiser.</p>
+    <button type="button" id="modal-aceitar" data-i18n="modal_aceitar">Aceitar mensagens boas</button>
+    <button type="button" class="modal-agora-nao" id="modal-agora-nao" data-i18n="modal_agora_nao">Agora não</button>
+  </div>
+</div>
+<script src="/i18n.js?v=8"></script>
+<script src="/app.js?v=8"></script>
 </body>
 </html>
