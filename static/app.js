@@ -344,10 +344,14 @@ async function alternarPush() {
     }
     await atualizarBotaoPush();
   } catch (ex) {
-    const msg = (ex && ex.name === "NotAllowedError")
-      ? t("avisos_indisponivel")
-      : String(ex && ex.message || ex).slice(0, 160);
+    const nome = ex && ex.name || "";
+    const texto = String(ex && ex.message || ex);
+    const msg = nome === "NotAllowedError" ? t("avisos_indisponivel")
+      : /push service|Registration failed/i.test(texto) ? t("avisos_erro_push")
+      : texto.slice(0, 160);
     if (nota) nota.textContent = msg;
+    const modalNota = $("modal-avisos")?.querySelector(".pequeno");
+    if (modalNota && !$("modal-avisos").classList.contains("hidden")) modalNota.textContent = msg;
   } finally { btn.disabled = false; }
 }
 
