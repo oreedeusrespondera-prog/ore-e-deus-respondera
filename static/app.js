@@ -344,7 +344,10 @@ async function alternarPush() {
     }
     await atualizarBotaoPush();
   } catch (ex) {
-    if (nota) nota.textContent = String(ex && ex.message || ex).slice(0, 160);
+    const msg = (ex && ex.name === "NotAllowedError")
+      ? t("avisos_indisponivel")
+      : String(ex && ex.message || ex).slice(0, 160);
+    if (nota) nota.textContent = msg;
   } finally { btn.disabled = false; }
 }
 
