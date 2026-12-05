@@ -93,12 +93,13 @@ Cadastre o segredo `CRON_SECRET` no GitHub com o mesmo valor da variável
 `CRON_SECRET` do Render.
 
 ## Avisos no dispositivo (Web Push)
-Ao abrir o site, aparece um convite em tela com texto que explica as mensagens
-de Cristo: a pessoa pode **aceitar** ou fechar com o **×** (ou "Agora não"). Se fechar,
-o convite não aparece de novo por 30 dias. Há também um botão sempre visível no
-topo da página para ativar/desativar depois. Depois que a pessoa aceita a
-permissão do navegador, o site registra a inscrição em `DB["push"]` e pode enviar
-três tipos de notificação, **sem app, sem telefone e sem custo**:
+Na primeira visita aparece **uma única vez** um convite pequeno explicando as
+mensagens de Cristo: a pessoa pode aceitar ou fechar com o **×**. Depois disso ele
+não aparece mais. Para ativar/desativar quando quiser, há um botão discreto **◌**
+no **rodapé** do site. A confirmação aparece em uma mensagem que some sozinha.
+Depois que a pessoa aceita a permissão do navegador, o site registra a inscrição
+em `DB["push"]` e pode enviar três tipos de notificação, **sem app, sem telefone
+e sem custo**:
 - **Pedido confiado** — quando alguém recebe um pedido para orar: convite gentil
   para orar quando quiser e marcar a caixa "Orei". Sem obrigação.
 - **Palavra para hoje** — uma mensagem bíblica curta por dia, para todos os
@@ -128,10 +129,14 @@ As mensagens por **notificação** chegam hoje; as de **WhatsApp** ficam sujeita
 à liberação da restrição de país pela Meta (chamado aberto no Suporte Direto).
 
 ## Leitura bíblica diária, devocional e música
-Ao entrar no site aparecem dois cartões separados: **"Leitura do dia"** e
-**"Devocional de hoje"**, cada um com seu botão para ler sem sair do site. No cartão
-da leitura há **"Marquei a leitura"**: guarda os dias lidos no navegador e mostra o
-progresso (n de 365).
+Entre as abas e os testemunhos aparecem dois cartões separados, só com os temas:
+**"Leitura do dia"** e **"Devocional de hoje"** (um devocional para cada dia do ano).
+Cada um tem seu botão para ler sem sair do site. No cartão da leitura há
+**"Calendário de leituras"**: a pessoa escolhe qualquer dia do ano e marca/desmarca
+a leitura lida; o progresso aparece em n de 365. Nenhuma aba abre sozinha — o
+conteúdo só aparece depois de clicar em Pedir oração, Orar por alguém ou Contar
+testemunho. As portas da igreja se abrem em cada visita e o fundo sugere bancos e
+vitrais.
 
 O plano é o **Plano de Leitura da Bíblia em 1 ano da Bíbliaon**
 (`https://www.bibliaon.com/plano_de_leitura_da_biblia_em_1_ano/`): 365 dias com três
@@ -140,8 +145,8 @@ em um ano, com Salmos e Provérbios revisitados. Cada dia tem um devocional brev
 original (reflexão + oração) nos três idiomas.
 
 O aviso de privacidade (e-mail e WhatsApp nunca divulgados) aparece apenas na aba
-**"Pedir oração"**. No cabeçalho há um botão discreto **◌** para ativar/desativar os
-avisos; a confirmação aparece em uma mensagem que some sozinha após alguns segundos.
+**"Pedir oração"**. O botão discreto **◌** de ativar/desativar avisos fica no rodapé.
+Não há outros cartões ou alertas fixos na tela — só o essencial.
 
 O texto bíblico vem da API gratuita **bible-api.com** (sem chave, CORS liberado,
 limite de 15 requisições/30 s). A tradução acompanha o idioma do site e foi
@@ -157,9 +162,11 @@ foi removida pelo serviço em novembro de 2026 por dúvidas de licenciamento.
 O servidor guarda o texto em cache no processo; se a API falhar, o devocional
 continua disponível.
 
-Há também um botão **♪** no cabeçalho que liga/desliga uma música ambiente suave
-para oração e reflexão (`static/ambiente.mp3`, gerada localmente, sem direitos autorais).
-Por padrão está **desligada** e a preferência fica salva no navegador.
+Há também um botão **♪** no cabeçalho que liga/desliga o instrumental: três hinos
+tradicionais de domínio público (Amazing Grace, Silent Night e A Mighty Fortress),
+somente música, sem voz (`static/ambiente.mp3`, sintetizada localmente). Por padrão
+está **ligada** e começa no primeiro clique do usuário (regra dos navegadores);
+a preferência fica salva no navegador.
 
 ## Idiomas
 Português (padrão), inglês e espanhol. Escolha no canto superior direito.

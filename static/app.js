@@ -278,14 +278,9 @@ document.addEventListener("idioma", () => {
     const urlToken = params.get("token");
     if (urlToken) guardarToken(urlToken);
     else TOKEN = lerCookie() || localStorage.getItem("token") || "";
-    const aba = params.get("aba");
-    // A aba é escolhida antes de qualquer carregamento, para um link inválido
-    // nunca deixar a pessoa na aba errada.
-    const abaCookie = lerCookie("ore_aba");
-    if (abaCookie) document.cookie = "ore_aba=; Max-Age=0; Path=/";
-    const destino = ["testemunho", "orar", "pedir"].includes(abaCookie) ? abaCookie
-      : (["testemunho", "orar", "pedir"].includes(aba) ? aba : (TOKEN ? "orar" : "pedir"));
-    mostrarAba(destino);
+    // Nenhuma aba é aberta automaticamente: o conteúdo só aparece quando a
+    // pessoa clica em "Pedir oração", "Orar por alguém" ou "Contar testemunho".
+    if (lerCookie("ore_aba")) document.cookie = "ore_aba=; Max-Age=0; Path=/";
     pintarAviso();
     popularData();
     carregarTestemunhos().catch(()=>{});
@@ -301,10 +296,7 @@ async function carregarLeitura() {
   try {
     LEITURA = await api("/api/biblia/dia?lang=" + encodeURIComponent(window.IDIOMA));
     if ($("leitura-ref")) $("leitura-ref").textContent = LEITURA.titulo || LEITURA.ref || "—";
-    if ($("leitura-trecho")) $("leitura-trecho").textContent =
-      LEITURA.texto ? LEITURA.texto.replace(/\s+/g, " ").slice(0, 190) + "…" : (LEITURA.tema || "");
     if ($("devocional-tema")) $("devocional-tema").textContent = LEITURA.tema || "—";
-    if ($("devocional-trecho")) $("devocional-trecho").textContent = (LEITURA.devocional || "").slice(0, 190) + "…";
     atualizarMarcacao();
   } catch (e) {
     if ($("leitura-ref")) $("leitura-ref").textContent = "—";
@@ -334,20 +326,64 @@ function diasLidos() {
   catch (e) { return []; }
 }
 function atualizarMarcacao() {
-  const btn = $("marcar-leitura"), prog = $("progresso-leitura");
-  if (!btn || !prog || !LEITURA) return;
-  const feito = diasLidos().includes(LEITURA.dia);
-  btn.textContent = feito ? t("leitura_marcado") : t("leitura_marcar");
-  btn.classList.toggle("feito", feito);
-  prog.textContent = t("leitura_progresso").replace("{n}", diasLidos().length);
+  const prog = $("progresso-leitura");
+  if (prog) prog.textContent = t("leitura_progresso").replace("{n}", diasLidos().length);
+  if (!$("modal-calendario")?.classList.contains("hidden")) renderizarCalendario();
 }
-$("marcar-leitura")?.addEventListener("click", () => {
-  if (!LEITURA) return;
-  const chave = chaveLeitura(), lista = diasLidos(), dia = LEITURA.dia;
-  const i = lista.indexOf(dia);
-  if (i >= 0) lista.splice(i, 1); else lista.push(dia);
+// Calendário: a pessoa escolhe qualquer dia do ano e marca a leitura.
+let MES_CALENDARIO = new Date().getMonth();
+function diaDoAno(mes, dia) {
+  return Math.round((Date.UTC(2026, mes, dia) - Date.UTC(2026, 0, 0)) / 86400000);
+}
+function alternarDia(mes, dia) {
+  const chave = chaveLeitura(), lista = diasLidos(), alvo = diaDoAno(mes, dia);
+  const i = lista.indexOf(alvo);
+  if (i >= 0) lista.splice(i, 1); else lista.push(alvo);
   localStorage.setItem(chave, JSON.stringify(lista));
   atualizarMarcacao();
+  renderizarCalendario();
+}
+function renderizarCalendario() {
+  const meses = $("calendario-meses"), grade = $("calendario-grade"), semana = $("calendario-semana");
+  if (!meses || !grade || !semana) return;
+  const nomes = (window.IDIOMAS[window.IDIOMA] && window.IDIOMAS[window.IDIOMA].meses) || [];
+  meses.innerHTML = nomes.map((n, i) =>
+    `<button type="button" data-mes="${i}" class="${i === MES_CALENDARIO ? "ativo" : ""}">${esc(n.slice(0, 3))}</button>`).join("");
+  meses.querySelectorAll("[data-mes]").forEach(b =>
+    b.addEventListener("click", () => { MES_CALENDARIO = Number(b.dataset.mes); renderizarCalendario(); }));
+
+  const letras = window.IDIOMA === "en" ? ["S","M","T","W","T","F","S"]
+    : window.IDIOMA === "es" ? ["D","L","M","X","J","V","S"] : ["D","S","T","Q","Q","S","S"];
+  semana.innerHTML = letras.map(l => `<span>${l}</span>`).join("");
+
+  const primeiro = new Date(2026, MES_CALENDARIO, 1).getDay();
+  const total = new Date(2026, MES_CALENDARIO + 1, 0).getDate();
+  const lidos = diasLidos(), hoje = new Date();
+  let html = "";
+  for (let i = 0; i < primeiro; i++) html += `<button class="vazio" disabled></button>`;
+  for (let d = 1; d <= total; d++) {
+    const num = diaDoAno(MES_CALENDARIO, d);
+    const feito = lidos.includes(num);
+    const ehHoje = hoje.getMonth() === MES_CALENDARIO && hoje.getDate() === d;
+    html += `<button type="button" data-dia="${d}" class="${feito ? "feito" : ""} ${ehHoje ? "hoje" : ""}">${feito ? "✓" : d}</button>`;
+  }
+  grade.innerHTML = html;
+  grade.querySelectorAll("[data-dia]").forEach(b =>
+    b.addEventListener("click", () => alternarDia(MES_CALENDARIO, Number(b.dataset.dia))));
+  const prog = $("calendario-progresso");
+  if (prog) prog.textContent = t("leitura_progresso").replace("{n}", lidos.length) + " · " + t("calendario_dica");
+}
+$("abrir-calendario")?.addEventListener("click", () => {
+  renderizarCalendario();
+  $("modal-calendario").classList.remove("hidden");
+});
+$("calendario-fechar")?.addEventListener("click", () => $("modal-calendario").classList.add("hidden"));
+$("modal-calendario")?.addEventListener("click", (e) => {
+  if (e.target === $("modal-calendario")) $("modal-calendario").classList.add("hidden");
+});
+$("calendario-hoje")?.addEventListener("click", () => {
+  MES_CALENDARIO = new Date().getMonth();
+  renderizarCalendario();
 });
 $("ler-biblia")?.addEventListener("click", () => abrirLeitura(false));
 $("ler-devocional")?.addEventListener("click", () => abrirLeitura(true));
@@ -391,8 +427,7 @@ function aplicarMusica() {
 (function(){
   const a = $("abertura");
   if(!a) return;
-  if(sessionStorage.getItem("abertura")==="1"){ a.remove(); return; }
-  sessionStorage.setItem("abertura","1");
+  // As portas se abrem em cada visita, para marcar a entrada na casa de fé.
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     setTimeout(()=>{
       a.classList.add("aberta");
@@ -450,8 +485,7 @@ async function atualizarBotaoPush() {
 
 async function alternarPush() {
   const btn = $("push-btn"), nota = $("push-nota");
-  if (!btn) return;
-  btn.disabled = true;
+  if (btn) btn.disabled = true;
   try {
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
@@ -484,31 +518,28 @@ async function alternarPush() {
     if (nota) nota.textContent = msg;
     const modalNota = $("modal-avisos")?.querySelector(".pequeno");
     if (modalNota && !$("modal-avisos").classList.contains("hidden")) modalNota.textContent = msg;
-  } finally { btn.disabled = false; }
+  } finally { if (btn) btn.disabled = false; }
 }
 
 (async () => {
   if (!("serviceWorker" in navigator)) return;
   try {
     await navigator.serviceWorker.register("/sw.js", { scope: "/" });
-    $("push-btn")?.addEventListener("click", alternarPush);
     await atualizarBotaoPush();
     await mostrarModalAvisos();
   } catch (e) { console.error("Service worker:", e); }
 })();
 
-function fecharModalAvisos(aceitar) {
+function fecharModalAvisos() {
   const modal = $("modal-avisos");
   if (!modal) return;
   modal.classList.add("hidden");
-  if (!aceitar) localStorage.setItem("avisos_declinado", String(Date.now()));
+  localStorage.setItem("avisos_visto", "1");
 }
 
 async function mostrarModalAvisos() {
   const modal = $("modal-avisos");
-  if (!modal) return;
-  const declinado = Number(localStorage.getItem("avisos_declinado") || 0);
-  if (declinado && Date.now() - declinado < 30 * 24 * 3600 * 1000) return;
+  if (!modal || localStorage.getItem("avisos_visto") === "1") return;
   try {
     const reg = await navigator.serviceWorker.ready;
     if (await reg.pushManager.getSubscription()) return;

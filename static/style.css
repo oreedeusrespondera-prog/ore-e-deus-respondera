@@ -198,7 +198,7 @@ footer a:hover{text-decoration:underline}
   margin:0 0 6px;text-align:left}
 .site .cartao-tradicional.largo p{font:.86rem/1.55 "Source Sans 3",sans-serif;color:var(--tinta);
   margin:0;text-align:left}
-.site .cartoes-diarios{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:100%;margin:0 auto}
+.site .cartoes-diarios{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:100%;margin:22px auto 0}
 .site .cartoes-diarios .cartao-tradicional{margin:18px 0 0;min-height:220px}
 @media(max-width:760px){
   .site .cartoes-diarios{grid-template-columns:1fr}
@@ -247,6 +247,27 @@ footer a:hover{text-decoration:underline}
   width:30px;height:30px;border-radius:50%;padding:0;font-size:.95rem;line-height:1;cursor:pointer;
   margin-left:6px;transition:background .2s,color .2s}
 .notif-btn:hover{background:var(--dourado-500);color:var(--verde-900)}
+footer .notif-btn{display:block;margin:12px auto 0;border-color:rgba(240,211,141,.22);opacity:.7}
+footer .notif-btn:hover{opacity:1}
+.modal-calendario{position:fixed;inset:0;z-index:102;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(7,27,21,.72);backdrop-filter:blur(4px)}
+.modal-calendario.hidden{display:none}
+.modal-calendario .modal-cartao{max-width:540px;max-height:86vh;overflow:auto}
+#calendario-progresso{text-align:center;color:var(--dourado-700);margin-bottom:10px}
+.meses{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-bottom:12px}
+.meses button{background:transparent;border:1px solid var(--linha);border-radius:999px;
+  padding:4px 9px;font:.66rem "Source Sans 3",sans-serif;cursor:pointer;color:var(--tinta)}
+.meses button.ativo{background:var(--dourado-500);color:var(--verde-900);border-color:var(--dourado-700)}
+.calendario-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;
+  font:.62rem "Source Sans 3",sans-serif;color:var(--muted);margin-bottom:5px}
+.calendario-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calendario-grade button{aspect-ratio:1;border:1px solid var(--linha);background:var(--creme);
+  border-radius:6px;cursor:pointer;font:.74rem "Source Sans 3",sans-serif;color:var(--tinta)}
+.calendario-grade button:hover{border-color:var(--dourado-500)}
+.calendario-grade button.feito{background:var(--dourado-500);color:var(--verde-900);border-color:var(--dourado-700)}
+.calendario-grade button.hoje{border:2px solid var(--verde-700);font-weight:700}
+.calendario-grade button.vazio{background:transparent;border:0;cursor:default}
+#calendario-hoje{margin-top:16px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:200;
   background:var(--verde-900);color:var(--dourado-100);border:1px solid var(--dourado-500);
   border-radius:999px;padding:12px 22px;font:.85rem "Source Sans 3",sans-serif;
@@ -254,6 +275,24 @@ footer a:hover{text-decoration:underline}
   max-width:90vw;text-align:center}
 .toast.hidden{display:none}
 @keyframes toastEntra{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- Fundo: interior de igreja (bancos e vitrais) ---------- */
+.fundo-igreja{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:.15}
+.fundo-igreja .corredor{position:absolute;left:50%;bottom:0;width:52%;height:66%;transform:translateX(-50%);
+  background:linear-gradient(180deg,transparent,rgba(120,96,60,.45));
+  clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
+.fundo-igreja .bancos{position:absolute;inset:38% 0 0;
+  background:repeating-linear-gradient(180deg,transparent 0 32px,rgba(58,42,26,.75) 32px 43px,transparent 43px 74px);
+  mask-image:linear-gradient(90deg,#000 0 32%,transparent 32% 68%,#000 68% 100%);
+  -webkit-mask-image:linear-gradient(90deg,#000 0 32%,transparent 32% 68%,#000 68% 100%)}
+.fundo-igreja .vitral{position:absolute;top:5%;bottom:20%;width:12%;filter:blur(2px);
+  background:repeating-linear-gradient(180deg,
+    rgba(122,92,190,.85) 0 17%,rgba(215,167,70,.7) 17% 25%,
+    rgba(88,158,188,.8) 25% 43%,rgba(188,90,112,.65) 43% 55%)}
+.fundo-igreja .v1{left:5%;clip-path:polygon(0 0,100% 10%,100% 90%,0 100%)}
+.fundo-igreja .v2{right:5%;clip-path:polygon(0 10%,100% 0,100% 100%,0 90%)}
+.fundo-igreja .arcos{position:absolute;inset:4% 15% 28%;border:2px solid rgba(120,96,55,.45);
+  border-radius:50% 50% 2px 2px / 24% 24% 2px 2px}
 
 /* ---------- Abertura: portas da igreja ---------- */
 .abertura{position:fixed;inset:0;z-index:999;overflow:hidden;perspective:1600px;
